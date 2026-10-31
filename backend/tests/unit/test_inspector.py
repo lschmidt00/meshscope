@@ -57,11 +57,19 @@ class FakeHosts:
         *,
         topology: Any = MESH,
         ips: dict[str, str] | None = None,
+        host_attributes: Any = None,
         fc: Any = None,
     ) -> None:
         self.fc = fc
         self.topology = topology
         self.ips = ips if ips is not None else {"DC:39:6F:0A:0B:0C": "192.168.178.20"}
+        self.host_attributes = host_attributes if host_attributes is not None else []
+        self.specific_calls: list[str] = []
+
+    def get_hosts_attributes(self) -> Any:
+        if isinstance(self.host_attributes, Exception):
+            raise self.host_attributes
+        return self.host_attributes
 
     def get_mesh_topology(self) -> Any:
         if isinstance(self.topology, Exception):
@@ -69,6 +77,7 @@ class FakeHosts:
         return self.topology
 
     def get_specific_host_entry(self, mac: str) -> dict[str, str]:
+        self.specific_calls.append(mac)
         if mac not in self.ips:
             raise FritzActionError("unknown host")
         return {"NewIPAddress": self.ips[mac]}
@@ -226,3 +235,73 @@ def test_combine_without_own_mac_keeps_all_nodes() -> None:
     own = DiscoveredDevice(ip_address=BOX)
     node = DiscoveredDevice(ip_address=None, mac=MacAddress.parse("3ca62f0102ab"))
     assert combine_own_and_mesh(own, [node]) == [own, node]
+
+
+def _host(mac: str, ip: str, *, active: str = "1") -> dict[str, Any]:
+    return {"Index": 1, "MACAddress": mac, "IPAddress": ip, "Active": active, "HostName": "x"}
+
+
+def test_repeater_ip_found_via_uplink_mac_in_host_table() -> None:
+    """Repeater steht in der Host-Tabelle nur unter der MAC seiner Uplink-Schnittstelle."""
+    hosts = FakeHosts(
+        ips={},
+        host_attributes=[
+            _host("DE:39:6F:0A:0B:0D", "192.168.178.47"),
+            _host("44:4E:6D:00:11:22", "192.168.178.60"),
+        ],
+    )
+    inspector, _ = make_inspector(hosts=hosts)
+    by_mac = {str(d.mac): d for d in inspector.inspect(BOX, CREDS)}
+    assert by_mac["DC:39:6F:0A:0B:0C"].ip_address == ipaddress.IPv4Address("192.168.178.47")
+    assert by_mac["44:4E:6D:00:11:22"].ip_address == ipaddress.IPv4Address("192.168.178.60")
+    # Repeater und Powerline wurden über die Host-Tabelle aufgelöst, ohne Einzelabfrage.
+    assert "DC:39:6F:0A:0B:0C" not in hosts.specific_calls
+    assert "44:4E:6D:00:11:22" not in hosts.specific_calls
+
+
+def test_specific_host_entry_tries_all_interface_macs() -> None:
+    hosts = FakeHosts(ips={"DC:39:6F:0A:0B:0E": "192.168.178.48"})
+    inspector, _ = make_inspector(hosts=hosts)
+    repeater = next(d for d in inspector.inspect(BOX, CREDS) if str(d.mac) == "DC:39:6F:0A:0B:0C")
+    assert repeater.ip_address == ipaddress.IPv4Address("192.168.178.48")
+    repeater_calls = [m for m in hosts.specific_calls if m.startswith(("DC:39", "DE:39"))]
+    assert repeater_calls[:2] == ["DC:39:6F:0A:0B:0C", "DC:39:6F:0A:0B:0E"]
+
+
+def test_host_table_unavailable_falls_back_to_single_lookup() -> None:
+    hosts = FakeHosts(host_attributes=FritzActionError("kein Lua"))
+    inspector, _ = make_inspector(hosts=hosts)
+    repeater = next(d for d in inspector.inspect(BOX, CREDS) if str(d.mac) == "DC:39:6F:0A:0B:0C")
+    assert repeater.ip_address == ipaddress.IPv4Address("192.168.178.20")
+
+
+def test_host_table_prefers_active_entries_and_skips_invalid() -> None:
+    from fmo.infrastructure.fritz.inspector import host_table_from_attributes
+
+    table = host_table_from_attributes(
+        [
+            _host("AA:AA:AA:AA:AA:01", "192.168.178.10", active="0"),
+            _host("AA:AA:AA:AA:AA:01", "192.168.178.11", active="1"),
+            _host("AA:AA:AA:AA:AA:01", "192.168.178.12", active="0"),
+            _host("AA:AA:AA:AA:AA:02", ""),
+            _host("AA:AA:AA:AA:AA:03", "8.8.8.8"),
+            _host("kein-mac", "192.168.178.13"),
+            "kein-dict",
+        ]
+    )
+    assert table == {MacAddress.parse("AA:AA:AA:AA:AA:01"): ipaddress.IPv4Address("192.168.178.11")}
+    assert host_table_from_attributes(None) == {}
+
+
+def test_node_mac_aliases() -> None:
+    from fmo.infrastructure.fritz.meshlist import node_mac_aliases
+
+    aliases = node_mac_aliases(MESH)
+    repeater = MacAddress.parse("DC:39:6F:0A:0B:0C")
+    assert aliases[repeater] == {
+        repeater,
+        MacAddress.parse("DE:39:6F:0A:0B:0D"),
+        MacAddress.parse("DC:39:6F:0A:0B:0E"),
+    }
+    assert MacAddress.parse("A4:83:E7:12:34:56") in aliases  # auch Clients, schadet nicht
+    assert node_mac_aliases({"nodes": "kaputt"}) == {}

@@ -68,3 +68,42 @@ def parse_mesh_nodes(topology: Mapping[str, Any]) -> list[DiscoveredDevice]:
             )
         )
     return devices
+
+
+def node_mac_aliases(topology: Mapping[str, Any]) -> dict[MacAddress, frozenset[MacAddress]]:
+    """Ordnet jeder Geräte-MAC alle MACs ihrer Schnittstellen zu.
+
+    Repeater erscheinen in der Host-Tabelle der FRITZ!Box oft nicht unter der Geräte-MAC
+    (``device_mac_address``), sondern unter der MAC ihrer WLAN-/Uplink-Schnittstelle. Für die
+    IP-Zuordnung werden daher alle bekannten MACs eines Knotens herangezogen.
+    """
+    aliases: dict[MacAddress, frozenset[MacAddress]] = {}
+    nodes = topology.get("nodes")
+    if not isinstance(nodes, list):
+        return aliases
+    for node in nodes:
+        if not isinstance(node, Mapping):
+            continue
+        primary = _parse_mac(_str(node, "device_mac_address"))
+        if primary is None:
+            continue
+        macs = {primary}
+        interfaces = node.get("node_interfaces")
+        if isinstance(interfaces, list):
+            for interface in interfaces:
+                if isinstance(interface, Mapping):
+                    mac = _parse_mac(_str(interface, "mac_address"))
+                    if mac is not None:
+                        macs.add(mac)
+        aliases[primary] = frozenset(macs)
+    return aliases
+
+
+def _parse_mac(raw: str | None) -> MacAddress | None:
+    if not raw:
+        return None
+    try:
+        mac = MacAddress.parse(raw)
+    except ValidationError:
+        return None
+    return None if mac.value == "00:00:00:00:00:00" else mac

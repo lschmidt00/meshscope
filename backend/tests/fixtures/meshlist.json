@@ -12,7 +12,13 @@
       "mesh_role": "master",
       "meshd_version": "3.137",
       "node_interfaces": [
-        {"uid": "ni-1", "name": "AP:5G:0", "type": "WLAN", "mac_address": "3C:A6:2F:01:02:AD", "node_links": []}
+        {
+          "uid": "ni-1",
+          "name": "AP:5G:0",
+          "type": "WLAN",
+          "mac_address": "3C:A6:2F:01:02:AD",
+          "node_links": []
+        }
       ]
     },
     {
@@ -24,7 +30,29 @@
       "device_mac_address": "DC:39:6F:0A:0B:0C",
       "is_meshed": true,
       "mesh_role": "slave",
-      "node_interfaces": []
+      "node_interfaces": [
+        {
+          "uid": "ni-21",
+          "name": "UPLINK:5G:0",
+          "type": "WLAN",
+          "mac_address": "DE:39:6F:0A:0B:0D",
+          "node_links": []
+        },
+        {
+          "uid": "ni-22",
+          "name": "AP:2G:0",
+          "type": "WLAN",
+          "mac_address": "DC:39:6F:0A:0B:0E",
+          "node_links": []
+        },
+        {
+          "uid": "ni-23",
+          "name": "LAN:1",
+          "type": "LAN",
+          "mac_address": "00:00:00:00:00:00",
+          "node_links": []
+        }
+      ]
     },
     {
       "uid": "n-3",

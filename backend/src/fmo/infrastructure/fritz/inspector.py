@@ -35,18 +35,21 @@ from fmo.domain.models import (
     MacAddress,
     parse_lan_address,
 )
-from fmo.infrastructure.fritz.meshlist import parse_mesh_nodes
+from fmo.infrastructure.fritz.meshlist import node_mac_aliases, parse_mesh_nodes
 
 logger = logging.getLogger(__name__)
 
 ConnectionFactory = Callable[..., Any]
 
+# Lesende Aktionen, die dieser Adapter direkt oder über FritzHosts auslöst (Dokumentation und
+# Schutz für direkte Aufrufe über ``_call``).
 _READ_ONLY_ACTIONS: Final = frozenset(
     {
         ("DeviceInfo1", "GetInfo"),
         ("LANEthernetInterfaceConfig1", "GetInfo"),
         ("Hosts1", "X_AVM-DE_GetMeshListPath"),
         ("Hosts1", "GetSpecificHostEntry"),
+        ("Hosts1", "X_AVM-DE_GetHostListPath"),
     }
 )
 
@@ -151,18 +154,74 @@ class FritzConnectionInspector:
         except ValidationError as exc:
             logger.warning("Mesh-Liste unerwartet aufgebaut: %s", exc)
             return []
-        return [self._with_ip(hosts, node) for node in nodes]
+        aliases = node_mac_aliases(topology)
+        host_table = self._read_host_table(hosts)
+        return [self._with_ip(hosts, node, aliases, host_table) for node in nodes]
 
-    def _with_ip(self, hosts: Any, node: DiscoveredDevice) -> DiscoveredDevice:
+    def _read_host_table(self, hosts: Any) -> dict[MacAddress, IPAddress]:
+        """Lädt die Host-Tabelle der FRITZ!Box in einem Aufruf (MAC → IP)."""
+        try:
+            entries = hosts.get_hosts_attributes()
+        except (FritzConnectionException, requests.RequestException, ValueError) as exc:
+            logger.info("Host-Tabelle nicht verfügbar: %r", exc)
+            return {}
+        return host_table_from_attributes(entries)
+
+    def _with_ip(
+        self,
+        hosts: Any,
+        node: DiscoveredDevice,
+        aliases: Mapping[MacAddress, frozenset[MacAddress]],
+        host_table: Mapping[MacAddress, IPAddress],
+    ) -> DiscoveredDevice:
         if node.mac is None:  # pragma: no cover - parse_mesh_nodes garantiert MAC
             return node
+        candidates = [node.mac, *sorted(aliases.get(node.mac, frozenset()) - {node.mac}, key=str)]
+        for mac in candidates:
+            if mac in host_table:
+                return replace(node, ip_address=host_table[mac])
+        for mac in candidates:
+            ip = self._lookup_single_host(hosts, mac)
+            if ip is not None:
+                return replace(node, ip_address=ip)
+        logger.debug("Keine IP für Mesh-Knoten %s gefunden", node.mac)
+        return node
+
+    def _lookup_single_host(self, hosts: Any, mac: MacAddress) -> IPAddress | None:
         try:
-            entry = hosts.get_specific_host_entry(node.mac.value)
-            ip = parse_lan_address(str(entry.get("NewIPAddress", "")))
+            entry = hosts.get_specific_host_entry(mac.value)
+            return parse_lan_address(str(entry.get("NewIPAddress", "")))
         except (FritzConnectionException, requests.RequestException, ValidationError) as exc:
-            logger.debug("Keine IP für Mesh-Knoten %s: %r", node.mac, exc)
-            return node
-        return replace(node, ip_address=ip)
+            logger.debug("GetSpecificHostEntry für %s ohne Ergebnis: %r", mac, exc)
+            return None
+
+
+def host_table_from_attributes(entries: Any) -> dict[MacAddress, IPAddress]:
+    """Wandelt ``FritzHosts.get_hosts_attributes()`` in eine MAC→IP-Tabelle um.
+
+    Bei mehreren Einträgen pro MAC gewinnt ein aktiver Host.
+    """
+    table: dict[MacAddress, IPAddress] = {}
+    active: set[MacAddress] = set()
+    if not isinstance(entries, list):
+        return table
+    for entry in entries:
+        if not isinstance(entry, Mapping):
+            continue
+        mac = _mac_or_none(_clean(entry.get("MACAddress")))
+        raw_ip = _clean(entry.get("IPAddress"))
+        if mac is None or raw_ip is None:
+            continue
+        try:
+            ip = parse_lan_address(raw_ip)
+        except ValidationError:
+            continue
+        is_active = str(entry.get("Active", "")).strip() in {"1", "true", "True"}
+        if mac not in table or (is_active and mac not in active):
+            table[mac] = ip
+        if is_active:
+            active.add(mac)
+    return table
 
 
 def combine_own_and_mesh(
