@@ -1,0 +1,8 @@
+# Einheitliche Zeilenenden im Repository (LF); Windows-Skripte behalten CRLF.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.ico binary
+*.pdf binary

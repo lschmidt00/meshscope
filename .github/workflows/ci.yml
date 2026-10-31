@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Abhängigkeiten installieren
+        run: uv pip install -e ".[dev]"
+
+      - name: Ruff (Lint + Format)
+        run: |
+          uv run ruff check src tests
+          uv run ruff format --check src tests
+
+      - name: mypy (strict)
+        run: |
+          uv run mypy
+          uv run mypy tests
+
+      - name: Architekturregeln (import-linter)
+        run: uv run lint-imports
+
+      - name: Tests mit Coverage
+        run: uv run pytest --cov --cov-report=term --cov-report=xml
