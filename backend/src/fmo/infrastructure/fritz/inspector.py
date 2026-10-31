@@ -26,6 +26,7 @@ from fritzconnection.core.exceptions import (
 from fritzconnection.lib.fritzhosts import FritzHosts
 
 from fmo.application.ports.discovery import IPAddress
+from fmo.application.ports.topology import TopologyReading
 from fmo.core.errors import DeviceAuthenticationError, DeviceUnreachableError, ValidationError
 from fmo.domain.discovery.classification import classify_device_type, normalize_firmware_version
 from fmo.domain.models import (
@@ -33,9 +34,15 @@ from fmo.domain.models import (
     DiscoveredDevice,
     DiscoverySource,
     MacAddress,
+    MeshObservation,
+    ObservedNode,
     parse_lan_address,
 )
-from fmo.infrastructure.fritz.meshlist import node_mac_aliases, parse_mesh_nodes
+from fmo.infrastructure.fritz.meshlist import (
+    node_mac_aliases,
+    parse_mesh_nodes,
+    parse_mesh_observation,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -55,7 +62,7 @@ _READ_ONLY_ACTIONS: Final = frozenset(
 
 
 class FritzConnectionInspector:
-    """Implementiert ``Tr064InspectorPort``."""
+    """Implementiert ``Tr064InspectorPort`` und ``MeshTopologyPort``."""
 
     def __init__(
         self,
@@ -140,7 +147,8 @@ class FritzConnectionInspector:
         return _mac_or_none(_clean(result.get("NewMACAddress")))
 
     # --- Mesh -------------------------------------------------------------
-    def _read_mesh(self, connection: Any) -> list[DiscoveredDevice]:
+    def _fetch_mesh_list(self, connection: Any) -> tuple[Any, dict[str, Any] | None]:
+        """Lädt die Mesh-Liste; ``None``, wenn das Gerät keine liefert (kein Mesh/kein Master)."""
         hosts = self._hosts_factory(fc=connection)
         try:
             topology = hosts.get_mesh_topology()
@@ -148,6 +156,15 @@ class FritzConnectionInspector:
             raise DeviceAuthenticationError from exc
         except (FritzConnectionException, requests.RequestException, ValueError) as exc:
             logger.info("Mesh-Liste nicht verfügbar (kein Mesh oder kein Master): %r", exc)
+            return hosts, None
+        if not isinstance(topology, dict):
+            logger.warning("Mesh-Liste hat ein unerwartetes Format: %s", type(topology).__name__)
+            return hosts, None
+        return hosts, topology
+
+    def _read_mesh(self, connection: Any) -> list[DiscoveredDevice]:
+        hosts, topology = self._fetch_mesh_list(connection)
+        if topology is None:
             return []
         try:
             nodes = parse_mesh_nodes(topology)
@@ -157,6 +174,38 @@ class FritzConnectionInspector:
         aliases = node_mac_aliases(topology)
         host_table = self._read_host_table(hosts)
         return [self._with_ip(hosts, node, aliases, host_table) for node in nodes]
+
+    # --- Topologie (implementiert MeshTopologyPort) --------------------------
+    def read_topology(self, address: IPAddress, credentials: Credentials) -> TopologyReading:
+        connection = self._connect(address, credentials)
+        own = self._read_own_device(connection, address)
+        hosts, topology = self._fetch_mesh_list(connection)
+        if topology is not None:
+            try:
+                host_table = self._read_host_table(hosts)
+                if own.mac is not None:
+                    # Die FRITZ!Box steht nicht in ihrer eigenen Host-Tabelle.
+                    host_table[own.mac] = address
+                observation = parse_mesh_observation(topology, ip_by_mac=host_table)
+                own = _complete_own(own, topology)
+                return TopologyReading(observation=observation, device=own, mesh_available=True)
+            except ValidationError as exc:
+                logger.warning("Mesh-Liste unerwartet aufgebaut: %s", exc)
+        return TopologyReading(
+            observation=MeshObservation(nodes=(_observed_from_device(own),), links=()),
+            device=own,
+            mesh_available=False,
+        )
+
+    def read_raw_mesh_list(self, address: IPAddress, credentials: Credentials) -> dict[str, Any]:
+        connection = self._connect(address, credentials)
+        _, topology = self._fetch_mesh_list(connection)
+        if topology is None:
+            raise DeviceUnreachableError(
+                "Das Gerät liefert keine Mesh-Liste (kein Mesh Master oder fehlende Berechtigung).",
+                details={"address": str(address)},
+            )
+        return topology
 
     def _read_host_table(self, hosts: Any) -> dict[MacAddress, IPAddress]:
         """Lädt die Host-Tabelle der FRITZ!Box in einem Aufruf (MAC → IP)."""
@@ -240,6 +289,30 @@ def combine_own_and_mesh(
         else:
             others.append(node)
     return [merged_own, *others]
+
+
+def _complete_own(own: DiscoveredDevice, topology: dict[str, Any]) -> DiscoveredDevice:
+    """Ergänzt das eigene Gerät um die Mesh-Rolle aus der Mesh-Liste."""
+    try:
+        nodes = parse_mesh_nodes(topology)
+    except ValidationError:
+        return own
+    return combine_own_and_mesh(own, nodes)[0]
+
+
+def _observed_from_device(device: DiscoveredDevice) -> ObservedNode:
+    """Einzelknoten, wenn keine Mesh-Liste verfügbar ist."""
+    return ObservedNode(
+        uid=f"device:{device.mac or device.ip_address}",
+        mac=device.mac,
+        name=device.friendly_name,
+        model=device.model,
+        manufacturer=device.manufacturer,
+        firmware_version=device.firmware_version,
+        mesh_role=device.mesh_role,
+        is_meshed=False,
+        ip_address=device.ip_address,
+    )
 
 
 def _clean(value: Any) -> str | None:

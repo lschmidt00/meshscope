@@ -4,8 +4,9 @@ Die Modelle bilden das Persistenzschema ab (siehe docs/01-systemplanung.md, Kapi
 Fachliche Regeln (z. B. MAC-Normalisierung) kommen aus der Domänenschicht; die ORM-Klassen
 setzen sie an der Persistenzgrenze durch, damit keine ungültigen Daten gespeichert werden.
 
-Phase 2 umfasst ``MeshNetwork``, ``Device`` und ``Measurement``. Weitere Tabellen
-(Topologie-Snapshots, Health-Scores, Empfehlungen, …) folgen in späteren Phasen.
+Phase 2: ``MeshNetwork``, ``Device``, ``Measurement``.
+Phase 4: ``TopologySnapshot``, ``SnapshotNode``, ``MeshLinkRow`` (Tabelle ``mesh_link``).
+Weitere Tabellen (Health-Scores, Empfehlungen, …) folgen in späteren Phasen.
 """
 
 from __future__ import annotations
@@ -36,7 +37,10 @@ from fmo.domain.models import (
     MacAddress,
     MeasurementResolution,
     MeasurementSubject,
+    Medium,
     MeshRole,
+    NodeKind,
+    WifiBand,
 )
 from fmo.infrastructure.persistence.types import UTCDateTime, utcnow
 
@@ -241,3 +245,98 @@ class Measurement(Base):
             f"Measurement(metric={self.metric!r}, subject={self.subject_key!r}, "
             f"value={self.value!r}, ts={self.ts!r})"
         )
+
+
+class TopologySnapshot(Base):
+    """Zustand der Mesh-Topologie zu einem Zeitpunkt."""
+
+    __tablename__ = "topology_snapshot"
+    __table_args__ = (Index("ix_topology_snapshot_network_captured", "network_id", "captured_at"),)
+
+    id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
+    network_id: Mapped[int] = mapped_column(
+        ForeignKey("mesh_network.id", ondelete="CASCADE"), nullable=False
+    )
+    captured_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False, default=utcnow)
+    structure_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    root_uid: Mapped[str | None] = mapped_column(String(64))
+    mesh_available: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    node_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    infrastructure_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    link_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+    nodes: Mapped[list[SnapshotNode]] = relationship(
+        back_populates="snapshot",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+        order_by="SnapshotNode.id",
+    )
+    links: Mapped[list[MeshLinkRow]] = relationship(
+        back_populates="snapshot",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+        order_by="MeshLinkRow.id",
+    )
+
+
+class SnapshotNode(Base):
+    """Knoten eines Snapshots (AVM-Infrastruktur und Clients)."""
+
+    __tablename__ = "snapshot_node"
+    __table_args__ = (UniqueConstraint("snapshot_id", "uid"),)
+
+    id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
+    snapshot_id: Mapped[int] = mapped_column(
+        ForeignKey("topology_snapshot.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    device_id: Mapped[int | None] = mapped_column(ForeignKey("device.id", ondelete="SET NULL"))
+    uid: Mapped[str] = mapped_column(String(64), nullable=False)
+    mac: Mapped[str | None] = mapped_column(String(17))
+    name: Mapped[str | None] = mapped_column(String(255))
+    model: Mapped[str | None] = mapped_column(String(100))
+    firmware_version: Mapped[str | None] = mapped_column(String(32))
+    ip_address: Mapped[str | None] = mapped_column(String(45))
+    node_kind: Mapped[NodeKind] = mapped_column(_str_enum(NodeKind, "node_kind"), nullable=False)
+    device_type: Mapped[DeviceType] = mapped_column(
+        _str_enum(DeviceType, "snapshot_device_type"), nullable=False
+    )
+    mesh_role: Mapped[MeshRole] = mapped_column(
+        _str_enum(MeshRole, "snapshot_mesh_role"), nullable=False
+    )
+    is_meshed: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    parent_uid: Mapped[str | None] = mapped_column(String(64))
+    hops: Mapped[int | None] = mapped_column(Integer)
+    uplink_uid: Mapped[str | None] = mapped_column(String(64))
+
+    snapshot: Mapped[TopologySnapshot] = relationship(back_populates="nodes")
+
+
+class MeshLinkRow(Base):
+    """Gerichtete Verbindung eines Snapshots (Tabelle ``mesh_link``)."""
+
+    __tablename__ = "mesh_link"
+
+    id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
+    snapshot_id: Mapped[int] = mapped_column(
+        ForeignKey("topology_snapshot.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    uid: Mapped[str] = mapped_column(String(64), nullable=False)
+    source_node_id: Mapped[int] = mapped_column(
+        ForeignKey("snapshot_node.id", ondelete="CASCADE"), nullable=False
+    )
+    target_node_id: Mapped[int] = mapped_column(
+        ForeignKey("snapshot_node.id", ondelete="CASCADE"), nullable=False
+    )
+    medium: Mapped[Medium] = mapped_column(_str_enum(Medium, "link_medium"), nullable=False)
+    band: Mapped[WifiBand | None] = mapped_column(_str_enum(WifiBand, "wifi_band"))
+    rate_rx_mbps: Mapped[float | None] = mapped_column(Float)
+    rate_tx_mbps: Mapped[float | None] = mapped_column(Float)
+    max_rate_rx_mbps: Mapped[float | None] = mapped_column(Float)
+    max_rate_tx_mbps: Mapped[float | None] = mapped_column(Float)
+    signal_dbm: Mapped[int | None] = mapped_column(Integer)
+    is_backhaul: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    is_uplink: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+
+    snapshot: Mapped[TopologySnapshot] = relationship(back_populates="links")
+    source_node: Mapped[SnapshotNode] = relationship(foreign_keys=[source_node_id])
+    target_node: Mapped[SnapshotNode] = relationship(foreign_keys=[target_node_id])

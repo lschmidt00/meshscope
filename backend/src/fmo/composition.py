@@ -22,6 +22,7 @@ from fmo.application.ports.discovery import (
     Tr064InspectorPort,
 )
 from fmo.application.ports.repositories import UnitOfWorkPort
+from fmo.application.ports.topology import MeshTopologyPort
 from fmo.application.use_cases.discover_devices import DiscoverDevices, DiscoveryOptions
 from fmo.application.use_cases.networks import (
     InspectDevice,
@@ -29,6 +30,7 @@ from fmo.application.use_cases.networks import (
     RefreshNetworkDevices,
     RegisterNetwork,
 )
+from fmo.application.use_cases.topology import RefreshTopology, TopologyQueries
 from fmo.core.config import Settings
 from fmo.infrastructure.clock import SystemClock
 from fmo.infrastructure.discovery.arp_cache import SystemMacLookup
@@ -55,6 +57,7 @@ class Adapters:
     descriptions: DescriptionPort
     mac_lookup: MacLookupPort
     inspector: Tr064InspectorPort
+    topology: MeshTopologyPort
     credentials: CredentialStorePort
     clock: ClockPort
 
@@ -65,6 +68,9 @@ class Adapters:
             if settings.credential_store == "memory"
             else KeyringCredentialStore(settings.credential_service_name)
         )
+        fritz = FritzConnectionInspector(
+            timeout_s=settings.tr064_timeout_s, use_tls=settings.tr064_use_tls
+        )
         return cls(
             interfaces=PsutilInterfaceEnumerator(),
             ssdp=AsyncSsdpSearcher(),
@@ -72,9 +78,8 @@ class Adapters:
             prober=AsyncTcpProber(),
             descriptions=HttpDescriptionFetcher(),
             mac_lookup=SystemMacLookup(),
-            inspector=FritzConnectionInspector(
-                timeout_s=settings.tr064_timeout_s, use_tls=settings.tr064_use_tls
-            ),
+            inspector=fritz,
+            topology=fritz,
             credentials=credentials,
             clock=SystemClock(),
         )
@@ -90,6 +95,8 @@ class Services:
     register_network: RegisterNetwork
     refresh_network: RefreshNetworkDevices
     networks: NetworkQueries
+    refresh_topology: RefreshTopology
+    topology: TopologyQueries
 
     @classmethod
     def build(cls, settings: Settings, database: Database, adapters: Adapters) -> Services:
@@ -123,6 +130,13 @@ class Services:
                 clock=adapters.clock,
             ),
             networks=NetworkQueries(uow_factory=uow_factory, credentials=adapters.credentials),
+            refresh_topology=RefreshTopology(
+                reader=adapters.topology,
+                uow_factory=uow_factory,
+                credentials=adapters.credentials,
+                clock=adapters.clock,
+            ),
+            topology=TopologyQueries(uow_factory=uow_factory),
         )
 
 

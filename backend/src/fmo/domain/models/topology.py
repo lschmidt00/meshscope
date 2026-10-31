@@ -1,0 +1,266 @@
+"""Domänenmodelle der Mesh-Topologie.
+
+Zwei Ebenen:
+
+* **Beobachtung** (``Observed*``, ``MeshObservation``): neutral aufbereitete Rohdaten aus
+  der AVM-Mesh-Liste – ungerichtet, evtl. doppelt, inkl. getrennter Verbindungen.
+* **Topologie** (``TopologyNode``, ``TopologyLink``, ``Topology``): bereinigter, gerichteter
+  Graph mit klassifizierten Knoten, Uplinks und Hop-Distanzen zum Mesh Master.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import ipaddress
+from collections import Counter
+from collections.abc import Iterator
+from dataclasses import dataclass, field
+from enum import StrEnum
+
+from fmo.domain.models.device import DeviceType, MeshRole
+from fmo.domain.models.mac import MacAddress
+
+
+class NodeKind(StrEnum):
+    """Rolle eines Knotens in der Topologie (Phase-4-Klassifikation)."""
+
+    MESH_MASTER = "mesh_master"
+    """Verwaltet das Mesh (immer eine FRITZ!Box)."""
+
+    MESH_REPEATER = "mesh_repeater"
+    """AVM-Gerät im Mesh, das vom Master gesteuert wird (Repeater oder FRITZ!Box)."""
+
+    AVM_ROUTER = "avm_router"
+    """FRITZ!Box außerhalb des Mesh (z. B. als einfacher IP-Client)."""
+
+    REPEATER = "repeater"
+    """AVM-Repeater außerhalb des Mesh."""
+
+    POWERLINE = "powerline"
+    """FRITZ!Powerline-Adapter (im Mesh oder nicht)."""
+
+    CLIENT = "client"
+    """Endgerät (Laptop, Smartphone, …) oder Fremdgerät."""
+
+    @property
+    def is_infrastructure(self) -> bool:
+        return self is not NodeKind.CLIENT
+
+
+class Medium(StrEnum):
+    LAN = "lan"
+    WLAN = "wlan"
+    PLC = "plc"
+    """Powerline (Stromnetz)."""
+    UNKNOWN = "unknown"
+
+
+class WifiBand(StrEnum):
+    GHZ_2_4 = "2.4GHz"
+    GHZ_5 = "5GHz"
+    GHZ_6 = "6GHz"
+
+
+IPAddress = ipaddress.IPv4Address | ipaddress.IPv6Address
+
+
+# --------------------------------------------------------------------------- Beobachtung
+@dataclass(frozen=True, slots=True)
+class ObservedInterface:
+    uid: str
+    name: str
+    medium: Medium
+    mac: MacAddress | None = None
+    band: WifiBand | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class ObservedNode:
+    uid: str
+    mac: MacAddress | None
+    name: str | None
+    model: str | None
+    manufacturer: str | None
+    firmware_version: str | None
+    mesh_role: MeshRole
+    is_meshed: bool
+    ip_address: IPAddress | None = None
+    interfaces: tuple[ObservedInterface, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class ObservedLink:
+    uid: str
+    node_1_uid: str
+    node_2_uid: str
+    medium: Medium
+    connected: bool = True
+    band: WifiBand | None = None
+    interface_1_uid: str | None = None
+    interface_2_uid: str | None = None
+    cur_rate_rx_mbps: float | None = None
+    cur_rate_tx_mbps: float | None = None
+    max_rate_rx_mbps: float | None = None
+    max_rate_tx_mbps: float | None = None
+    signal_dbm: int | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class MeshObservation:
+    nodes: tuple[ObservedNode, ...]
+    links: tuple[ObservedLink, ...]
+
+
+# --------------------------------------------------------------------------- Topologie
+@dataclass(frozen=True, slots=True)
+class TopologyNode:
+    uid: str
+    mac: MacAddress | None
+    name: str | None
+    model: str | None
+    firmware_version: str | None
+    ip_address: IPAddress | None
+    kind: NodeKind
+    device_type: DeviceType
+    mesh_role: MeshRole
+    is_meshed: bool
+    parent_uid: str | None = None
+    hops: int | None = None
+    """Anzahl der Verbindungen bis zum Master (Master = 0, nicht erreichbar = ``None``)."""
+    uplink_uid: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class TopologyLink:
+    """Gerichtete Verbindung: ``source`` liegt näher am Master als ``target``.
+
+    Raten aus Sicht des Ziels: ``rx`` = Empfang am Zielknoten (Downlink), ``tx`` = Senden.
+    """
+
+    uid: str
+    source_uid: str
+    target_uid: str
+    medium: Medium
+    band: WifiBand | None
+    cur_rate_rx_mbps: float | None
+    cur_rate_tx_mbps: float | None
+    max_rate_rx_mbps: float | None
+    max_rate_tx_mbps: float | None
+    signal_dbm: int | None
+    is_backhaul: bool
+    """Verbindung zwischen zwei Infrastrukturknoten (Mesh-Backbone)."""
+    is_uplink: bool
+    """Gewählte Anbindung des Zielknotens an seinen Elternknoten."""
+
+    @property
+    def rate_ratio(self) -> float | None:
+        """Verhältnis aktuelle/maximale Rate (Mittel aus rx/tx), 0…1."""
+        ratios = [
+            cur / max_
+            for cur, max_ in (
+                (self.cur_rate_rx_mbps, self.max_rate_rx_mbps),
+                (self.cur_rate_tx_mbps, self.max_rate_tx_mbps),
+            )
+            if cur is not None and max_
+        ]
+        if not ratios:
+            return None
+        return round(min(sum(ratios) / len(ratios), 1.0), 4)
+
+
+@dataclass(frozen=True, slots=True)
+class Topology:
+    root_uid: str | None
+    nodes: tuple[TopologyNode, ...]
+    links: tuple[TopologyLink, ...]
+    _index: dict[str, TopologyNode] = field(init=False, repr=False, compare=False, hash=False)
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "_index", {node.uid: node for node in self.nodes})
+
+    def node(self, uid: str) -> TopologyNode | None:
+        return self._index.get(uid)
+
+    @property
+    def root(self) -> TopologyNode | None:
+        return self.node(self.root_uid) if self.root_uid else None
+
+    @property
+    def infrastructure(self) -> tuple[TopologyNode, ...]:
+        return tuple(n for n in self.nodes if n.kind.is_infrastructure)
+
+    @property
+    def clients(self) -> tuple[TopologyNode, ...]:
+        return tuple(n for n in self.nodes if n.kind is NodeKind.CLIENT)
+
+    def children(self, uid: str) -> tuple[TopologyNode, ...]:
+        return tuple(n for n in self.nodes if n.parent_uid == uid)
+
+    def uplink_of(self, uid: str) -> TopologyLink | None:
+        node = self.node(uid)
+        if node is None or node.uplink_uid is None:
+            return None
+        return next((link for link in self.links if link.uid == node.uplink_uid), None)
+
+    def path_to_root(self, uid: str) -> tuple[TopologyNode, ...]:
+        """Knoten vom gegebenen Knoten bis einschließlich Master; leer, wenn nicht erreichbar."""
+        path: list[TopologyNode] = []
+        current = self.node(uid)
+        while current is not None:
+            path.append(current)
+            if current.uid == self.root_uid:
+                return tuple(path)
+            current = self.node(current.parent_uid) if current.parent_uid else None
+        return ()
+
+    def count_by_kind(self) -> dict[NodeKind, int]:
+        counts = Counter(node.kind for node in self.nodes)
+        return {kind: counts.get(kind, 0) for kind in NodeKind}
+
+    def iter_tree(self) -> Iterator[tuple[TopologyNode, int]]:
+        """Tiefensuche ab dem Master: (Knoten, Tiefe). Nicht erreichbare Knoten folgen am Ende."""
+        seen: set[str] = set()
+
+        def walk(node: TopologyNode, depth: int) -> Iterator[tuple[TopologyNode, int]]:
+            seen.add(node.uid)
+            yield node, depth
+            for child in sorted(self.children(node.uid), key=_tree_order):
+                if child.uid not in seen:
+                    yield from walk(child, depth + 1)
+
+        if self.root is not None:
+            yield from walk(self.root, 0)
+        for node in sorted(self.nodes, key=_tree_order):
+            if node.uid not in seen:
+                seen.add(node.uid)
+                yield node, 0
+
+    def structure_hash(self) -> str:
+        """Fingerabdruck der Infrastruktur und ihrer Uplinks – ohne Raten und Clients.
+
+        Ändert sich nur, wenn Geräte hinzukommen/wegfallen, ihre Rolle wechseln oder sich
+        anders anbinden (z. B. Repeater wechselt von 5 GHz auf 2,4 GHz oder auf LAN).
+        """
+        parts: list[str] = []
+        for node in sorted(self.infrastructure, key=lambda n: (str(n.mac), n.uid)):
+            parent = self.node(node.parent_uid) if node.parent_uid else None
+            uplink = self.uplink_of(node.uid)
+            parts.append(
+                "|".join(
+                    [
+                        str(node.mac or node.uid),
+                        node.kind.value,
+                        str(parent.mac or parent.uid) if parent else "-",
+                        uplink.medium.value if uplink else "-",
+                        uplink.band.value if uplink and uplink.band else "-",
+                    ]
+                )
+            )
+        return hashlib.sha256("\n".join(parts).encode()).hexdigest()
+
+
+_KIND_ORDER = {kind: index for index, kind in enumerate(NodeKind)}
+
+
+def _tree_order(node: TopologyNode) -> tuple[int, str]:
+    return (_KIND_ORDER[node.kind], (node.name or node.model or node.uid).lower())

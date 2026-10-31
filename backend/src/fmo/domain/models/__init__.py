@@ -11,6 +11,18 @@ from fmo.domain.models.discovery import (
 )
 from fmo.domain.models.mac import MacAddress
 from fmo.domain.models.measurement import MeasurementResolution, MeasurementSubject
+from fmo.domain.models.topology import (
+    Medium,
+    MeshObservation,
+    NodeKind,
+    ObservedInterface,
+    ObservedLink,
+    ObservedNode,
+    Topology,
+    TopologyLink,
+    TopologyNode,
+    WifiBand,
+)
 
 __all__ = [
     "Credentials",
@@ -21,7 +33,17 @@ __all__ = [
     "MacAddress",
     "MeasurementResolution",
     "MeasurementSubject",
+    "Medium",
+    "MeshObservation",
     "MeshRole",
     "NetworkInterface",
+    "NodeKind",
+    "ObservedInterface",
+    "ObservedLink",
+    "ObservedNode",
+    "Topology",
+    "TopologyLink",
+    "TopologyNode",
+    "WifiBand",
     "parse_lan_address",
 ]

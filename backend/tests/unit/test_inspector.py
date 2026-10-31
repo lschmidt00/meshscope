@@ -305,3 +305,67 @@ def test_node_mac_aliases() -> None:
     }
     assert MacAddress.parse("A4:83:E7:12:34:56") in aliases  # auch Clients, schadet nicht
     assert node_mac_aliases({"nodes": "kaputt"}) == {}
+
+
+TOPOLOGY_RAW = json.loads((FIXTURES / "meshlist_topology.json").read_text(encoding="utf-8"))
+BOX_6690_INFO = {
+    **DEVICE_INFO,
+    "NewModelName": "FRITZ!Box 6690 Cable",
+    "NewSoftwareVersion": "268.08.25",
+}
+
+
+def _topology_connection() -> FakeConnection:
+    return FakeConnection(
+        responses={
+            ("DeviceInfo1", "GetInfo"): BOX_6690_INFO,
+            ("LANEthernetInterfaceConfig1", "GetInfo"): {"NewMACAddress": "60:B5:8D:00:00:01"},
+        }
+    )
+
+
+def test_read_topology_with_host_table() -> None:
+    hosts = FakeHosts(
+        topology=TOPOLOGY_RAW,
+        host_attributes=[
+            _host("B6:FC:7D:00:00:02", "192.168.178.26"),
+            _host("A4:83:E7:00:00:01", "192.168.178.40"),
+        ],
+    )
+    inspector, _ = make_inspector(_topology_connection(), hosts)
+    reading = inspector.read_topology(BOX, CREDS)
+
+    assert reading.mesh_available
+    assert reading.device.mesh_role is MeshRole.MASTER
+    assert reading.device.firmware_version == "8.25"
+    ips = {n.uid: n.ip_address for n in reading.observation.nodes}
+    assert ips["n-box"] == BOX  # eigene Adresse ergänzt
+    assert str(ips["n-rep"]) == "192.168.178.26"  # über Uplink-MAC
+    assert str(ips["n-laptop"]) == "192.168.178.40"
+    assert len(reading.observation.links) == 19
+
+
+def test_read_topology_without_mesh_list() -> None:
+    inspector, _ = make_inspector(hosts=FakeHosts(topology=FritzActionError("kein Master")))
+    reading = inspector.read_topology(BOX, CREDS)
+    assert not reading.mesh_available
+    assert len(reading.observation.nodes) == 1
+    node = reading.observation.nodes[0]
+    assert node.mac == MacAddress.parse("3C:A6:2F:01:02:AB")
+    assert node.ip_address == BOX
+    assert reading.observation.links == ()
+
+
+def test_read_topology_with_unexpected_format() -> None:
+    inspector, _ = make_inspector(hosts=FakeHosts(topology=["keine", "map"]))
+    assert not inspector.read_topology(BOX, CREDS).mesh_available
+    inspector, _ = make_inspector(hosts=FakeHosts(topology={"ohne": "nodes"}))
+    assert not inspector.read_topology(BOX, CREDS).mesh_available
+
+
+def test_read_raw_mesh_list() -> None:
+    inspector, _ = make_inspector(hosts=FakeHosts(topology=TOPOLOGY_RAW))
+    assert inspector.read_raw_mesh_list(BOX, CREDS) is TOPOLOGY_RAW
+    inspector, _ = make_inspector(hosts=FakeHosts(topology=FritzActionError("nein")))
+    with pytest.raises(DeviceUnreachableError, match="keine Mesh-Liste"):
+        inspector.read_raw_mesh_list(BOX, CREDS)

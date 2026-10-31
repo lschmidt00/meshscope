@@ -136,23 +136,37 @@ class RefreshNetworkDevices:
         self._clock = clock
 
     def execute(self, network_id: int) -> NetworkWithDevices:
-        with self._uow_factory() as uow:
-            network = _require_network(uow, network_id)
-            known = uow.networks.list_devices(network_id)
-        if network.credential_ref is None:
-            msg = "Für dieses Netzwerk sind keine Zugangsdaten hinterlegt."
-            raise ConfigurationError(msg)
-        credentials = self._credentials.load(network.credential_ref)
-        if credentials is None:
-            msg = "Die gespeicherten Zugangsdaten wurden im Credential Store nicht gefunden."
-            raise ConfigurationError(msg)
-
-        address = _master_address(network, known)
-        devices = self._inspect.execute(address, credentials)
-
+        access = load_network_access(self._uow_factory, self._credentials, network_id)
+        devices = self._inspect.execute(access.address, access.credentials)
         with self._uow_factory() as uow:
             stored = uow.networks.upsert_devices(network_id, devices, self._clock.now())
-        return NetworkWithDevices(network=network, devices=stored, created=False)
+        return NetworkWithDevices(network=access.network, devices=stored, created=False)
+
+
+@dataclass(frozen=True, slots=True)
+class NetworkAccess:
+    network: StoredNetwork
+    address: IPAddress
+    credentials: Credentials
+
+
+def load_network_access(
+    uow_factory: UnitOfWorkFactory, store: CredentialStorePort, network_id: int
+) -> NetworkAccess:
+    """Lädt Netzwerk, gespeicherte Zugangsdaten und die IP-Adresse des Mesh Masters."""
+    with uow_factory() as uow:
+        network = require_network(uow, network_id)
+        known = uow.networks.list_devices(network_id)
+    if network.credential_ref is None:
+        msg = "Für dieses Netzwerk sind keine Zugangsdaten hinterlegt."
+        raise ConfigurationError(msg)
+    credentials = store.load(network.credential_ref)
+    if credentials is None:
+        msg = "Die gespeicherten Zugangsdaten wurden im Credential Store nicht gefunden."
+        raise ConfigurationError(msg)
+    return NetworkAccess(
+        network=network, address=master_address(network, known), credentials=credentials
+    )
 
 
 class NetworkQueries:
@@ -168,22 +182,22 @@ class NetworkQueries:
 
     def get_network(self, network_id: int) -> StoredNetwork:
         with self._uow_factory() as uow:
-            return _require_network(uow, network_id)
+            return require_network(uow, network_id)
 
     def list_devices(self, network_id: int) -> list[StoredDevice]:
         with self._uow_factory() as uow:
-            _require_network(uow, network_id)
+            require_network(uow, network_id)
             return uow.networks.list_devices(network_id)
 
     def delete_network(self, network_id: int) -> None:
         with self._uow_factory() as uow:
-            network = _require_network(uow, network_id)
+            network = require_network(uow, network_id)
             uow.networks.delete(network_id)
         if network.credential_ref is not None:
             self._credentials.delete(network.credential_ref)
 
 
-def _require_network(uow: UnitOfWorkPort, network_id: int) -> StoredNetwork:
+def require_network(uow: UnitOfWorkPort, network_id: int) -> StoredNetwork:
     network = uow.networks.get(network_id)
     if network is None:
         raise NotFoundError(
@@ -192,7 +206,7 @@ def _require_network(uow: UnitOfWorkPort, network_id: int) -> StoredNetwork:
     return network
 
 
-def _master_address(network: StoredNetwork, devices: list[StoredDevice]) -> IPAddress:
+def master_address(network: StoredNetwork, devices: list[StoredDevice]) -> IPAddress:
     by_mac = {device.mac: device for device in devices}
     preferred = by_mac.get(network.master_mac)
     ordered = [preferred, *devices] if preferred else devices

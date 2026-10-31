@@ -20,6 +20,7 @@ uv pip install -e ".[dev]"
 | Architekturregeln | `uv run lint-imports` |
 | Server starten | `uv run fmo-backend --port 8000` |
 | Geräte im Netz suchen (CLI) | `uv run fmo-discover` · `uv run fmo-discover --ip 192.168.178.1 --user fmo` |
+| Mesh-Baum / anonymer Export | `uv run fmo-discover --ip … --user … --topology` · `… --export-mesh mesh.json` |
 | Neue Migration | `uv run alembic revision --autogenerate -m "beschreibung"` |
 
 Beim Start schreibt der Server **eine** JSON-Zeile nach stdout (Handshake für Tauri), z. B.
@@ -64,14 +65,15 @@ src/fmo/
 ├── core/                    Querschnitt: config, logging (mit Secret-Redaction), errors
 ├── domain/
 │   ├── models/              Value Objects/Entitäten (MacAddress, DiscoveredDevice, Credentials, …)
-│   └── discovery/           Reine Fachlogik: Gerätetyp, Mesh-Rolle, MAC aus UDN, Firmware
+│   ├── discovery/           Reine Fachlogik: Gerätetyp, Mesh-Rolle, MAC aus UDN, Firmware
+│   └── topology/            Klassifikation (Master/Repeater/Powerline …) und Graphaufbau
 ├── application/
 │   ├── ports/               Protocols: Discovery, TR-064, Credentials, Repositories, Clock
 │   ├── use_cases/           DiscoverDevices, InspectDevice, RegisterNetwork, Refresh…, Queries
 │   └── jobs.py              Hintergrund-Jobs (Scans) mit Fortschritt
 ├── infrastructure/
 │   ├── discovery/           psutil-Interfaces, SSDP, DNS, TCP-Probe, tr64desc.xml, ARP-Cache
-│   ├── fritz/               fritzconnection-Inspector, Mesh-Liste
+│   ├── fritz/               fritzconnection-Inspector, Mesh-Liste, Anonymisierung
 │   ├── security/            keyring-Credential-Store
 │   └── persistence/         Database, ORM, Repositories/Unit of Work, Alembic-Migrationen
 └── api/                     App-Factory, Middleware, Problem Details, Token-Auth, Router, Schemas
@@ -92,9 +94,12 @@ src/fmo/
 | DELETE | `/api/v1/networks/{id}` | ja | Netzwerk inkl. Geräte, Messwerte und Zugangsdaten löschen |
 | GET | `/api/v1/networks/{id}/devices` | ja | AVM-Geräte (Modell, Firmware, IP, MAC, Mesh-Rolle) |
 | POST | `/api/v1/networks/{id}/devices/refresh` | ja | Geräte mit gespeicherten Zugangsdaten neu auslesen |
+| POST | `/api/v1/networks/{id}/topology/refresh` | ja | Mesh-Topologie lesen und als Snapshot speichern |
+| GET | `/api/v1/networks/{id}/topology` | ja | Aktuelle Topologie: Knoten (Typ, Eltern, Hops) und Verbindungen (Medium, Band, Raten, Signal) |
+| GET | `/api/v1/networks/{id}/topology/snapshots[/{sid}]` | ja | Snapshot-Historie |
 | GET | `/api/v1/openapi.json`, `/api/v1/docs` | nein | API-Schema / Swagger UI |
 
-Details zur Erkennung: [`../docs/03-geraeteerkennung.md`](../docs/03-geraeteerkennung.md).
+Details: [Geräteerkennung](../docs/03-geraeteerkennung.md) · [Mesh-Topologie](../docs/04-mesh-topologie.md)
 
 Fehler werden als [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457)
 (`application/problem+json`) mit stabilem `code` und `request_id` geliefert.

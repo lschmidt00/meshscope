@@ -1,0 +1,572 @@
+{
+  "schema_version": "5.6.0",
+  "nodes": [
+    {
+      "uid": "n-box",
+      "device_name": "fritz.box",
+      "device_model": "FRITZ!Box 6690 Cable",
+      "device_manufacturer": "AVM",
+      "device_firmware_version": "8.25",
+      "device_mac_address": "60:B5:8D:00:00:01",
+      "is_meshed": true,
+      "mesh_role": "master",
+      "meshd_version": "3.143",
+      "node_interfaces": [
+        {
+          "uid": "ni-box-lan",
+          "name": "LAN:1",
+          "type": "LAN",
+          "mac_address": "60:B5:8D:00:00:01",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-2",
+              "type": "LAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-box",
+              "node_2_uid": "n-7490",
+              "node_interface_1_uid": "ni-box-lan",
+              "node_interface_2_uid": "ni-7490-lan",
+              "max_data_rate_rx": 1000000,
+              "max_data_rate_tx": 1000000,
+              "cur_data_rate_rx": 1000000,
+              "cur_data_rate_tx": 1000000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100
+            },
+            {
+              "uid": "nl-4",
+              "type": "LAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-box",
+              "node_2_uid": "n-plc",
+              "node_interface_1_uid": "ni-box-lan",
+              "node_interface_2_uid": "ni-plc-lan",
+              "max_data_rate_rx": 1000000,
+              "max_data_rate_tx": 1000000,
+              "cur_data_rate_rx": 1000000,
+              "cur_data_rate_tx": 1000000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100
+            },
+            {
+              "uid": "nl-10",
+              "type": "LAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-box",
+              "node_2_uid": "n-gone",
+              "node_interface_1_uid": "ni-box-lan",
+              "node_interface_2_uid": "ni-gone",
+              "max_data_rate_rx": 1000000,
+              "max_data_rate_tx": 1000000,
+              "cur_data_rate_rx": 1000000,
+              "cur_data_rate_tx": 1000000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100
+            }
+          ]
+        },
+        {
+          "uid": "ni-box-5g",
+          "name": "AP:5G:0",
+          "type": "WLAN",
+          "mac_address": "60:B5:8D:00:00:02",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-1",
+              "type": "WLAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-box",
+              "node_2_uid": "n-rep",
+              "node_interface_1_uid": "ni-box-5g",
+              "node_interface_2_uid": "ni-rep-up5",
+              "max_data_rate_rx": 1201000,
+              "max_data_rate_tx": 1201000,
+              "cur_data_rate_rx": 866000,
+              "cur_data_rate_tx": 1200000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100,
+              "rx_rcpi": 104
+            },
+            {
+              "uid": "nl-6",
+              "type": "WLAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-box",
+              "node_2_uid": "n-laptop",
+              "node_interface_1_uid": "ni-box-5g",
+              "node_interface_2_uid": "ni-laptop",
+              "max_data_rate_rx": 1201000,
+              "max_data_rate_tx": 1201000,
+              "cur_data_rate_rx": 650000,
+              "cur_data_rate_tx": 780000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100,
+              "rx_rcpi": 120
+            }
+          ],
+          "ssid": "MeinWLAN",
+          "current_channel": 36
+        },
+        {
+          "uid": "ni-box-2g",
+          "name": "AP:2G:0",
+          "type": "WLAN",
+          "mac_address": "60:B5:8D:00:00:03",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-9",
+              "type": "WLAN",
+              "state": "DISCONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-box",
+              "node_2_uid": "n-rep",
+              "node_interface_1_uid": "ni-box-2g",
+              "node_interface_2_uid": "ni-rep-up2",
+              "max_data_rate_rx": 144000,
+              "max_data_rate_tx": 144000,
+              "cur_data_rate_rx": 0,
+              "cur_data_rate_tx": 0,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100
+            },
+            {
+              "uid": "nl-11",
+              "type": "WLAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-box",
+              "node_2_uid": "n-7490",
+              "node_interface_1_uid": "ni-box-2g",
+              "node_interface_2_uid": "ni-7490-up2",
+              "max_data_rate_rx": 300000,
+              "max_data_rate_tx": 300000,
+              "cur_data_rate_rx": 100000,
+              "cur_data_rate_tx": 100000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100,
+              "rx_rcpi": 90
+            }
+          ],
+          "ssid": "MeinWLAN",
+          "current_channel": 6
+        }
+      ]
+    },
+    {
+      "uid": "n-rep",
+      "device_name": "Repeater-Flur",
+      "device_model": "FRITZ!Repeater 2400",
+      "device_manufacturer": "AVM",
+      "device_firmware_version": "8.25",
+      "device_mac_address": "B4:FC:7D:00:00:01",
+      "is_meshed": true,
+      "mesh_role": "slave",
+      "meshd_version": "3.143",
+      "node_interfaces": [
+        {
+          "uid": "ni-rep-up5",
+          "name": "UPLINK:5G:0",
+          "type": "WLAN",
+          "mac_address": "B6:FC:7D:00:00:02",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-1",
+              "type": "WLAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-box",
+              "node_2_uid": "n-rep",
+              "node_interface_1_uid": "ni-box-5g",
+              "node_interface_2_uid": "ni-rep-up5",
+              "max_data_rate_rx": 1201000,
+              "max_data_rate_tx": 1201000,
+              "cur_data_rate_rx": 866000,
+              "cur_data_rate_tx": 1200000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100,
+              "rx_rcpi": 104
+            }
+          ]
+        },
+        {
+          "uid": "ni-rep-up2",
+          "name": "UPLINK:2G:0",
+          "type": "WLAN",
+          "mac_address": "B6:FC:7D:00:00:03",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-9",
+              "type": "WLAN",
+              "state": "DISCONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-box",
+              "node_2_uid": "n-rep",
+              "node_interface_1_uid": "ni-box-2g",
+              "node_interface_2_uid": "ni-rep-up2",
+              "max_data_rate_rx": 144000,
+              "max_data_rate_tx": 144000,
+              "cur_data_rate_rx": 0,
+              "cur_data_rate_tx": 0,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100
+            }
+          ]
+        },
+        {
+          "uid": "ni-rep-5g",
+          "name": "AP:5G:0",
+          "type": "WLAN",
+          "mac_address": "B4:FC:7D:00:00:04",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-7",
+              "type": "WLAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-rep",
+              "node_2_uid": "n-phone",
+              "node_interface_1_uid": "ni-rep-5g",
+              "node_interface_2_uid": "ni-phone",
+              "max_data_rate_rx": 866000,
+              "max_data_rate_tx": 866000,
+              "cur_data_rate_rx": 390000,
+              "cur_data_rate_tx": 433000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100,
+              "rx_rcpi": 255
+            }
+          ]
+        },
+        {
+          "uid": "ni-rep-2g",
+          "name": "AP:2G:0",
+          "type": "WLAN",
+          "mac_address": "B4:FC:7D:00:00:05",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-3",
+              "type": "WLAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-rep",
+              "node_2_uid": "n-1750",
+              "node_interface_1_uid": "ni-rep-2g",
+              "node_interface_2_uid": "ni-1750-up2",
+              "max_data_rate_rx": 300000,
+              "max_data_rate_tx": 300000,
+              "cur_data_rate_rx": 72000,
+              "cur_data_rate_tx": 144000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100,
+              "rx_rcpi": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "n-7490",
+      "device_name": "fritz-buero",
+      "device_model": "FRITZ!Box 7490",
+      "device_manufacturer": "AVM",
+      "device_firmware_version": "07.62",
+      "device_mac_address": "38:10:D5:00:00:01",
+      "is_meshed": true,
+      "mesh_role": "slave",
+      "meshd_version": "3.143",
+      "node_interfaces": [
+        {
+          "uid": "ni-7490-lan",
+          "name": "LAN:1",
+          "type": "LAN",
+          "mac_address": "38:10:D5:00:00:01",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-2",
+              "type": "LAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-box",
+              "node_2_uid": "n-7490",
+              "node_interface_1_uid": "ni-box-lan",
+              "node_interface_2_uid": "ni-7490-lan",
+              "max_data_rate_rx": 1000000,
+              "max_data_rate_tx": 1000000,
+              "cur_data_rate_rx": 1000000,
+              "cur_data_rate_tx": 1000000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100
+            }
+          ]
+        },
+        {
+          "uid": "ni-7490-up2",
+          "name": "UPLINK:2G:0",
+          "type": "WLAN",
+          "mac_address": "38:10:D5:00:00:02",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-11",
+              "type": "WLAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-box",
+              "node_2_uid": "n-7490",
+              "node_interface_1_uid": "ni-box-2g",
+              "node_interface_2_uid": "ni-7490-up2",
+              "max_data_rate_rx": 300000,
+              "max_data_rate_tx": 300000,
+              "cur_data_rate_rx": 100000,
+              "cur_data_rate_tx": 100000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100,
+              "rx_rcpi": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "n-1750",
+      "device_name": "Repeater-Keller",
+      "device_model": "FRITZ!WLAN Repeater 1750E",
+      "device_manufacturer": "AVM",
+      "device_firmware_version": "7.32",
+      "device_mac_address": "38:10:D5:00:00:10",
+      "is_meshed": true,
+      "mesh_role": "slave",
+      "meshd_version": "3.143",
+      "node_interfaces": [
+        {
+          "uid": "ni-1750-up2",
+          "name": "UPLINK:2G:0",
+          "type": "WLAN",
+          "mac_address": "3A:10:D5:00:00:11",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-3",
+              "type": "WLAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-rep",
+              "node_2_uid": "n-1750",
+              "node_interface_1_uid": "ni-rep-2g",
+              "node_interface_2_uid": "ni-1750-up2",
+              "max_data_rate_rx": 300000,
+              "max_data_rate_tx": 300000,
+              "cur_data_rate_rx": 72000,
+              "cur_data_rate_tx": 144000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100,
+              "rx_rcpi": 80
+            }
+          ]
+        },
+        {
+          "uid": "ni-1750-lan",
+          "name": "LAN:1",
+          "type": "LAN",
+          "mac_address": "38:10:D5:00:00:10",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-8",
+              "type": "LAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-1750",
+              "node_2_uid": "n-tv",
+              "node_interface_1_uid": "ni-1750-lan",
+              "node_interface_2_uid": "ni-tv",
+              "max_data_rate_rx": 100000,
+              "max_data_rate_tx": 100000,
+              "cur_data_rate_rx": 100000,
+              "cur_data_rate_tx": 100000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "n-plc",
+      "device_name": "Powerline-Wohnzimmer",
+      "device_model": "FRITZ!Powerline 1260E",
+      "device_manufacturer": "AVM",
+      "device_firmware_version": "7.29",
+      "device_mac_address": "44:4E:6D:00:00:01",
+      "is_meshed": true,
+      "mesh_role": "slave",
+      "meshd_version": "3.143",
+      "node_interfaces": [
+        {
+          "uid": "ni-plc-lan",
+          "name": "LAN:1",
+          "type": "LAN",
+          "mac_address": "44:4E:6D:00:00:01",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-4",
+              "type": "LAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-box",
+              "node_2_uid": "n-plc",
+              "node_interface_1_uid": "ni-box-lan",
+              "node_interface_2_uid": "ni-plc-lan",
+              "max_data_rate_rx": 1000000,
+              "max_data_rate_tx": 1000000,
+              "cur_data_rate_rx": 1000000,
+              "cur_data_rate_tx": 1000000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100
+            }
+          ]
+        },
+        {
+          "uid": "ni-plc-plc",
+          "name": "PLC",
+          "type": "PLC",
+          "mac_address": "44:4E:6D:00:00:02",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-5",
+              "type": "PLC",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-plc",
+              "node_2_uid": "n-plc2",
+              "node_interface_1_uid": "ni-plc-plc",
+              "node_interface_2_uid": "ni-plc2-plc",
+              "max_data_rate_rx": 1200000,
+              "max_data_rate_tx": 1200000,
+              "cur_data_rate_rx": 400000,
+              "cur_data_rate_tx": 380000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "n-plc2",
+      "device_name": "Powerline-Garage",
+      "device_model": "FRITZ!Powerline 1220E",
+      "device_manufacturer": "AVM",
+      "device_firmware_version": "7.27",
+      "device_mac_address": "44:4E:6D:00:00:10",
+      "is_meshed": false,
+      "mesh_role": "unknown",
+      "meshd_version": "3.143",
+      "node_interfaces": [
+        {
+          "uid": "ni-plc2-plc",
+          "name": "PLC",
+          "type": "PLC",
+          "mac_address": "44:4E:6D:00:00:11",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-5",
+              "type": "PLC",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-plc",
+              "node_2_uid": "n-plc2",
+              "node_interface_1_uid": "ni-plc-plc",
+              "node_interface_2_uid": "ni-plc2-plc",
+              "max_data_rate_rx": 1200000,
+              "max_data_rate_tx": 1200000,
+              "cur_data_rate_rx": 400000,
+              "cur_data_rate_tx": 380000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "n-laptop",
+      "device_name": "Laptop",
+      "device_model": "",
+      "device_manufacturer": "",
+      "device_firmware_version": "",
+      "device_mac_address": "A4:83:E7:00:00:01",
+      "is_meshed": false,
+      "mesh_role": "unknown",
+      "meshd_version": "3.143",
+      "node_interfaces": [
+        {
+          "uid": "ni-laptop",
+          "name": "WLAN",
+          "type": "WLAN",
+          "mac_address": "A4:83:E7:00:00:01",
+          "blocking_state": "NOT_BLOCKED",
+          "node_links": [
+            {
+              "uid": "nl-6",
+              "type": "WLAN",
+              "state": "CONNECTED",
+              "last_connected": 1761950000,
+              "node_1_uid": "n-box",
+              "node_2_uid": "n-laptop",
+              "node_interface_1_uid": "ni-box-5g",
+              "node_interface_2_uid": "ni-laptop",
+              "max_data_rate_rx": 1201000,
+              "max_data_rate_tx": 1201000,
+              "cur_data_rate_rx": 650000,
+              "cur_data_rate_tx": 780000,
+              "cur_availability_rx": 100,
+              "cur_availability_tx": 100,
+              "rx_rcpi": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "n-phone",
+      "device_name": "Smartphone",
+      "device_model": "",
+      "device_manufacturer": "",
+      "device_firmware_version": "",
+      "device_mac_address": "DA:A1:19:00:00:01",
+      "is_meshed": false,
+      "mesh_role": "unknown",
+      "meshd_version": "3.143",
+      "node_interfaces": []
+    },
+    {
+      "uid": "n-tv",
+      "device_name": "Fernseher",
+      "device_model": "SmartTV 55",
+      "device_manufacturer": "Example",
+      "device_firmware_version": "",
+      "device_mac_address": "00:09:DF:00:00:01",
+      "is_meshed": false,
+      "mesh_role": "unknown",
+      "meshd_version": "3.143",
+      "node_interfaces": []
+    }
+  ]
+}

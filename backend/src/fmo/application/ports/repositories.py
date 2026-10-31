@@ -8,7 +8,7 @@ from datetime import datetime
 from types import TracebackType
 from typing import Protocol, Self
 
-from fmo.domain.models import DeviceType, DiscoveredDevice, MacAddress, MeshRole
+from fmo.domain.models import DeviceType, DiscoveredDevice, MacAddress, MeshRole, Topology
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,12 +68,54 @@ class NetworkRepositoryPort(Protocol):
     def list_devices(self, network_id: int) -> list[StoredDevice]: ...
 
 
+@dataclass(frozen=True, slots=True)
+class SnapshotSummary:
+    id: int
+    network_id: int
+    captured_at: datetime
+    structure_hash: str
+    mesh_available: bool
+    node_count: int
+    infrastructure_count: int
+    link_count: int
+
+
+@dataclass(frozen=True, slots=True)
+class StoredSnapshot:
+    summary: SnapshotSummary
+    topology: Topology
+
+
+class TopologyRepositoryPort(Protocol):
+    def save(
+        self,
+        network_id: int,
+        topology: Topology,
+        captured_at: datetime,
+        *,
+        mesh_available: bool,
+    ) -> StoredSnapshot: ...
+
+    def latest(self, network_id: int) -> StoredSnapshot | None: ...
+
+    def get(self, network_id: int, snapshot_id: int) -> StoredSnapshot | None: ...
+
+    def list_summaries(self, network_id: int, *, limit: int, offset: int) -> list[SnapshotSummary]:
+        """Neueste zuerst."""
+        ...
+
+    def count(self, network_id: int) -> int: ...
+
+
 class UnitOfWorkPort(Protocol):
     """Transaktionsklammer: alle Änderungen innerhalb von ``with`` werden gemeinsam
     übernommen oder verworfen."""
 
     @property
     def networks(self) -> NetworkRepositoryPort: ...
+
+    @property
+    def topology(self) -> TopologyRepositoryPort: ...
 
     def __enter__(self) -> Self: ...
 

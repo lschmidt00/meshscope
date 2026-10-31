@@ -7,8 +7,10 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 from fmo.application.ports.discovery import IPAddress, SsdpResponse
+from fmo.application.ports.topology import TopologyReading
 from fmo.composition import Adapters
 from fmo.core.errors import DeviceAuthenticationError
 from fmo.domain.models import (
@@ -129,6 +131,28 @@ class FakeInspector:
         return list(self.devices)
 
 
+@dataclass
+class FakeTopologyReader:
+    reading: TopologyReading | None = None
+    raw: dict[str, Any] = field(default_factory=dict)
+    password: str = "richtig"
+    calls: list[IPAddress] = field(default_factory=list)
+
+    def _check(self, address: IPAddress, credentials: Credentials) -> None:
+        self.calls.append(address)
+        if credentials.password != self.password:
+            raise DeviceAuthenticationError
+
+    def read_topology(self, address: IPAddress, credentials: Credentials) -> TopologyReading:
+        self._check(address, credentials)
+        assert self.reading is not None, "FakeTopologyReader ohne reading konfiguriert"
+        return self.reading
+
+    def read_raw_mesh_list(self, address: IPAddress, credentials: Credentials) -> dict[str, Any]:
+        self._check(address, credentials)
+        return self.raw
+
+
 def ssdp_response(sender: ipaddress.IPv4Address, *, server: str = "AVM FRITZ!Box") -> SsdpResponse:
     return SsdpResponse(
         sender=sender,
@@ -148,6 +172,7 @@ def fake_adapters(**overrides: object) -> Adapters:
         "descriptions": FakeDescriptions(),
         "mac_lookup": FakeMacLookup(),
         "inspector": FakeInspector(),
+        "topology": FakeTopologyReader(),
         "credentials": InMemoryCredentialStore(),
         "clock": FixedClock(),
     }

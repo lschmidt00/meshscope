@@ -8,6 +8,8 @@ Beispiele::
     fmo-discover --probe always        # zusätzlich TCP-Scan des eigenen Subnetzes
     fmo-discover --ip 192.168.178.1 --user fmo     # Gerät + Mesh per TR-064 auslesen
     fmo-discover --json                # Ausgabe als JSON
+    fmo-discover --ip 192.168.178.1 --user fmo --topology            # Mesh-Baum
+    fmo-discover --ip 192.168.178.1 --user fmo --export-mesh m.json  # anonymisierter Export
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ import logging
 import sys
 from collections.abc import Callable, Sequence
 from dataclasses import replace
+from pathlib import Path
 from typing import TextIO
 
 from fmo import __version__
@@ -29,11 +32,21 @@ from fmo.application.use_cases.discover_devices import (
     PortProbeMode,
 )
 from fmo.application.use_cases.networks import InspectDevice
+from fmo.application.use_cases.topology import topology_from_reading
 from fmo.composition import Adapters, discovery_options_from
 from fmo.core.config import Settings
 from fmo.core.errors import AppError
 from fmo.core.logging import quiet_third_party_loggers
-from fmo.domain.models import Credentials, DiscoveredDevice, parse_lan_address
+from fmo.domain.models import (
+    Credentials,
+    DiscoveredDevice,
+    Medium,
+    NodeKind,
+    Topology,
+    TopologyNode,
+    parse_lan_address,
+)
+from fmo.infrastructure.fritz.anonymize import anonymize_mesh_list
 
 EXIT_OK = 0
 EXIT_ERROR = 1
@@ -68,6 +81,17 @@ def build_parser() -> argparse.ArgumentParser:
         default=PortProbeMode.AUTO.value,
         help="TCP-Scan des Subnetzes: auto (Standard), always, never",
     )
+    parser.add_argument(
+        "--topology", action="store_true", help="Mesh-Topologie als Baum anzeigen (mit --ip)"
+    )
+    parser.add_argument(
+        "--clients", action="store_true", help="Bei --topology auch Endgeräte einzeln anzeigen"
+    )
+    parser.add_argument(
+        "--export-mesh",
+        metavar="DATEI",
+        help="Mesh-Liste anonymisiert als JSON speichern (mit --ip), z. B. für Fehlerberichte",
+    )
     parser.add_argument("--json", action="store_true", help="Ausgabe als JSON")
     parser.add_argument("--verbose", "-v", action="store_true", help="Diagnose-Logs auf stderr")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -93,6 +117,108 @@ def format_table(devices: Sequence[DiscoveredDevice]) -> str:
             )
         )
     return "\n".join(lines)
+
+
+_KIND_LABELS = {
+    NodeKind.MESH_MASTER: "Mesh Master",
+    NodeKind.MESH_REPEATER: "Mesh Repeater",
+    NodeKind.AVM_ROUTER: "FRITZ!Box (kein Mesh)",
+    NodeKind.REPEATER: "Repeater (kein Mesh)",
+    NodeKind.POWERLINE: "Powerline",
+    NodeKind.CLIENT: "Client",
+}
+_MEDIUM_LABELS = {
+    Medium.LAN: "LAN",
+    Medium.WLAN: "WLAN",
+    Medium.PLC: "Powerline",
+    Medium.UNKNOWN: "?",
+}
+
+
+def _rate(value: float | None) -> str:
+    return "?" if value is None else f"{value:.0f}"
+
+
+def _uplink_text(topology: Topology, node: TopologyNode) -> str:
+    link = topology.uplink_of(node.uid)
+    if link is None:
+        return ""
+    parts = [_MEDIUM_LABELS[link.medium] + (f" {link.band.value}" if link.band else "")]
+    if link.cur_rate_rx_mbps is not None or link.max_rate_rx_mbps is not None:
+        parts.append(
+            f"↓ {_rate(link.cur_rate_rx_mbps)}/{_rate(link.max_rate_rx_mbps)} "
+            f"↑ {_rate(link.cur_rate_tx_mbps)}/{_rate(link.max_rate_tx_mbps)} Mbit/s"
+        )
+    if link.rate_ratio is not None:
+        parts.append(f"{link.rate_ratio:.0%} der Maximalrate")
+    if link.signal_dbm is not None:
+        parts.append(f"{link.signal_dbm} dBm")
+    return " · ".join(parts)
+
+
+def format_tree(topology: Topology, *, show_clients: bool = False) -> str:
+    """Stellt die Topologie als Baum dar; Clients werden standardmäßig nur gezählt."""
+    lines: list[str] = []
+    entries = [
+        (node, depth)
+        for node, depth in topology.iter_tree()
+        if show_clients or node.kind is not NodeKind.CLIENT
+    ]
+    for node, depth in entries:
+        label = node.model or node.name or node.uid
+        details = [f"[{_KIND_LABELS[node.kind]}]"]
+        if node.ip_address:
+            details.append(str(node.ip_address))
+        if node.kind is not NodeKind.CLIENT and node.firmware_version:
+            details.append(f"FW {node.firmware_version}")
+        clients = sum(1 for c in topology.children(node.uid) if c.kind is NodeKind.CLIENT)
+        if clients and not show_clients:
+            details.append(f"{clients} Client(s)")
+        prefix = "" if depth == 0 else "   " * (depth - 1) + "└─ "
+        if node.hops is None and node.uid != topology.root_uid:
+            prefix = "?? "
+            details.append("nicht mit dem Master verbunden")
+        lines.append(f"{prefix}{label}  " + "  ".join(details))
+        uplink = _uplink_text(topology, node)
+        if uplink:
+            lines.append("   " * depth + f"   ↳ {uplink}")
+    return "\n".join(lines)
+
+
+def topology_to_json(topology: Topology) -> dict[str, object]:
+    return {
+        "root_uid": topology.root_uid,
+        "nodes": [
+            {
+                "uid": n.uid,
+                "model": n.model,
+                "name": n.name,
+                "mac": n.mac.value if n.mac else None,
+                "ip_address": str(n.ip_address) if n.ip_address else None,
+                "kind": n.kind.value,
+                "parent_uid": n.parent_uid,
+                "hops": n.hops,
+            }
+            for n in topology.nodes
+        ],
+        "links": [
+            {
+                "uid": link.uid,
+                "source_uid": link.source_uid,
+                "target_uid": link.target_uid,
+                "medium": link.medium.value,
+                "band": link.band.value if link.band else None,
+                "rate_rx_mbps": link.cur_rate_rx_mbps,
+                "rate_tx_mbps": link.cur_rate_tx_mbps,
+                "max_rate_rx_mbps": link.max_rate_rx_mbps,
+                "max_rate_tx_mbps": link.max_rate_tx_mbps,
+                "signal_dbm": link.signal_dbm,
+                "is_uplink": link.is_uplink,
+                "is_backhaul": link.is_backhaul,
+            }
+            for link in topology.links
+        ],
+    }
 
 
 def device_to_json(device: DiscoveredDevice) -> dict[str, object]:
@@ -148,10 +274,18 @@ def main(
     effective_adapters = adapters or Adapters.production(effective_settings)
     prompt = password_prompt or getpass.getpass
 
+    if (args.topology or args.export_mesh) and not args.ip:
+        print("Fehler: --topology und --export-mesh erfordern --ip.", file=sys.stderr)
+        return EXIT_USAGE
+
     try:
         if args.ip:
             password = prompt(f"Passwort für {args.ip}: ")
             credentials = Credentials(username=args.user or None, password=password)
+            if args.export_mesh:
+                return _export_mesh(effective_adapters, args.ip, credentials, args.export_mesh, out)
+            if args.topology:
+                return _show_topology(effective_adapters, args, credentials, out)
             devices = run_inspect(effective_adapters, args.ip, credentials)
             warnings: list[str] = []
         else:
@@ -164,21 +298,65 @@ def main(
     except KeyboardInterrupt:  # pragma: no cover - interaktiv
         return EXIT_ERROR
 
+    _print_devices(devices, warnings, args, out)
+    return EXIT_OK
+
+
+def _print_devices(
+    devices: Sequence[DiscoveredDevice],
+    warnings: Sequence[str],
+    args: argparse.Namespace,
+    out: TextIO,
+) -> None:
     if args.json:
-        payload = {"devices": [device_to_json(d) for d in devices], "warnings": warnings}
+        payload = {"devices": [device_to_json(d) for d in devices], "warnings": list(warnings)}
         out.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+        return
+    if devices:
+        out.write(format_table(devices) + "\n")
     else:
-        if devices:
-            out.write(format_table(devices) + "\n")
-        else:
-            out.write("Keine FRITZ!-Geräte gefunden.\n")
-        for warning in warnings:
-            out.write(f"Hinweis: {warning}\n")
-        if not args.ip and devices:
-            out.write(
-                "\nDie Mesh-Rolle ist ohne Anmeldung unbekannt. Für Details: "
-                "fmo-discover --ip <IP> --user <Benutzer>\n"
-            )
+        out.write("Keine FRITZ!-Geräte gefunden.\n")
+    for warning in warnings:
+        out.write(f"Hinweis: {warning}\n")
+    if not args.ip and devices:
+        out.write(
+            "\nDie Mesh-Rolle ist ohne Anmeldung unbekannt. Für Details: "
+            "fmo-discover --ip <IP> --user <Benutzer>\n"
+        )
+
+
+def _show_topology(
+    adapters: Adapters, args: argparse.Namespace, credentials: Credentials, out: TextIO
+) -> int:
+    reading = adapters.topology.read_topology(parse_lan_address(args.ip), credentials)
+    topology = topology_from_reading(reading, root_mac=None)
+    if args.json:
+        out.write(json.dumps(topology_to_json(topology), ensure_ascii=False, indent=2) + "\n")
+        return EXIT_OK
+    out.write(format_tree(topology, show_clients=args.clients) + "\n")
+    if not reading.mesh_available:
+        out.write("\nHinweis: Das Gerät liefert keine Mesh-Liste (kein Mesh Master?).\n")
+    counts = topology.count_by_kind()
+    out.write(
+        f"\n{len(topology.infrastructure)} AVM-Gerät(e), {counts[NodeKind.CLIENT]} Client(s), "
+        f"{len(topology.links)} Verbindung(en)\n"
+    )
+    return EXIT_OK
+
+
+def _export_mesh(
+    adapters: Adapters, ip: str, credentials: Credentials, path: str, out: TextIO
+) -> int:
+    raw = adapters.topology.read_raw_mesh_list(parse_lan_address(ip), credentials)
+    anonymized = anonymize_mesh_list(raw)
+    target = Path(path)
+    target.write_text(json.dumps(anonymized, ensure_ascii=False, indent=2) + "\n", "utf-8")
+    nodes = anonymized.get("nodes")
+    count = len(nodes) if isinstance(nodes, list) else 0
+    out.write(
+        f"Anonymisierte Mesh-Liste mit {count} Knoten gespeichert: {target.resolve()}\n"
+        "MAC-Adressen, IP-Adressen, Geräte- und Netzwerknamen wurden ersetzt.\n"
+    )
     return EXIT_OK
 
 
