@@ -113,6 +113,25 @@ class Settings(BaseSettings):
     log_file_max_bytes: int = Field(default=5 * 1024 * 1024, gt=0)
     log_file_backup_count: int = Field(default=5, ge=0)
 
+    # --- Geräteerkennung & TR-064 -----------------------------------------
+    discovery_ssdp_timeout_s: float = Field(default=3.0, gt=0, le=30)
+    discovery_description_timeout_s: float = Field(default=3.0, gt=0, le=30)
+    discovery_probe_timeout_s: float = Field(default=0.6, gt=0, le=10)
+    discovery_max_probe_hosts: int = Field(
+        default=1024, ge=0, le=65534, description="Maximale Subnetzgröße für den Port-Scan."
+    )
+    tr064_timeout_s: float = Field(default=10.0, gt=0, le=120)
+    tr064_use_tls: bool = Field(
+        default=False,
+        description="TR-064 über HTTPS (Port 49443). Standard aus, da fritzconnection das "
+        "Zertifikat nicht prüft; die Anmeldung ist per HTTP-Digest auch ohne TLS geschützt.",
+    )
+    credential_store: Literal["system", "memory"] = Field(
+        default="system",
+        description="'system' = Credential Store des Betriebssystems; 'memory' nur für Tests.",
+    )
+    credential_service_name: str = "FritzMeshOptimizer"
+
     # --- Datenbank --------------------------------------------------------
     db_echo: bool = False
     db_busy_timeout_ms: int = Field(default=5000, ge=0)

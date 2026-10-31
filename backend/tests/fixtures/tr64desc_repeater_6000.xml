@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<root xmlns="urn:dslforum-org:device-1-0">
+  <specVersion><major>1</major><minor>0</minor></specVersion>
+  <systemVersion>
+    <HW>235</HW>
+    <Major>235</Major>
+    <Minor>07</Minor>
+    <Patch>58</Patch>
+    <Buildnumber>110001</Buildnumber>
+    <Display>235.07.58</Display>
+  </systemVersion>
+  <device>
+    <deviceType>urn:dslforum-org:device:InternetGatewayDevice:1</deviceType>
+    <friendlyName>FRITZ!Repeater 6000</friendlyName>
+    <manufacturer>AVM</manufacturer>
+    <modelName>FRITZ!Repeater 6000</modelName>
+    <modelNumber>avm</modelNumber>
+    <serialNumber>DC396F0A0B0C</serialNumber>
+    <UDN>uuid:6a1c2409-bccb-40e7-8e6c-DC396F0A0B0C</UDN>
+  </device>
+</root>

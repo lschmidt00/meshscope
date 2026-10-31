@@ -1,8 +1,4 @@
-"""Anwendungscontainer: hält die prozessweiten Abhängigkeiten.
-
-Bewusst ohne DI-Framework: Ein einfacher, typisierter Container, der im FastAPI-State
-liegt und über Dependencies bereitgestellt wird, reicht aus und bleibt nachvollziehbar.
-"""
+"""Anwendungscontainer der HTTP-API und FastAPI-Dependencies."""
 
 from __future__ import annotations
 
@@ -13,6 +9,7 @@ from typing import Annotated
 from fastapi import Depends, Request
 from pydantic import SecretStr
 
+from fmo.composition import Services
 from fmo.core.config import Settings
 from fmo.infrastructure.persistence.database import Database
 
@@ -22,6 +19,7 @@ class AppContainer:
     settings: Settings
     database: Database
     api_token: SecretStr
+    services: Services
     started_monotonic: float = field(default_factory=time.monotonic)
     schema_head: str | None = None
 
@@ -35,4 +33,9 @@ def get_container(request: Request) -> AppContainer:
     return container
 
 
+def get_services(request: Request) -> Services:
+    return get_container(request).services
+
+
 ContainerDep = Annotated[AppContainer, Depends(get_container)]
+ServicesDep = Annotated[Services, Depends(get_services)]

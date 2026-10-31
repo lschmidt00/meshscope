@@ -19,6 +19,7 @@ uv pip install -e ".[dev]"
 | Typprüfung (strict) | `uv run mypy && uv run mypy tests` |
 | Architekturregeln | `uv run lint-imports` |
 | Server starten | `uv run fmo-backend --port 8000` |
+| Geräte im Netz suchen (CLI) | `uv run fmo-discover` · `uv run fmo-discover --ip 192.168.178.1 --user fmo` |
 | Neue Migration | `uv run alembic revision --autogenerate -m "beschreibung"` |
 
 Beim Start schreibt der Server **eine** JSON-Zeile nach stdout (Handshake für Tauri), z. B.
@@ -47,27 +48,53 @@ Alle Einstellungen über Umgebungsvariablen mit Präfix `FMO_` (oder `.env`), CL
 | `FMO_ENVIRONMENT` | `production` | `development` / `production` / `test` |
 | `FMO_ALLOWED_HOSTS` | `127.0.0.1,localhost,tauri.localhost` | Erlaubte Host-Header |
 | `FMO_CORS_ORIGINS` | Tauri-Origins | Für den Vite-Dev-Server z. B. `http://localhost:5173` ergänzen |
+| `FMO_DISCOVERY_SSDP_TIMEOUT_S` | `3.0` | Wartezeit auf SSDP-Antworten |
+| `FMO_DISCOVERY_MAX_PROBE_HOSTS` | `1024` | Größtes Subnetz für den TCP-Fallback-Scan |
+| `FMO_TR064_TIMEOUT_S` | `10.0` | Timeout für TR-064-Aufrufe |
+| `FMO_TR064_USE_TLS` | `false` | TR-064 über HTTPS :49443 (Zertifikat wird von fritzconnection nicht geprüft) |
+| `FMO_CREDENTIAL_STORE` | `system` | `system` = Windows-Anmeldeinformationsverwaltung; `memory` nur für Tests |
 
 ## Aufbau
 
 ```
 src/fmo/
-├── main.py                  CLI-Einstieg, Socket-Bind, Handshake, Uvicorn
+├── main.py                  Server-Einstieg, Socket-Bind, Handshake, Uvicorn
+├── cli.py                   fmo-discover (Diagnose ohne Frontend)
+├── composition.py           Composition Root: Adapter + Use Cases verdrahten (API & CLI)
 ├── core/                    Querschnitt: config, logging (mit Secret-Redaction), errors
-├── domain/models/           Framework-freie Enums und Value Objects (MacAddress, MeshRole, …)
-├── application/             Use Cases und Ports (ab Phase 3)
+├── domain/
+│   ├── models/              Value Objects/Entitäten (MacAddress, DiscoveredDevice, Credentials, …)
+│   └── discovery/           Reine Fachlogik: Gerätetyp, Mesh-Rolle, MAC aus UDN, Firmware
+├── application/
+│   ├── ports/               Protocols: Discovery, TR-064, Credentials, Repositories, Clock
+│   ├── use_cases/           DiscoverDevices, InspectDevice, RegisterNetwork, Refresh…, Queries
+│   └── jobs.py              Hintergrund-Jobs (Scans) mit Fortschritt
 ├── infrastructure/
-│   └── persistence/         Database, ORM-Modelle, UTCDateTime, Alembic-Migrationen
+│   ├── discovery/           psutil-Interfaces, SSDP, DNS, TCP-Probe, tr64desc.xml, ARP-Cache
+│   ├── fritz/               fritzconnection-Inspector, Mesh-Liste
+│   ├── security/            keyring-Credential-Store
+│   └── persistence/         Database, ORM, Repositories/Unit of Work, Alembic-Migrationen
 └── api/                     App-Factory, Middleware, Problem Details, Token-Auth, Router, Schemas
 ```
 
-## Endpunkte (Phase 2)
+## Endpunkte
 
 | Methode | Pfad | Auth | Beschreibung |
 |---|---|---|---|
 | GET | `/api/v1/health` | nein | Prüft Datenbank und Schema-Stand; `503` bei Problemen |
 | GET | `/api/v1/system/info` | ja | Version, Plattform, Datenverzeichnis, Schema-Revision |
+| POST | `/api/v1/discovery/scans` | ja | Netzwerkscan als Job starten → `202` + `Location` |
+| GET | `/api/v1/jobs/{id}` | ja | Fortschritt und Ergebnis eines Jobs |
+| GET | `/api/v1/discovery/candidates` | ja | Ergebnis des letzten erfolgreichen Scans |
+| POST | `/api/v1/discovery/inspect` | ja | Gerät + Mesh per TR-064 auslesen (nichts wird gespeichert) |
+| POST | `/api/v1/networks` | ja | Netzwerk einrichten: auslesen, speichern, Zugangsdaten in Keyring (`201`/`200`) |
+| GET | `/api/v1/networks`, `/api/v1/networks/{id}` | ja | Netzwerke |
+| DELETE | `/api/v1/networks/{id}` | ja | Netzwerk inkl. Geräte, Messwerte und Zugangsdaten löschen |
+| GET | `/api/v1/networks/{id}/devices` | ja | AVM-Geräte (Modell, Firmware, IP, MAC, Mesh-Rolle) |
+| POST | `/api/v1/networks/{id}/devices/refresh` | ja | Geräte mit gespeicherten Zugangsdaten neu auslesen |
 | GET | `/api/v1/openapi.json`, `/api/v1/docs` | nein | API-Schema / Swagger UI |
+
+Details zur Erkennung: [`../docs/03-geraeteerkennung.md`](../docs/03-geraeteerkennung.md).
 
 Fehler werden als [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457)
 (`application/problem+json`) mit stabilem `code` und `request_id` geliefert.
@@ -85,4 +112,9 @@ Fehler werden als [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9
 | **Logs nach stderr, stdout nur für den Handshake** | Die Tauri-Shell kann stdout zuverlässig parsen. |
 | **Request-Middleware fängt unerwartete Fehler selbst ab** | Auch 500-Antworten tragen `request_id` und Problem-Details-Format, ohne interne Details zu verraten. |
 | **Test-Schutz gegen vergessene Migrationen** | `test_schema_matches_orm_models` vergleicht ORM-Metadaten mit dem migrierten Schema. |
+| **Composition Root als eigene Schicht** (`fmo.composition`) | API und CLI nutzen dieselbe Verdrahtung; Tests tauschen nur `Adapters` aus. |
+| **Primärerkennung ohne Npcap** (SSDP, DNS, TCP-Probe, ARP-Cache) | Läuft ohne Administratorrechte; `scapy` bleibt optional (Planung A-3). |
+| **MAC aus AVM-UDN** als Fallback | Ohne Anmeldung verfügbar; mit Anmeldung hat TR-064 Vorrang. |
+| **Scans als Hintergrund-Job**, Ergebnis im Speicher | UI bleibt reaktiv; Persistenz der Jobs folgt mit der Historie (Phase 7). |
+| **`RegisterNetwork` ist idempotent** | Erneutes Einrichten aktualisiert Zugangsdaten und Geräte statt `409`. |
 | **`httpx` statt `httpx2`** für den TestClient | Starlette 1.x empfiehlt `httpx2`; das Paket wird erst nach Prüfung übernommen, die Deprecation-Warnung ist gezielt gefiltert. |

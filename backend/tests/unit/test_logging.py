@@ -119,6 +119,7 @@ def test_configure_logging_is_idempotent_and_uses_stderr(tmp_path: Path) -> None
         assert isinstance(handlers[0], logging.StreamHandler)
         assert handlers[0].stream is sys.stderr
         assert logging.getLogger("uvicorn.access").disabled
+        assert logging.getLogger("fritzconnection").level == logging.CRITICAL
     finally:
         _reset_root_logging()
 

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<root xmlns="urn:schemas-upnp-org:device-1-0">
+  <specVersion><major>1</major><minor>0</minor></specVersion>
+  <device>
+    <deviceType>urn:schemas-upnp-org:device:MediaRenderer:1</deviceType>
+    <friendlyName>Wohnzimmer TV</friendlyName>
+    <manufacturer>Example Electronics</manufacturer>
+    <modelName>SmartTV 55</modelName>
+    <UDN>uuid:00000000-0000-0000-0000-112233445566</UDN>
+  </device>
+</root>

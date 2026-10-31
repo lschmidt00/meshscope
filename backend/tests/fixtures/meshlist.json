@@ -1,0 +1,83 @@
+{
+  "schema_version": "5.6.0",
+  "nodes": [
+    {
+      "uid": "n-1",
+      "device_name": "fritz.box",
+      "device_model": "FRITZ!Box 7590 AX",
+      "device_manufacturer": "AVM",
+      "device_firmware_version": "7.57",
+      "device_mac_address": "3C:A6:2F:01:02:AB",
+      "is_meshed": true,
+      "mesh_role": "master",
+      "meshd_version": "3.137",
+      "node_interfaces": [
+        {"uid": "ni-1", "name": "AP:5G:0", "type": "WLAN", "mac_address": "3C:A6:2F:01:02:AD", "node_links": []}
+      ]
+    },
+    {
+      "uid": "n-2",
+      "device_name": "Repeater-Flur",
+      "device_model": "FRITZ!Repeater 6000",
+      "device_manufacturer": "AVM",
+      "device_firmware_version": "7.58",
+      "device_mac_address": "DC:39:6F:0A:0B:0C",
+      "is_meshed": true,
+      "mesh_role": "slave",
+      "node_interfaces": []
+    },
+    {
+      "uid": "n-3",
+      "device_name": "Powerline-Keller",
+      "device_model": "FRITZ!Powerline 1260E",
+      "device_manufacturer": "AVM",
+      "device_firmware_version": "7.29",
+      "device_mac_address": "44:4E:6D:00:11:22",
+      "is_meshed": true,
+      "mesh_role": "slave",
+      "node_interfaces": []
+    },
+    {
+      "uid": "n-4",
+      "device_name": "fritz-buero",
+      "device_model": "FRITZ!Box 7530",
+      "device_manufacturer": "AVM",
+      "device_firmware_version": "07.56",
+      "device_mac_address": "E0:28:6D:33:44:55",
+      "is_meshed": true,
+      "mesh_role": "slave",
+      "node_interfaces": []
+    },
+    {
+      "uid": "n-5",
+      "device_name": "alter-repeater",
+      "device_model": "FRITZ!WLAN Repeater 310",
+      "device_manufacturer": "AVM",
+      "device_firmware_version": "",
+      "device_mac_address": "C0:25:06:66:77:88",
+      "is_meshed": false,
+      "mesh_role": "unknown",
+      "node_interfaces": []
+    },
+    {
+      "uid": "n-6",
+      "device_name": "Laptop",
+      "device_model": "",
+      "device_manufacturer": "",
+      "device_mac_address": "A4:83:E7:12:34:56",
+      "is_meshed": false,
+      "mesh_role": "unknown",
+      "node_interfaces": []
+    },
+    {
+      "uid": "n-7",
+      "device_name": "kaputt",
+      "device_model": "FRITZ!Repeater 2400",
+      "device_manufacturer": "AVM",
+      "device_mac_address": "nicht-gueltig",
+      "is_meshed": true,
+      "mesh_role": "slave"
+    },
+    "kein-objekt"
+  ]
+}

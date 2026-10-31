@@ -176,3 +176,15 @@ def configure_logging(settings: Settings) -> None:
     logging.getLogger("sqlalchemy.engine").setLevel(sqlalchemy_level)
     # Alembic protokolliert bei jeder Revisionsabfrage (z. B. im Health-Check) auf INFO.
     logging.getLogger("alembic.runtime.migration").setLevel(logging.WARNING)
+    quiet_third_party_loggers()
+
+
+def quiet_third_party_loggers() -> None:
+    """Begrenzt Logger von Drittbibliotheken.
+
+    ``fritzconnection`` meldet Verbindungsfehler selbst auf ERROR (doppelt zu unseren
+    aussagekräftigeren Meldungen) und kann im DEBUG-Modus SOAP-Inhalte protokollieren.
+    Er wird daher unabhängig vom Log-Level auf CRITICAL begrenzt.
+    """
+    logging.getLogger("fritzconnection").setLevel(logging.CRITICAL)
+    logging.getLogger("urllib3").setLevel(logging.WARNING)

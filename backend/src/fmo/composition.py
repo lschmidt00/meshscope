@@ -1,0 +1,135 @@
+"""Composition Root: verdrahtet Ports, Adapter und Use Cases.
+
+Bewusst ohne DI-Framework. ``Adapters`` bündelt alle austauschbaren Infrastruktur-Teile;
+Tests ersetzen sie durch Fakes, ohne dass Use Cases, Router oder CLI davon wissen.
+Wird von der HTTP-API (``fmo.api``) und der Kommandozeile (``fmo.cli``) gemeinsam genutzt.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from fmo.application.jobs import JobRegistry
+from fmo.application.ports.clock import ClockPort
+from fmo.application.ports.credentials import CredentialStorePort
+from fmo.application.ports.discovery import (
+    DescriptionPort,
+    HostResolverPort,
+    MacLookupPort,
+    NetworkInterfacePort,
+    PortProbePort,
+    SsdpSearchPort,
+    Tr064InspectorPort,
+)
+from fmo.application.ports.repositories import UnitOfWorkPort
+from fmo.application.use_cases.discover_devices import DiscoverDevices, DiscoveryOptions
+from fmo.application.use_cases.networks import (
+    InspectDevice,
+    NetworkQueries,
+    RefreshNetworkDevices,
+    RegisterNetwork,
+)
+from fmo.core.config import Settings
+from fmo.infrastructure.clock import SystemClock
+from fmo.infrastructure.discovery.arp_cache import SystemMacLookup
+from fmo.infrastructure.discovery.description import HttpDescriptionFetcher
+from fmo.infrastructure.discovery.dns import AsyncHostResolver
+from fmo.infrastructure.discovery.interfaces import PsutilInterfaceEnumerator
+from fmo.infrastructure.discovery.port_probe import AsyncTcpProber
+from fmo.infrastructure.discovery.ssdp import AsyncSsdpSearcher
+from fmo.infrastructure.fritz.inspector import FritzConnectionInspector
+from fmo.infrastructure.persistence.database import Database
+from fmo.infrastructure.persistence.repositories import SqlUnitOfWork
+from fmo.infrastructure.security.credential_store import (
+    InMemoryCredentialStore,
+    KeyringCredentialStore,
+)
+
+
+@dataclass(slots=True)
+class Adapters:
+    interfaces: NetworkInterfacePort
+    ssdp: SsdpSearchPort
+    resolver: HostResolverPort
+    prober: PortProbePort
+    descriptions: DescriptionPort
+    mac_lookup: MacLookupPort
+    inspector: Tr064InspectorPort
+    credentials: CredentialStorePort
+    clock: ClockPort
+
+    @classmethod
+    def production(cls, settings: Settings) -> Adapters:
+        credentials: CredentialStorePort = (
+            InMemoryCredentialStore()
+            if settings.credential_store == "memory"
+            else KeyringCredentialStore(settings.credential_service_name)
+        )
+        return cls(
+            interfaces=PsutilInterfaceEnumerator(),
+            ssdp=AsyncSsdpSearcher(),
+            resolver=AsyncHostResolver(),
+            prober=AsyncTcpProber(),
+            descriptions=HttpDescriptionFetcher(),
+            mac_lookup=SystemMacLookup(),
+            inspector=FritzConnectionInspector(
+                timeout_s=settings.tr064_timeout_s, use_tls=settings.tr064_use_tls
+            ),
+            credentials=credentials,
+            clock=SystemClock(),
+        )
+
+
+@dataclass(slots=True)
+class Services:
+    clock: ClockPort
+    jobs: JobRegistry
+    discover: DiscoverDevices
+    discovery_options: DiscoveryOptions
+    inspect: InspectDevice
+    register_network: RegisterNetwork
+    refresh_network: RefreshNetworkDevices
+    networks: NetworkQueries
+
+    @classmethod
+    def build(cls, settings: Settings, database: Database, adapters: Adapters) -> Services:
+        def uow_factory() -> UnitOfWorkPort:
+            return SqlUnitOfWork(database)
+
+        inspect = InspectDevice(adapters.inspector, adapters.mac_lookup)
+        return cls(
+            clock=adapters.clock,
+            jobs=JobRegistry(adapters.clock),
+            discover=DiscoverDevices(
+                interfaces=adapters.interfaces,
+                ssdp=adapters.ssdp,
+                resolver=adapters.resolver,
+                prober=adapters.prober,
+                descriptions=adapters.descriptions,
+                mac_lookup=adapters.mac_lookup,
+            ),
+            discovery_options=discovery_options_from(settings),
+            inspect=inspect,
+            register_network=RegisterNetwork(
+                inspect=inspect,
+                uow_factory=uow_factory,
+                credentials=adapters.credentials,
+                clock=adapters.clock,
+            ),
+            refresh_network=RefreshNetworkDevices(
+                inspect=inspect,
+                uow_factory=uow_factory,
+                credentials=adapters.credentials,
+                clock=adapters.clock,
+            ),
+            networks=NetworkQueries(uow_factory=uow_factory, credentials=adapters.credentials),
+        )
+
+
+def discovery_options_from(settings: Settings) -> DiscoveryOptions:
+    return DiscoveryOptions(
+        ssdp_timeout_s=settings.discovery_ssdp_timeout_s,
+        description_timeout_s=settings.discovery_description_timeout_s,
+        probe_timeout_s=settings.discovery_probe_timeout_s,
+        max_probe_hosts=settings.discovery_max_probe_hosts,
+    )

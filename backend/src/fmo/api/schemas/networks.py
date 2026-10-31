@@ -52,6 +52,13 @@ class DeviceRead(_ReadModel):
     last_seen: datetime
 
 
+class NetworkDetailRead(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    network: MeshNetworkRead
+    devices: list[DeviceRead]
+
+
 class MeasurementRead(_ReadModel):
     id: int
     network_id: int

@@ -1,0 +1,1 @@
+"""Sicherheitsrelevante Adapter (Credential Store)."""

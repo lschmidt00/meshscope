@@ -18,6 +18,12 @@ from fmo.infrastructure.persistence.migrate import upgrade_to_head
 TEST_TOKEN = "t" * 48
 
 
+@pytest.fixture
+def anyio_backend() -> str:
+    """Async-Tests (Marker ``anyio``) laufen auf asyncio – wie der Server."""
+    return "asyncio"
+
+
 @pytest.fixture(autouse=True)
 def _isolate_environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Verhindert, dass FMO_*-Variablen oder eine .env des Entwicklers Tests beeinflussen."""
@@ -36,6 +42,7 @@ def settings(tmp_path: Path) -> Settings:
         data_dir=tmp_path / "data",
         allowed_hosts=["testserver", "127.0.0.1", "localhost"],
         log_file_enabled=False,
+        credential_store="memory",
     )
 
 

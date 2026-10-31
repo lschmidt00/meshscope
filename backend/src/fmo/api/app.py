@@ -15,8 +15,9 @@ from fmo import __version__
 from fmo.api.container import AppContainer
 from fmo.api.errors import register_exception_handlers
 from fmo.api.middleware import REQUEST_ID_HEADER, RequestContextMiddleware
-from fmo.api.routers import health, system
+from fmo.api.routers import discovery, health, jobs, networks, system
 from fmo.api.security import RequireToken
+from fmo.composition import Adapters, Services
 from fmo.core.config import Settings
 from fmo.infrastructure.persistence.database import Database
 from fmo.infrastructure.persistence.migrate import head_revision, upgrade_to_head
@@ -31,6 +32,7 @@ def create_app(
     *,
     api_token: SecretStr,
     database: Database | None = None,
+    adapters: Adapters | None = None,
 ) -> FastAPI:
     """Erzeugt eine vollständig verdrahtete FastAPI-Anwendung.
 
@@ -38,6 +40,7 @@ def create_app(
         settings: Anwendungskonfiguration.
         api_token: Bearer-Token für geschützte Endpunkte.
         database: Optional vorkonfigurierte Datenbank (Tests); sonst aus den Settings.
+        adapters: Optional eigene Infrastruktur-Adapter (Tests); sonst Produktionsadapter.
     """
     settings.ensure_directories()
     db = database or Database(
@@ -45,7 +48,8 @@ def create_app(
         echo=settings.db_echo,
         busy_timeout_ms=settings.db_busy_timeout_ms,
     )
-    container = AppContainer(settings=settings, database=db, api_token=api_token)
+    services = Services.build(settings, db, adapters or Adapters.production(settings))
+    container = AppContainer(settings=settings, database=db, api_token=api_token, services=services)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
@@ -59,6 +63,7 @@ def create_app(
         try:
             yield
         finally:
+            await container.services.jobs.shutdown()
             container.database.dispose()
             logger.info("Backend beendet")
 
@@ -91,6 +96,9 @@ def create_app(
 
     protected = APIRouter(prefix=API_PREFIX, dependencies=[RequireToken])
     protected.include_router(system.router)
+    protected.include_router(discovery.router)
+    protected.include_router(jobs.router)
+    protected.include_router(networks.router)
 
     app.include_router(public)
     app.include_router(protected)

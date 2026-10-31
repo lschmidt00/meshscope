@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<root xmlns="urn:dslforum-org:device-1-0">
+  <specVersion><major>1</major><minor>0</minor></specVersion>
+  <systemVersion>
+    <HW>256</HW>
+    <Major>256</Major>
+    <Minor>07</Minor>
+    <Patch>57</Patch>
+    <Buildnumber>108246</Buildnumber>
+    <Display>256.07.57</Display>
+  </systemVersion>
+  <device>
+    <deviceType>urn:dslforum-org:device:InternetGatewayDevice:1</deviceType>
+    <friendlyName>FRITZ!Box 7590 AX</friendlyName>
+    <manufacturer>AVM</manufacturer>
+    <manufacturerURL>http://www.avm.de</manufacturerURL>
+    <modelDescription>FRITZ!Box 7590 AX</modelDescription>
+    <modelName>FRITZ!Box 7590 AX</modelName>
+    <modelNumber>avm</modelNumber>
+    <modelURL>http://www.avm.de</modelURL>
+    <serialNumber>3CA62F0102AB</serialNumber>
+    <UDN>uuid:739f2409-bccb-40e7-8e6c-3CA62F0102AB</UDN>
+    <iconList/>
+    <serviceList>
+      <service>
+        <serviceType>urn:dslforum-org:service:DeviceInfo:1</serviceType>
+        <serviceId>urn:DeviceInfo-com:serviceId:DeviceInfo1</serviceId>
+        <controlURL>/upnp/control/deviceinfo</controlURL>
+        <eventSubURL>/upnp/control/deviceinfo</eventSubURL>
+        <SCPDURL>/deviceinfoSCPD.xml</SCPDURL>
+      </service>
+    </serviceList>
+    <presentationURL>http://fritz.box</presentationURL>
+  </device>
+</root>
