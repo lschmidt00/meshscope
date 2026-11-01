@@ -10,6 +10,11 @@ Start-Handshake mit der Tauri-Shell (siehe docs/01-systemplanung.md, 3.3):
    ``{"event": "ready", "host": "127.0.0.1", "port": 53127}`` – bei selbst erzeugtem
    Token zusätzlich ``"token"``. stdout wird danach nicht mehr verwendet.
 4. Die Shell pollt ``GET /api/v1/health`` bis ``status == "ok"`` (Migrationen erledigt).
+
+Mit ``--exit-with-parent`` beendet sich das Backend geordnet, sobald stdin geschlossen wird –
+also wenn die Shell endet oder abstürzt. Das ist unter Windows wichtig: Beim Beenden eines
+PyInstaller-Einzeldatei-Programms wird nur dessen Startprozess beendet, nicht der eigentliche
+Python-Prozess. Dieser erbt aber die stdin-Pipe und erkennt so das Ende der Shell.
 """
 
 from __future__ import annotations
@@ -19,8 +24,9 @@ import json
 import logging
 import socket
 import sys
-from collections.abc import Sequence
-from typing import Any, TextIO
+import threading
+from collections.abc import Callable, Sequence
+from typing import Any, BinaryIO, TextIO
 
 import uvicorn
 from pydantic import SecretStr
@@ -49,6 +55,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--token-stdin",
         action="store_true",
         help="API-Token als erste Zeile von stdin lesen (empfohlen für die Desktop-Shell)",
+    )
+    parser.add_argument(
+        "--exit-with-parent",
+        action="store_true",
+        help="Beenden, sobald stdin geschlossen wird (Desktop-Shell beendet oder abgestürzt)",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     return parser
@@ -100,6 +111,23 @@ def bind_socket(host: str, port: int) -> socket.socket:
     return sock
 
 
+def watch_parent(stream: BinaryIO, on_exit: Callable[[], None]) -> threading.Thread:
+    """Ruft ``on_exit`` auf, sobald ``stream`` (stdin) das Dateiende erreicht."""
+
+    def wait_for_eof() -> None:
+        try:
+            while stream.read(4096):
+                pass  # weitere Eingaben werden ignoriert
+        except (OSError, ValueError):
+            pass  # Pipe defekt oder geschlossen – ebenfalls beenden
+        logger.info("stdin geschlossen – Desktop-Shell beendet, Backend fährt herunter")
+        on_exit()
+
+    thread = threading.Thread(target=wait_for_eof, name="parent-watch", daemon=True)
+    thread.start()
+    return thread
+
+
 def ready_message(host: str, port: int, generated_token: SecretStr | None) -> str:
     payload: dict[str, Any] = {"event": "ready", "host": host, "port": port, "version": __version__}
     if generated_token is not None:
@@ -138,6 +166,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         proxy_headers=False,
     )
     server = uvicorn.Server(config)
+    if args.exit_with_parent:
+
+        def request_exit() -> None:
+            server.should_exit = True
+
+        watch_parent(sys.stdin.buffer, request_exit)
     try:
         server.run(sockets=[sock])
     finally:

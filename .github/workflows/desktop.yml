@@ -1,0 +1,68 @@
+name: Desktop-Installer
+
+# Baut den Windows-Installer (NSIS + MSI). Manuell startbar oder automatisch bei Versions-Tags.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows-Installer
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            desktop/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+
+      - name: Backend als Sidecar bauen (PyInstaller)
+        shell: pwsh
+        run: ./scripts/build-sidecar.ps1
+
+      - name: Rauchtest des Sidecars (Handshake, Migrationen, Beenden über stdin)
+        shell: pwsh
+        run: |
+          $triple = (rustc -vV | Select-String "^host: (.+)$").Matches[0].Groups[1].Value
+          uv run --no-project --python 3.12 python scripts/smoke_sidecar.py "desktop/src-tauri/binaries/fmo-backend-$triple.exe"
+
+      - name: Frontend-Abhängigkeiten
+        working-directory: frontend
+        run: npm ci
+
+      - name: Tauri-CLI
+        working-directory: desktop
+        run: npm ci
+
+      - name: Desktop-App und Installer bauen
+        working-directory: desktop
+        run: npm run build
+
+      - name: Installer hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: fritz-mesh-optimizer-windows
+          path: |
+            desktop/src-tauri/target/release/bundle/nsis/*.exe
+            desktop/src-tauri/target/release/bundle/msi/*.msi
+          if-no-files-found: error
+          retention-days: 30

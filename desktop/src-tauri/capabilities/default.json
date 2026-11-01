@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Hauptfenster: nur Kernfunktionen. Das Backend startet die Rust-Seite; das WebView erhält bewusst keine Shell-, Dateisystem- oder HTTP-Rechte.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

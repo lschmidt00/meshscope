@@ -67,8 +67,28 @@ export class ApiClient {
   ) {}
 
   private async send(path: string, options: RequestOptions, accept: string): Promise<Response> {
-    this.connection ??= this.resolver();
-    const { baseUrl, token } = await this.connection;
+    try {
+      return await this.sendOnce(path, options, accept);
+    } catch (error) {
+      // Netzwerkfehler (fetch wirft TypeError): Das Backend wurde evtl. von der Desktop-Shell
+      // neu gestartet und lauscht auf einem neuen Port – Verbindung einmal neu ermitteln.
+      if (!(error instanceof TypeError) || options.signal?.aborted) throw error;
+      this.connection = null;
+      return this.sendOnce(path, options, accept);
+    }
+  }
+
+  private async sendOnce(path: string, options: RequestOptions, accept: string): Promise<Response> {
+    const pending = (this.connection ??= this.resolver());
+    let connection: BackendConnection;
+    try {
+      connection = await pending;
+    } catch (error) {
+      // Fehlgeschlagene Ermittlung nicht zwischenspeichern – der nächste Aufruf versucht es neu.
+      if (this.connection === pending) this.connection = null;
+      throw error;
+    }
+    const { baseUrl, token } = connection;
     const init: RequestInit = {
       method: options.method ?? "GET",
       headers: {

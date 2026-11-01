@@ -15,7 +15,7 @@ Voraussetzungen: Node.js 22, Backend eingerichtet (siehe `../backend/README.md`)
    cd ../backend && FMO_API_TOKEN=<token> uv run fmo-backend --port 8000
    ```
 
-2. Im Frontend `.env.local` anlegen (Vorlage: `.env.example`) mit `VITE_FMO_API_TOKEN=<token>`.
+2. Im Frontend `.env.development.local` anlegen (wird nur vom Entwicklungsserver gelesen, nie in Produktions-Builds übernommen) (Vorlage: `.env.example`) mit `VITE_FMO_API_TOKEN=<token>`.
 
 3. Frontend starten und <http://localhost:5173> öffnen:
 
@@ -44,7 +44,7 @@ src/
 │   ├── openapi.json         Schema des Backends (generiert)
 │   ├── schema.d.ts          TypeScript-Typen (generiert mit openapi-typescript)
 │   ├── types.ts             Kurznamen der Typen
-│   ├── connection.ts        Basis-URL + Token (Tauri-Shell bzw. .env.local)
+│   ├── connection.ts        Basis-URL + Token (Tauri-Shell bzw. .env.development.local)
 │   ├── client.ts            fetch-Wrapper, RFC-9457-Fehler als ApiError
 │   ├── endpoints.ts         typisierte Endpunkte
 │   ├── context.tsx          ApiProvider (in Tests austauschbar)

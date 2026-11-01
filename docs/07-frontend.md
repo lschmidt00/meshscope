@@ -71,5 +71,5 @@ den dunklen Modus (folgt der Windows-Einstellung).
 ## Grenzen
 
 * Die Desktop-Integration (Tauri, Token-Handshake) folgt in Phase 10; bis dahin läuft die
-  Oberfläche im Browser mit Token aus `.env.local`.
+  Oberfläche im Browser mit Token aus `.env.development.local`.
 * Ohne Verlaufsdaten (Phase 7) zeigt der Verlauf erst ab der zweiten manuellen Analyse etwas.

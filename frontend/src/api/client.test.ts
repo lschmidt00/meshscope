@@ -53,6 +53,45 @@ describe("ApiClient", () => {
     await client.request("/b");
     expect(resolver).toHaveBeenCalledTimes(1);
   });
+
+  it("ermittelt die Verbindung nach einem Netzwerkfehler einmal neu", async () => {
+    const resolver = vi
+      .fn()
+      .mockResolvedValueOnce({ baseUrl: "http://127.0.0.1:1", token: "t" })
+      .mockResolvedValueOnce({ baseUrl: "http://127.0.0.1:2", token: "t" });
+    const fetchImpl = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+      .mockResolvedValueOnce(jsonResponse(200, { ok: true }));
+    const client = new ApiClient(resolver, fetchImpl);
+    await expect(client.request("/a")).resolves.toEqual({ ok: true });
+    expect(resolver).toHaveBeenCalledTimes(2);
+    expect(fetchImpl.mock.calls[1]![0]).toBe("http://127.0.0.1:2/api/v1/a");
+  });
+
+  it("wiederholt nicht endlos und nicht bei Abbruch", async () => {
+    const fetchImpl = vi.fn().mockRejectedValue(new TypeError("Failed to fetch"));
+    const client = new ApiClient(async () => ({ baseUrl: "", token: "t" }), fetchImpl);
+    await expect(client.request("/a")).rejects.toThrow("Failed to fetch");
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+
+    const controller = new AbortController();
+    controller.abort();
+    fetchImpl.mockClear();
+    await expect(client.request("/a", { signal: controller.signal })).rejects.toThrow();
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it("speichert eine fehlgeschlagene Verbindungsermittlung nicht", async () => {
+    const resolver = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("Backend startet noch"))
+      .mockResolvedValueOnce({ baseUrl: "", token: "t" });
+    const client = new ApiClient(resolver, vi.fn(async () => jsonResponse(200, {})));
+    await expect(client.request("/a")).rejects.toThrow("Backend startet noch");
+    await expect(client.request("/a")).resolves.toEqual({});
+    expect(resolver).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe("resolveConnection", () => {
@@ -66,6 +105,24 @@ describe("resolveConnection", () => {
       invoke: vi.fn(async () => ({ baseUrl: "http://127.0.0.1:53127/", token: "abc" })) as never,
     };
     await expect(resolveConnection()).resolves.toEqual({ baseUrl: "http://127.0.0.1:53127", token: "abc" });
+  });
+
+  it("wandelt Fehler der Tauri-Shell in ConnectionError", async () => {
+    window.__TAURI_INTERNALS__ = {
+      invoke: vi.fn(async () => {
+        throw "Das Backend ist nicht rechtzeitig gestartet.";
+      }) as never,
+    };
+    const error = await resolveConnection().catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(ConnectionError);
+    expect((error as Error).message).toBe("Das Backend ist nicht rechtzeitig gestartet.");
+
+    window.__TAURI_INTERNALS__ = {
+      invoke: vi.fn(async () => {
+        throw new Error("ipc");
+      }) as never,
+    };
+    await expect(resolveConnection()).rejects.toThrow("ipc");
   });
 
   it("nutzt in der Entwicklung VITE_FMO_API_TOKEN", async () => {

@@ -28,6 +28,10 @@ dev = [
     "mypy>=1.11",
     "import-linter>=2.0",
 ]
+# Einzeldatei-Programm für die Desktop-App (Tauri-Sidecar), siehe packaging/.
+packaging = [
+    "pyinstaller>=6.10,<7",
+]
 
 [project.scripts]
 fmo-backend = "fmo.main:main"

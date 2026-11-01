@@ -4,7 +4,7 @@
  * - Desktop-App (Tauri): Die Shell startet das Backend und liefert beides über den Befehl
  *   `get_backend_connection` (siehe docs/01-systemplanung.md, 3.3).
  * - Entwicklung im Browser: Vite leitet `/api` an das Backend weiter; der Token kommt aus
- *   `VITE_FMO_API_TOKEN` (.env.local).
+ *   `VITE_FMO_API_TOKEN` (.env.development.local).
  */
 export interface BackendConnection {
   baseUrl: string;
@@ -28,13 +28,18 @@ export class ConnectionError extends Error {
 export async function resolveConnection(): Promise<BackendConnection> {
   const tauri = window.__TAURI_INTERNALS__;
   if (tauri) {
-    const connection = await tauri.invoke<BackendConnection>("get_backend_connection");
-    return { baseUrl: connection.baseUrl.replace(/\/$/, ""), token: connection.token };
+    try {
+      const connection = await tauri.invoke<BackendConnection>("get_backend_connection");
+      return { baseUrl: connection.baseUrl.replace(/\/$/, ""), token: connection.token };
+    } catch (error) {
+      // Tauri liefert Fehler der Rust-Seite als einfachen Text.
+      throw new ConnectionError(error instanceof Error ? error.message : String(error));
+    }
   }
   const token = import.meta.env.VITE_FMO_API_TOKEN as string | undefined;
   if (!token) {
     throw new ConnectionError(
-      "Kein API-Token konfiguriert. Für die Entwicklung VITE_FMO_API_TOKEN in frontend/.env.local " +
+      "Kein API-Token konfiguriert. Für die Entwicklung VITE_FMO_API_TOKEN in frontend/.env.development.local " +
         "setzen und das Backend mit demselben FMO_API_TOKEN starten.",
     );
   }

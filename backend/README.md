@@ -22,7 +22,13 @@ uv sync --extra dev
 | Mesh-Baum / anonymer Export | `uv run fmo-discover --ip … --user … --topology` · `… --export-mesh mesh.json` |
 | Health-Score | `uv run fmo-discover --ip … --user … --health` |
 | Empfehlungen | `uv run fmo-discover --ip … --user … --recommendations` |
+| PDF-Bericht (Momentaufnahme) | `uv run fmo-discover --ip … --user … --report bericht.pdf [--anonymize]` |
+| Einzeldatei für die Desktop-App | `../scripts/build-sidecar.sh` (PyInstaller, siehe `packaging/`) |
 | Neue Migration | `uv run alembic revision --autogenerate -m "beschreibung"` |
+
+Die Desktop-Shell startet das Backend mit `--port 0 --token-stdin --exit-with-parent`
+(Token über stdin; Beenden, sobald stdin geschlossen wird), siehe
+[docs/10-desktop-app.md](../docs/10-desktop-app.md).
 
 Beim Start schreibt der Server **eine** JSON-Zeile nach stdout (Handshake für Tauri), z. B.
 `{"event": "ready", "host": "127.0.0.1", "port": 8000, "version": "0.1.0", "token": "…"}`.

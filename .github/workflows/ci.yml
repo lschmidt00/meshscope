@@ -75,3 +75,44 @@ jobs:
 
       - name: Produktions-Build
         run: npm run build
+
+  desktop:
+    name: Desktop-Shell (Rust)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: desktop/src-tauri
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Systembibliotheken für Tauri (WebKitGTK)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libxdo-dev libssl-dev librsvg2-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+
+      # tauri-build verlangt die Sidecar-Datei; für Prüfung und Tests genügt ein Platzhalter.
+      - name: Platzhalter für den Sidecar
+        run: |
+          triple="$(rustc -vV | sed -n 's/^host: //p')"
+          mkdir -p binaries
+          printf '#!/bin/sh\nexit 1\n' > "binaries/fmo-backend-$triple"
+          chmod +x "binaries/fmo-backend-$triple"
+
+      - name: Formatierung
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Tests
+        run: cargo test --locked

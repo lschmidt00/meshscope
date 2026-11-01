@@ -3,6 +3,9 @@ from __future__ import annotations
 import io
 import json
 import socket
+import sys
+import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -98,3 +101,42 @@ def test_main_starts_server_and_prints_handshake(
     assert handshake["port"] > 0
     assert len(handshake["token"]) >= 43
     assert len(ran["sockets"]) == 1  # type: ignore[arg-type]
+
+
+def test_watch_parent_calls_back_on_eof() -> None:
+    called = threading.Event()
+    thread = main_module.watch_parent(io.BytesIO(b"weitere Eingabe\n"), called.set)
+    thread.join(timeout=2)
+    assert called.is_set()
+
+
+def test_watch_parent_treats_broken_pipe_as_exit() -> None:
+    class Broken(io.RawIOBase):
+        def read(self, size: int = -1) -> bytes:
+            raise OSError("Pipe geschlossen")
+
+    called = threading.Event()
+    main_module.watch_parent(Broken(), called.set).join(timeout=2)  # type: ignore[arg-type]
+    assert called.is_set()
+
+
+def test_main_exit_with_parent_stops_server_when_stdin_closes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    observed: dict[str, bool] = {}
+
+    def fake_run(self: uvicorn.Server, sockets: list[socket.socket]) -> None:
+        deadline = time.monotonic() + 2
+        while not self.should_exit and time.monotonic() < deadline:
+            time.sleep(0.01)
+        observed["should_exit"] = self.should_exit
+
+    class FakeStdin:
+        buffer = io.BytesIO(b"")
+
+    monkeypatch.setattr(uvicorn.Server, "run", fake_run)
+    monkeypatch.setattr(main_module, "configure_logging", lambda _settings: None)
+    monkeypatch.setattr(sys, "stdin", FakeStdin())
+
+    assert main_module.main(["--data-dir", str(tmp_path), "--exit-with-parent"]) == 0
+    assert observed["should_exit"] is True
