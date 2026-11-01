@@ -3,7 +3,7 @@
 Lokale Desktop-Anwendung zur Analyse, Bewertung und Optimierung von FRITZ!Box-Mesh-Netzwerken –
 ohne Cloud, ohne Telemetrie.
 
-> **Status:** Phasen 1–8 abgeschlossen (Erkennung, Topologie, Health-Score, Oberfläche, Verlauf, Empfehlungen). Offen: PDF-Berichte (9), Desktop-App (10), Härtung (11).
+> **Status:** Phasen 1–9 abgeschlossen (Erkennung, Topologie, Health-Score, Oberfläche, Verlauf, Empfehlungen, PDF-Berichte). Offen: Desktop-App (10), Härtung (11).
 
 ![Dashboard](docs/images/dashboard-hell.png) Siehe [Roadmap](docs/01-systemplanung.md#9-entwicklungs-roadmap).
 
@@ -11,19 +11,20 @@ ohne Cloud, ohne Telemetrie.
 
 | Ordner | Inhalt | Status |
 |---|---|---|
-| [`backend/`](backend/) | Python 3.12 · FastAPI · SQLAlchemy · SQLite · fritzconnection | Erkennung, Topologie, Health-Score, Empfehlungen |
+| [`backend/`](backend/) | Python 3.12 · FastAPI · SQLAlchemy · SQLite · fritzconnection | Erkennung, Topologie, Health-Score, Empfehlungen, PDF-Berichte |
 | [`frontend/`](frontend/) | React · TypeScript · Tailwind · React Flow · Recharts | Dashboard lauffähig |
 | `desktop/` | Tauri 2 (Windows-Shell, startet das Backend als Sidecar) | Phase 10 |
-| [`docs/`](docs/) | Architektur, Entscheidungen, Formeln | laufend |
+| [`docs/`](docs/) | Architektur, Entscheidungen, Formeln ([PDF-Berichte](docs/09-pdf-berichte.md)) | laufend |
 
 ## Schnellstart Backend
 
 ```bash
 cd backend
-uv venv --python 3.12 && uv pip install -e ".[dev]"
+uv sync --extra dev          # legt .venv nach uv.lock an (nach jedem Update erneut ausführen)
 uv run pytest
 uv run fmo-backend --port 8000
 uv run fmo-discover          # FRITZ!-Geräte im eigenen Netz suchen
+uv run fmo-discover --ip 192.168.178.1 --report bericht.pdf   # PDF-Bericht der aktuellen Messung
 ```
 
 ## Oberfläche (Entwicklung)

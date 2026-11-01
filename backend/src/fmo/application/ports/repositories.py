@@ -249,6 +249,47 @@ class MeasurementRepositoryPort(Protocol):
     def delete_hourly_before(self, cutoff: datetime) -> int: ...
 
 
+@dataclass(frozen=True, slots=True)
+class StoredReport:
+    id: int
+    network_id: int
+    health_score_id: int | None
+    created_at: datetime
+    period_start: datetime
+    period_end: datetime
+    title: str
+    file_name: str
+    file_sha256: str
+    size_bytes: int
+    anonymized: bool
+
+
+@dataclass(frozen=True, slots=True)
+class NewReport:
+    network_id: int
+    health_score_id: int | None
+    created_at: datetime
+    period_start: datetime
+    period_end: datetime
+    title: str
+    file_name: str
+    file_sha256: str
+    size_bytes: int
+    anonymized: bool
+
+
+class ReportRepositoryPort(Protocol):
+    def add(self, report: NewReport) -> StoredReport: ...
+
+    def list(self, network_id: int) -> list[StoredReport]:
+        """Neueste zuerst."""
+        ...
+
+    def get(self, network_id: int, report_id: int) -> StoredReport | None: ...
+
+    def delete(self, report_id: int) -> None: ...
+
+
 class UnitOfWorkPort(Protocol):
     """Transaktionsklammer: alle Änderungen innerhalb von ``with`` werden gemeinsam
     übernommen oder verworfen."""
@@ -267,6 +308,9 @@ class UnitOfWorkPort(Protocol):
 
     @property
     def measurements(self) -> MeasurementRepositoryPort: ...
+
+    @property
+    def reports(self) -> ReportRepositoryPort: ...
 
     def __enter__(self) -> Self: ...
 

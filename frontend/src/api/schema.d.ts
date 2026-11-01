@@ -473,6 +473,62 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/networks/{network_id}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Berichte, neueste zuerst */
+        get: operations["list_reports_api_v1_networks__network_id__reports_get"];
+        put?: never;
+        /**
+         * PDF-Bericht erzeugen
+         * @description Erzeugt einen Bericht aus dem neuesten Health-Score, den Empfehlungen, der Standortberatung und dem Verlauf des Zeitraums. Die Erzeugung dauert typischerweise unter einer Sekunde und läuft daher synchron.
+         */
+        post: operations["create_report_api_v1_networks__network_id__reports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/networks/{network_id}/reports/{report_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Metadaten eines Berichts */
+        get: operations["get_report_api_v1_networks__network_id__reports__report_id__get"];
+        put?: never;
+        post?: never;
+        /** Bericht inkl. Datei löschen */
+        delete: operations["delete_report_api_v1_networks__network_id__reports__report_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/networks/{network_id}/reports/{report_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** PDF herunterladen */
+        get: operations["download_report_api_v1_networks__network_id__reports__report_id__file_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1002,6 +1058,61 @@ export interface components {
             password: string;
             /** Name */
             name?: string | null;
+        };
+        /** ReportCreate */
+        ReportCreate: {
+            /**
+             * Period Days
+             * @description Berichtszeitraum in Tagen (bis heute) für Verlauf und Strukturwechsel
+             * @default 30
+             */
+            period_days: number;
+            /**
+             * Anonymize
+             * @description MAC-Adressen entfernen, IP-Adressen kürzen, Geräte- und Netzwerknamen ersetzen (zum Weitergeben, z. B. an einen Dienstleister)
+             * @default false
+             */
+            anonymize: boolean;
+        };
+        /** ReportRead */
+        ReportRead: {
+            /** Id */
+            id: number;
+            /** Network Id */
+            network_id: number;
+            /** Health Score Id */
+            health_score_id: number | null;
+            /** Title */
+            title: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Period Start
+             * Format: date-time
+             */
+            period_start: string;
+            /**
+             * Period End
+             * Format: date-time
+             */
+            period_end: string;
+            /** Anonymized */
+            anonymized: boolean;
+            /** Size Bytes */
+            size_bytes: number;
+            /**
+             * File Sha256
+             * @description SHA-256 der PDF-Datei (Integritätsprüfung)
+             */
+            file_sha256: string;
+            /**
+             * Download Name
+             * @description Vorgeschlagener Dateiname für den Download
+             */
+            download_name: string;
         };
         /** RetentionReportRead */
         RetentionReportRead: {
@@ -2156,6 +2267,166 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RetentionReportRead"];
+                };
+            };
+        };
+    };
+    list_reports_api_v1_networks__network_id__reports_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                network_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_report_api_v1_networks__network_id__reports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                network_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_report_api_v1_networks__network_id__reports__report_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                network_id: number;
+                report_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_report_api_v1_networks__network_id__reports__report_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                network_id: number;
+                report_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_report_api_v1_networks__network_id__reports__report_id__file_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                network_id: number;
+                report_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description PDF-Datei */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

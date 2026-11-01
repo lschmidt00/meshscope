@@ -21,6 +21,8 @@ export type Recommendation = Schemas["RecommendationRead"];
 export type RecommendationRun = Schemas["RecommendationRunRead"];
 export type PlacementAdvice = Schemas["PlacementAdviceRead"];
 export type RegisterNetworkRequest = Schemas["RegisterNetworkRequest"];
+export type Report = Schemas["ReportRead"];
+export type ReportCreate = Schemas["ReportCreate"];
 
 export type NodeKind = Schemas["NodeKind"];
 export type WifiBand = Schemas["WifiBand"];

@@ -66,14 +66,14 @@ export class ApiClient {
     private readonly fetchImpl: typeof fetch = (...args) => fetch(...args),
   ) {}
 
-  async request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  private async send(path: string, options: RequestOptions, accept: string): Promise<Response> {
     this.connection ??= this.resolver();
     const { baseUrl, token } = await this.connection;
     const init: RequestInit = {
       method: options.method ?? "GET",
       headers: {
         Authorization: `Bearer ${token}`,
-        Accept: "application/json",
+        Accept: accept,
         ...(options.body !== undefined ? { "Content-Type": "application/json" } : {}),
       },
       ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
@@ -81,9 +81,43 @@ export class ApiClient {
     };
     const response = await this.fetchImpl(buildUrl(baseUrl, path, options.query), init);
     if (!response.ok) throw await toError(response);
+    return response;
+  }
+
+  async request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+    const response = await this.send(path, options, "application/json");
     if (response.status === 204) return undefined as T;
     return (await response.json()) as T;
   }
+
+  /** Lädt eine Datei (z. B. PDF) mit Authentifizierung; der Name stammt aus Content-Disposition. */
+  async download(path: string, fallbackName: string): Promise<DownloadedFile> {
+    const response = await this.send(path, {}, "*/*");
+    return {
+      blob: await response.blob(),
+      filename: filenameFrom(response.headers.get("Content-Disposition")) ?? fallbackName,
+    };
+  }
+}
+
+export interface DownloadedFile {
+  blob: Blob;
+  filename: string;
+}
+
+/** Dateiname aus `Content-Disposition` (RFC 6266, `filename*` hat Vorrang). */
+export function filenameFrom(header: string | null): string | null {
+  if (!header) return null;
+  const extended = /filename\*=UTF-8''([^;]+)/i.exec(header);
+  if (extended?.[1]) {
+    try {
+      return decodeURIComponent(extended[1].trim());
+    } catch {
+      return null;
+    }
+  }
+  const plain = /filename="?([^";]+)"?/i.exec(header);
+  return plain?.[1]?.trim() ?? null;
 }
 
 export const apiClient = new ApiClient();

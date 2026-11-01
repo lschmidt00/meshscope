@@ -20,6 +20,7 @@ from fmo.infrastructure.persistence.orm import Device, MeshNetwork
 from fmo.infrastructure.persistence.recommendation_repository import (
     SqlRecommendationRepository,
 )
+from fmo.infrastructure.persistence.report_repository import SqlReportRepository
 from fmo.infrastructure.persistence.topology_repository import SqlTopologyRepository
 
 
@@ -150,6 +151,7 @@ class SqlUnitOfWork:
         self._health: SqlHealthRepository | None = None
         self._recommendations: SqlRecommendationRepository | None = None
         self._measurements: SqlMeasurementRepository | None = None
+        self._reports: SqlReportRepository | None = None
 
     @property
     def networks(self) -> SqlNetworkRepository:
@@ -186,6 +188,13 @@ class SqlUnitOfWork:
             raise RuntimeError(msg)
         return self._measurements
 
+    @property
+    def reports(self) -> SqlReportRepository:
+        if self._reports is None:
+            msg = "Unit of Work ist nicht geöffnet (Verwendung nur innerhalb von 'with')."
+            raise RuntimeError(msg)
+        return self._reports
+
     def __enter__(self) -> Self:
         session = self._context.__enter__()
         self._networks = SqlNetworkRepository(session)
@@ -193,6 +202,7 @@ class SqlUnitOfWork:
         self._health = SqlHealthRepository(session)
         self._recommendations = SqlRecommendationRepository(session)
         self._measurements = SqlMeasurementRepository(session)
+        self._reports = SqlReportRepository(session)
         return self
 
     def __exit__(
@@ -206,4 +216,5 @@ class SqlUnitOfWork:
         self._health = None
         self._recommendations = None
         self._measurements = None
+        self._reports = None
         self._context.__exit__(exc_type, exc, traceback)

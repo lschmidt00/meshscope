@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from fmo import __version__
 from fmo.application.jobs import JobRegistry
 from fmo.application.monitoring import MonitoringService
 from fmo.application.ports.clock import ClockPort
@@ -22,6 +23,7 @@ from fmo.application.ports.discovery import (
     SsdpSearchPort,
     Tr064InspectorPort,
 )
+from fmo.application.ports.reporting import ReportFileStorePort, ReportRendererPort
 from fmo.application.ports.repositories import UnitOfWorkPort
 from fmo.application.ports.topology import MeshTopologyPort
 from fmo.application.use_cases.discover_devices import DiscoverDevices, DiscoveryOptions
@@ -38,6 +40,7 @@ from fmo.application.use_cases.recommendations import (
     PlacementQueries,
     RecommendationQueries,
 )
+from fmo.application.use_cases.reports import GenerateReport, ReportQueries
 from fmo.application.use_cases.topology import RefreshTopology, TopologyQueries
 from fmo.core.config import Settings
 from fmo.domain.monitoring.retention import RetentionPolicy
@@ -53,6 +56,8 @@ from fmo.infrastructure.discovery.ssdp import AsyncSsdpSearcher
 from fmo.infrastructure.fritz.inspector import FritzConnectionInspector
 from fmo.infrastructure.persistence.database import Database
 from fmo.infrastructure.persistence.repositories import SqlUnitOfWork
+from fmo.infrastructure.reporting.files import LocalReportFileStore
+from fmo.infrastructure.reporting.pdf import ReportLabPdfRenderer
 from fmo.infrastructure.security.credential_store import (
     InMemoryCredentialStore,
     KeyringCredentialStore,
@@ -71,6 +76,8 @@ class Adapters:
     topology: MeshTopologyPort
     credentials: CredentialStorePort
     clock: ClockPort
+    report_renderer: ReportRendererPort
+    report_files: ReportFileStorePort
 
     @classmethod
     def production(cls, settings: Settings) -> Adapters:
@@ -93,6 +100,8 @@ class Adapters:
             topology=fritz,
             credentials=credentials,
             clock=SystemClock(),
+            report_renderer=ReportLabPdfRenderer(),
+            report_files=LocalReportFileStore(settings.reports_dir),
         )
 
 
@@ -116,6 +125,8 @@ class Services:
     measurements: MeasurementQueries
     retention: ApplyRetention
     monitoring: MonitoringService
+    generate_report: GenerateReport
+    reports: ReportQueries
 
     @classmethod
     def build(cls, settings: Settings, database: Database, adapters: Adapters) -> Services:
@@ -142,7 +153,11 @@ class Services:
             clock=adapters.clock,
             engine=RecommendationEngine(scorer=scorer),
         )
-        networks = NetworkQueries(uow_factory=uow_factory, credentials=adapters.credentials)
+        networks = NetworkQueries(
+            uow_factory=uow_factory,
+            credentials=adapters.credentials,
+            report_files=adapters.report_files,
+        )
         retention = ApplyRetention(
             uow_factory=uow_factory,
             clock=adapters.clock,
@@ -202,6 +217,19 @@ class Services:
             measurements=MeasurementQueries(uow_factory=uow_factory, clock=adapters.clock),
             retention=retention,
             monitoring=monitoring,
+            generate_report=GenerateReport(
+                uow_factory=uow_factory,
+                clock=adapters.clock,
+                compute_health=compute_health,
+                renderer=adapters.report_renderer,
+                files=adapters.report_files,
+                app_version=__version__,
+            ),
+            reports=ReportQueries(
+                uow_factory=uow_factory,
+                files=adapters.report_files,
+                media_type=adapters.report_renderer.media_type,
+            ),
         )
 
 

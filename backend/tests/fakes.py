@@ -12,7 +12,7 @@ from typing import Any
 from fmo.application.ports.discovery import IPAddress, SsdpResponse
 from fmo.application.ports.topology import TopologyReading
 from fmo.composition import Adapters
-from fmo.core.errors import DeviceAuthenticationError
+from fmo.core.errors import DeviceAuthenticationError, NotFoundError
 from fmo.domain.models import (
     Credentials,
     DeviceDescription,
@@ -21,6 +21,7 @@ from fmo.domain.models import (
     NetworkInterface,
 )
 from fmo.infrastructure.discovery.description import parse_tr64_description
+from fmo.infrastructure.reporting.pdf import ReportLabPdfRenderer
 from fmo.infrastructure.security.credential_store import InMemoryCredentialStore
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -163,6 +164,24 @@ def ssdp_response(sender: ipaddress.IPv4Address, *, server: str = "AVM FRITZ!Box
     )
 
 
+class InMemoryReportFiles:
+    """Berichtsablage im Speicher (``ReportFileStorePort``)."""
+
+    def __init__(self) -> None:
+        self.files: dict[str, bytes] = {}
+
+    def write(self, name: str, content: bytes) -> None:
+        self.files[name] = content
+
+    def read(self, name: str) -> bytes:
+        if name not in self.files:
+            raise NotFoundError("Die Berichtsdatei existiert nicht mehr.")
+        return self.files[name]
+
+    def delete(self, name: str) -> None:
+        self.files.pop(name, None)
+
+
 def fake_adapters(**overrides: object) -> Adapters:
     values: dict[str, object] = {
         "interfaces": FakeInterfaces(),
@@ -175,6 +194,8 @@ def fake_adapters(**overrides: object) -> Adapters:
         "topology": FakeTopologyReader(),
         "credentials": InMemoryCredentialStore(),
         "clock": FixedClock(),
+        "report_renderer": ReportLabPdfRenderer(tz=UTC, compress=False),
+        "report_files": InMemoryReportFiles(),
     }
     values.update(overrides)
     return Adapters(**values)  # type: ignore[arg-type]

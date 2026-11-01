@@ -8,8 +8,7 @@ Architektur und Hintergründe: [`../docs/01-systemplanung.md`](../docs/01-system
 Voraussetzung: Python 3.12 und [uv](https://docs.astral.sh/uv/).
 
 ```bash
-uv venv --python 3.12
-uv pip install -e ".[dev]"
+uv sync --extra dev
 ```
 
 | Aufgabe | Befehl |

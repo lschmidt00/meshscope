@@ -51,6 +51,7 @@ from fmo.domain.models import (
     PlacementVerdict,
     Priority,
     Recommendation,
+    RecommendationStatus,
     Severity,
     Topology,
     TopologyLink,
@@ -59,6 +60,7 @@ from fmo.domain.models import (
 )
 from fmo.domain.placement.advisor import advise
 from fmo.domain.recommendations.engine import RecommendationEngine
+from fmo.domain.reporting import ReportInput, build_report
 from fmo.domain.scoring.scorer import HealthScorer
 from fmo.infrastructure.fritz.anonymize import anonymize_mesh_list
 
@@ -113,6 +115,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--export-mesh",
         metavar="DATEI",
         help="Mesh-Liste anonymisiert als JSON speichern (mit --ip), z. B. für Fehlerberichte",
+    )
+    parser.add_argument(
+        "--report",
+        metavar="DATEI",
+        help="PDF-Bericht der aktuellen Messung speichern (mit --ip; ohne Verlauf)",
+    )
+    parser.add_argument(
+        "--anonymize",
+        action="store_true",
+        help="Bericht anonymisieren (MACs entfernen, IPs kürzen, Namen ersetzen)",
     )
     parser.add_argument("--json", action="store_true", help="Ausgabe als JSON")
     parser.add_argument("--verbose", "-v", action="store_true", help="Diagnose-Logs auf stderr")
@@ -311,9 +323,11 @@ def main(
     effective_adapters = adapters or Adapters.production(effective_settings)
     prompt = password_prompt or getpass.getpass
 
-    if (args.topology or args.export_mesh or args.health or args.recommendations) and not args.ip:
+    needs_ip = args.topology or args.export_mesh or args.health or args.recommendations
+    if (needs_ip or args.report) and not args.ip:
         print(
-            "Fehler: --topology, --health, --recommendations und --export-mesh erfordern --ip.",
+            "Fehler: --topology, --health, --recommendations, --report und --export-mesh "
+            "erfordern --ip.",
             file=sys.stderr,
         )
         return EXIT_USAGE
@@ -347,6 +361,8 @@ IpAction = Callable[[Adapters, argparse.Namespace, Credentials, TextIO], int]
 def _ip_action(args: argparse.Namespace) -> IpAction | None:
     if args.export_mesh:
         return _export_mesh
+    if args.report:
+        return _write_report
     if args.recommendations:
         return _show_recommendations
     if args.health:
@@ -570,6 +586,43 @@ def _export_mesh(
     out.write(
         f"Anonymisierte Mesh-Liste mit {count} Knoten gespeichert: {target.resolve()}\n"
         "MAC-Adressen, IP-Adressen, Geräte- und Netzwerknamen wurden ersetzt.\n"
+    )
+    return EXIT_OK
+
+
+def _write_report(
+    adapters: Adapters, args: argparse.Namespace, credentials: Credentials, out: TextIO
+) -> int:
+    reading = adapters.topology.read_topology(parse_lan_address(args.ip), credentials)
+    topology = topology_from_reading(reading, root_mac=None)
+    scorer = HealthScorer()
+    score = scorer.score(topology)
+    recommendations = RecommendationEngine(scorer=scorer).recommend(topology, score)
+    now = adapters.clock.now()
+    data = build_report(
+        ReportInput(
+            network_name="Heimnetz",
+            topology=topology,
+            score=score,
+            computed_at=now,
+            generated_at=now,
+            period_start=now,
+            period_end=now,
+            app_version=__version__,
+            recommendations=[(r, RecommendationStatus.OPEN) for r in recommendations],
+            placement=advise(topology),
+        ),
+        anonymize=args.anonymize,
+    )
+    target = Path(args.report)
+    target.write_bytes(adapters.report_renderer.render(data))
+    out.write(
+        f"Bericht gespeichert: {target.resolve()}\n"
+        f"Health-Score {score.total:.1f} (Note {score.grade.value}), "
+        f"{len(recommendations)} Empfehlung(en)"
+        f"{', anonymisiert' if args.anonymize else ''}.\n"
+        "Hinweis: Ohne gespeicherten Verlauf enthält der Bericht nur die aktuelle Messung; "
+        "Berichte mit Verlauf erzeugt die App.\n"
     )
     return EXIT_OK
 

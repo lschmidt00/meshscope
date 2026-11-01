@@ -17,6 +17,7 @@ import { CategoryBars } from "../health/CategoryBars";
 import { ScoreSummary } from "../health/ScoreSummary";
 import { PlacementCards } from "../recommendations/PlacementCards";
 import { RecommendationList } from "../recommendations/RecommendationList";
+import { ReportsCard } from "../reports/ReportsCard";
 import { MonitoringBadge } from "./MonitoringBadge";
 
 // Diagramm- und Graphbibliotheken erst bei Bedarf laden (kleinerer Start-Bundle).
@@ -134,6 +135,10 @@ export function Dashboard({ network }: { network: MeshNetwork }) {
 
       <Card title="AVM-Geräte">
         {devices.data ? <DeviceTable devices={devices.data} /> : <Spinner />}
+      </Card>
+
+      <Card title="PDF-Berichte">
+        <ReportsCard networkId={id} />
       </Card>
     </div>
   );

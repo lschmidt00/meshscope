@@ -23,6 +23,7 @@ from fmo.api.routers import (
     monitoring,
     networks,
     recommendations,
+    reports,
     system,
     topology,
 )
@@ -98,7 +99,7 @@ def create_app(
         allow_credentials=False,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
         allow_headers=["Authorization", "Content-Type", REQUEST_ID_HEADER],
-        expose_headers=[REQUEST_ID_HEADER],
+        expose_headers=[REQUEST_ID_HEADER, "Content-Disposition"],
     )
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
     app.add_middleware(RequestContextMiddleware)
@@ -115,6 +116,7 @@ def create_app(
     protected.include_router(health_scores.router)
     protected.include_router(recommendations.router)
     protected.include_router(monitoring.router)
+    protected.include_router(reports.router)
 
     app.include_router(public)
     app.include_router(protected)

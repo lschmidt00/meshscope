@@ -12,6 +12,7 @@ jobs:
   backend:
     name: Backend (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -26,28 +27,31 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Legt backend/.venv exakt nach uv.lock an (inkl. Entwicklungswerkzeugen); die folgenden
+      # Schritte nutzen diese Umgebung unverändert (--no-sync).
       - name: Abhängigkeiten installieren
-        run: uv pip install -e ".[dev]"
+        run: uv sync --locked --extra dev
 
       - name: Ruff (Lint + Format)
         run: |
-          uv run ruff check src tests
-          uv run ruff format --check src tests
+          uv run --no-sync ruff check src tests
+          uv run --no-sync ruff format --check src tests
 
       - name: mypy (strict)
         run: |
-          uv run mypy
-          uv run mypy tests
+          uv run --no-sync mypy
+          uv run --no-sync mypy tests
 
       - name: Architekturregeln (import-linter)
-        run: uv run lint-imports
+        run: uv run --no-sync lint-imports
 
       - name: Tests mit Coverage
-        run: uv run pytest --cov --cov-report=term --cov-report=xml
+        run: uv run --no-sync pytest --cov --cov-report=term --cov-report=xml
 
   frontend:
     name: Frontend
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: frontend

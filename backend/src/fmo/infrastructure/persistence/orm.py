@@ -9,6 +9,7 @@ Phase 4: ``TopologySnapshot``, ``SnapshotNode``, ``MeshLinkRow`` (Tabelle ``mesh
 inkl. AVM-Standortbewertung ``placement_hint``).
 Phase 5: ``SnapshotRadio``, ``HealthScoreRow``, ``HealthScoreComponentRow``.
 Phase 8: ``RecommendationRow``.
+Phase 9: ``ReportRow``.
 """
 
 from __future__ import annotations
@@ -467,3 +468,27 @@ class RecommendationRow(Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False, default=utcnow)
     resolved_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+
+
+class ReportRow(Base):
+    """Erzeugter PDF-Bericht (Tabelle ``report``). Die Datei liegt im Berichtsverzeichnis."""
+
+    __tablename__ = "report"
+    __table_args__ = (Index("ix_report_network_created", "network_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
+    network_id: Mapped[int] = mapped_column(
+        ForeignKey("mesh_network.id", ondelete="CASCADE"), nullable=False
+    )
+    health_score_id: Mapped[int | None] = mapped_column(
+        ForeignKey("health_score.id", ondelete="SET NULL")
+    )
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False, default=utcnow)
+    period_start: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
+    period_end: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    file_name: Mapped[str] = mapped_column(String(255), nullable=False, unique=True)
+    """Dateiname relativ zum Berichtsverzeichnis (portabel bei verschobenem Datenordner)."""
+    file_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
+    anonymized: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)

@@ -37,6 +37,7 @@ export function createFakeApi(routes: Record<string, Handler | unknown>) {
     }
     const route = routes[key];
     const result = typeof route === "function" ? (route as Handler)(request) : route;
+    if (result instanceof Response) return result;
     if (result && typeof result === "object" && "status" in result && typeof result.status === "number") {
       const { status, body } = result as { status: number; body?: unknown };
       return status === 204 ? new Response(null, { status }) : jsonResponse(status, body);

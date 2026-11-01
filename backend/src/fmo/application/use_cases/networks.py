@@ -9,6 +9,7 @@ from dataclasses import dataclass, replace
 from fmo.application.ports.clock import ClockPort
 from fmo.application.ports.credentials import CredentialStorePort
 from fmo.application.ports.discovery import IPAddress, MacLookupPort, Tr064InspectorPort
+from fmo.application.ports.reporting import ReportFileStorePort
 from fmo.application.ports.repositories import StoredDevice, StoredNetwork, UnitOfWorkPort
 from fmo.core.errors import ConfigurationError, NotFoundError, ValidationError
 from fmo.domain.models import (
@@ -172,9 +173,16 @@ def load_network_access(
 class NetworkQueries:
     """Lesende Abfragen und Löschen."""
 
-    def __init__(self, *, uow_factory: UnitOfWorkFactory, credentials: CredentialStorePort) -> None:
+    def __init__(
+        self,
+        *,
+        uow_factory: UnitOfWorkFactory,
+        credentials: CredentialStorePort,
+        report_files: ReportFileStorePort | None = None,
+    ) -> None:
         self._uow_factory = uow_factory
         self._credentials = credentials
+        self._report_files = report_files
 
     def list_networks(self) -> list[StoredNetwork]:
         with self._uow_factory() as uow:
@@ -192,9 +200,13 @@ class NetworkQueries:
     def delete_network(self, network_id: int) -> None:
         with self._uow_factory() as uow:
             network = require_network(uow, network_id)
+            report_files = [r.file_name for r in uow.reports.list(network_id)]
             uow.networks.delete(network_id)
         if network.credential_ref is not None:
             self._credentials.delete(network.credential_ref)
+        if self._report_files is not None:
+            for name in report_files:
+                self._report_files.delete(name)
 
 
 def require_network(uow: UnitOfWorkPort, network_id: int) -> StoredNetwork:

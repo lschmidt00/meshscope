@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { ApiError } from "./client";
 import { useApi } from "./context";
-import type { RecommendationStatus, RegisterNetworkRequest } from "./types";
+import type { RecommendationStatus, RegisterNetworkRequest, ReportCreate } from "./types";
 
 export const queryKeys = {
   networks: ["networks"] as const,
@@ -17,6 +17,7 @@ export const queryKeys = {
   catalog: (id: number) => ["network", id, "measurement-catalog"] as const,
   series: (id: number, metric: string, range: string, subject: string | undefined) =>
     ["network", id, "series", metric, range, subject ?? "*"] as const,
+  reports: (id: number) => ["network", id, "reports"] as const,
   monitoring: ["monitoring-status"] as const,
   job: (id: string) => ["job", id] as const,
 };
@@ -176,5 +177,32 @@ export function useMonitoringStatus() {
     queryKey: queryKeys.monitoring,
     queryFn: api.getMonitoringStatus,
     refetchInterval: MONITORING_POLL_MS,
+  });
+}
+
+export function useReports(networkId: number, enabled = true) {
+  const api = useApi();
+  return useQuery({
+    queryKey: queryKeys.reports(networkId),
+    queryFn: () => api.listReports(networkId),
+    enabled,
+  });
+}
+
+export function useCreateReport(networkId: number) {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: ReportCreate) => api.createReport(networkId, body),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.reports(networkId) }),
+  });
+}
+
+export function useDeleteReport(networkId: number) {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (reportId: number) => api.deleteReport(networkId, reportId),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.reports(networkId) }),
   });
 }

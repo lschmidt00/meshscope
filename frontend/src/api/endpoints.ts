@@ -15,6 +15,8 @@ import type {
   RecommendationRun,
   RecommendationStatus,
   RegisterNetworkRequest,
+  Report,
+  ReportCreate,
   Series,
   Topology,
 } from "./types";
@@ -68,6 +70,17 @@ export function createEndpoints(client: ApiClient) {
         query: { metric, from, to, subject_key: subjectKey },
       }),
     getMonitoringStatus: () => client.request<MonitoringStatus>("/monitoring/status"),
+
+    listReports: (networkId: number) => client.request<Report[]>(`/networks/${networkId}/reports`),
+    createReport: (networkId: number, body: ReportCreate) =>
+      client.request<Report>(`/networks/${networkId}/reports`, { method: "POST", body }),
+    deleteReport: (networkId: number, reportId: number) =>
+      client.request<void>(`/networks/${networkId}/reports/${reportId}`, { method: "DELETE" }),
+    downloadReport: (report: Report) =>
+      client.download(
+        `/networks/${report.network_id}/reports/${report.id}/file`,
+        report.download_name,
+      ),
   };
 }
 
