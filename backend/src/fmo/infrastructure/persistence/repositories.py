@@ -14,6 +14,7 @@ from fmo.application.ports.repositories import StoredDevice, StoredNetwork
 from fmo.core.errors import NotFoundError
 from fmo.domain.models import DeviceType, DiscoveredDevice, MacAddress, MeshRole
 from fmo.infrastructure.persistence.database import Database
+from fmo.infrastructure.persistence.health_repository import SqlHealthRepository
 from fmo.infrastructure.persistence.orm import Device, MeshNetwork
 from fmo.infrastructure.persistence.topology_repository import SqlTopologyRepository
 
@@ -142,6 +143,7 @@ class SqlUnitOfWork:
         self._context = database.session()
         self._networks: SqlNetworkRepository | None = None
         self._topology: SqlTopologyRepository | None = None
+        self._health: SqlHealthRepository | None = None
 
     @property
     def networks(self) -> SqlNetworkRepository:
@@ -157,10 +159,18 @@ class SqlUnitOfWork:
             raise RuntimeError(msg)
         return self._topology
 
+    @property
+    def health(self) -> SqlHealthRepository:
+        if self._health is None:
+            msg = "Unit of Work ist nicht geöffnet (Verwendung nur innerhalb von 'with')."
+            raise RuntimeError(msg)
+        return self._health
+
     def __enter__(self) -> Self:
         session = self._context.__enter__()
         self._networks = SqlNetworkRepository(session)
         self._topology = SqlTopologyRepository(session)
+        self._health = SqlHealthRepository(session)
         return self
 
     def __exit__(
@@ -171,4 +181,5 @@ class SqlUnitOfWork:
     ) -> None:
         self._networks = None
         self._topology = None
+        self._health = None
         self._context.__exit__(exc_type, exc, traceback)

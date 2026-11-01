@@ -32,6 +32,7 @@ from fmo.domain.models.topology import (
     Topology,
     TopologyLink,
     TopologyNode,
+    TopologyRadio,
     WifiBand,
 )
 from fmo.domain.topology.classifier import classify_node
@@ -65,6 +66,7 @@ def build_topology(observation: MeshObservation, *, root_mac: MacAddress | None 
             parent_uid=parents.get(uid),
             hops=hops.get(uid),
             uplink_uid=uplinks.get(uid),
+            supports_5ghz=supports_5ghz(node, links),
         )
         for uid, node in nodes.items()
     )
@@ -72,7 +74,61 @@ def build_topology(observation: MeshObservation, *, root_mac: MacAddress | None 
         _orient(link, hops, classified, is_uplink=_connects_to_parent(link, parents))
         for link in links
     )
-    return Topology(root_uid=root_uid, nodes=topology_nodes, links=topology_links)
+    radios = tuple(
+        radio
+        for uid, node in nodes.items()
+        if classified[uid][0].is_infrastructure
+        for radio in _radios(node)
+    )
+    return Topology(root_uid=root_uid, nodes=topology_nodes, links=topology_links, radios=radios)
+
+
+_FIVE_GHZ_MODES = frozenset({"a", "ac"})
+_LEGACY_MODES = frozenset({"b", "g", "n"})
+
+
+def supports_5ghz(node: ObservedNode, links: Iterable[ObservedLink]) -> bool | None:
+    """Leitet die 5-GHz-Fähigkeit eines Geräts ab.
+
+    ``True``: 802.11a/ac angegeben, ein 5/6-GHz-Kanal genutzt oder eine 5/6-GHz-Verbindung
+    besteht. ``False``: nur 802.11b/g/n angegeben. Sonst unbekannt (z. B. nur „ax“, das es
+    auch als reines 2,4-GHz-Gerät gibt).
+    """
+    if any(
+        link.band in {WifiBand.GHZ_5, WifiBand.GHZ_6}
+        for link in links
+        if node.uid in {link.node_1_uid, link.node_2_uid}
+    ):
+        return True
+    modes: set[str] = set()
+    for interface in node.interfaces:
+        modes.update(interface.phymodes)
+        if interface.band in {WifiBand.GHZ_5, WifiBand.GHZ_6} and interface.opmode == "STATION":
+            return True
+    if modes & _FIVE_GHZ_MODES:
+        return True
+    if modes and modes <= _LEGACY_MODES:
+        return False
+    return None
+
+
+def _radios(node: ObservedNode) -> Iterable[TopologyRadio]:
+    for interface in node.interfaces:
+        opmode = (interface.opmode or "").upper()
+        if interface.medium is not Medium.WLAN or interface.band is None:
+            continue
+        if opmode not in {"AP", "REPEATER"}:
+            continue
+        yield TopologyRadio(
+            node_uid=node.uid,
+            interface_uid=interface.uid,
+            band=interface.band,
+            is_access_point=opmode == "AP",
+            channel=interface.channel,
+            channel_width_mhz=interface.channel_width_mhz,
+            channel_utilization=interface.channel_utilization,
+            noise_dbm=interface.noise_dbm,
+        )
 
 
 def deduplicate_links(
@@ -230,4 +286,5 @@ def _orient(
         and classified[target][0].is_infrastructure,
         is_uplink=is_uplink,
         placement_hint=link.placement_hint,
+        availability_pct=link.availability_pct,
     )

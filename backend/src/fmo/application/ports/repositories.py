@@ -8,7 +8,14 @@ from datetime import datetime
 from types import TracebackType
 from typing import Protocol, Self
 
-from fmo.domain.models import DeviceType, DiscoveredDevice, MacAddress, MeshRole, Topology
+from fmo.domain.models import (
+    DeviceType,
+    DiscoveredDevice,
+    HealthScore,
+    MacAddress,
+    MeshRole,
+    Topology,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -106,6 +113,37 @@ class TopologyRepositoryPort(Protocol):
 
     def count(self, network_id: int) -> int: ...
 
+    def summaries_between(
+        self, network_id: int, start: datetime, end: datetime
+    ) -> list[SnapshotSummary]:
+        """Älteste zuerst."""
+        ...
+
+
+@dataclass(frozen=True, slots=True)
+class StoredHealthScore:
+    id: int
+    network_id: int
+    snapshot_id: int | None
+    computed_at: datetime
+    score: HealthScore
+
+
+class HealthRepositoryPort(Protocol):
+    def save(
+        self, network_id: int, snapshot_id: int | None, score: HealthScore, computed_at: datetime
+    ) -> StoredHealthScore: ...
+
+    def latest(self, network_id: int) -> StoredHealthScore | None: ...
+
+    def get(self, network_id: int, score_id: int) -> StoredHealthScore | None: ...
+
+    def list_recent(self, network_id: int, *, limit: int, offset: int) -> list[StoredHealthScore]:
+        """Neueste zuerst."""
+        ...
+
+    def count(self, network_id: int) -> int: ...
+
 
 class UnitOfWorkPort(Protocol):
     """Transaktionsklammer: alle Änderungen innerhalb von ``with`` werden gemeinsam
@@ -116,6 +154,9 @@ class UnitOfWorkPort(Protocol):
 
     @property
     def topology(self) -> TopologyRepositoryPort: ...
+
+    @property
+    def health(self) -> HealthRepositoryPort: ...
 
     def __enter__(self) -> Self: ...
 

@@ -10,6 +10,7 @@ Beispiele::
     fmo-discover --json                # Ausgabe als JSON
     fmo-discover --ip 192.168.178.1 --user fmo --topology            # Mesh-Baum
     fmo-discover --ip 192.168.178.1 --user fmo --export-mesh m.json  # anonymisierter Export
+    fmo-discover --ip 192.168.178.1 --user fmo --health              # Health-Score
 """
 
 from __future__ import annotations
@@ -40,14 +41,18 @@ from fmo.core.logging import quiet_third_party_loggers
 from fmo.domain.models import (
     Credentials,
     DiscoveredDevice,
+    HealthCategory,
+    HealthScore,
     Medium,
     NodeKind,
     PlacementHint,
+    Severity,
     Topology,
     TopologyLink,
     TopologyNode,
     parse_lan_address,
 )
+from fmo.domain.scoring.scorer import HealthScorer
 from fmo.infrastructure.fritz.anonymize import anonymize_mesh_list
 
 EXIT_OK = 0
@@ -88,6 +93,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--clients", action="store_true", help="Bei --topology auch Endgeräte einzeln anzeigen"
+    )
+    parser.add_argument(
+        "--health", action="store_true", help="Health-Score des Mesh berechnen (mit --ip)"
     )
     parser.add_argument(
         "--export-mesh",
@@ -149,7 +157,7 @@ _PLACEMENT_LABELS = {
 
 
 def _link_text(link: TopologyLink, *, primary: bool) -> str:
-    parts = [_MEDIUM_LABELS[link.medium] + (f" {link.band.value}" if link.band else "")]
+    parts = [_MEDIUM_LABELS[link.medium] + (f" {link.band.label}" if link.band else "")]
     if link.cur_rate_rx_mbps is not None or link.max_rate_rx_mbps is not None:
         parts.append(
             f"↓ {_rate(link.cur_rate_rx_mbps)}/{_rate(link.max_rate_rx_mbps)} "
@@ -291,18 +299,17 @@ def main(
     effective_adapters = adapters or Adapters.production(effective_settings)
     prompt = password_prompt or getpass.getpass
 
-    if (args.topology or args.export_mesh) and not args.ip:
-        print("Fehler: --topology und --export-mesh erfordern --ip.", file=sys.stderr)
+    if (args.topology or args.export_mesh or args.health) and not args.ip:
+        print("Fehler: --topology, --health und --export-mesh erfordern --ip.", file=sys.stderr)
         return EXIT_USAGE
 
     try:
         if args.ip:
             password = prompt(f"Passwort für {args.ip}: ")
             credentials = Credentials(username=args.user or None, password=password)
-            if args.export_mesh:
-                return _export_mesh(effective_adapters, args.ip, credentials, args.export_mesh, out)
-            if args.topology:
-                return _show_topology(effective_adapters, args, credentials, out)
+            action = _ip_action(args)
+            if action is not None:
+                return action(effective_adapters, args, credentials, out)
             devices = run_inspect(effective_adapters, args.ip, credentials)
             warnings: list[str] = []
         else:
@@ -317,6 +324,19 @@ def main(
 
     _print_devices(devices, warnings, args, out)
     return EXIT_OK
+
+
+IpAction = Callable[[Adapters, argparse.Namespace, Credentials, TextIO], int]
+
+
+def _ip_action(args: argparse.Namespace) -> IpAction | None:
+    if args.export_mesh:
+        return _export_mesh
+    if args.health:
+        return _show_health
+    if args.topology:
+        return _show_topology
+    return None
 
 
 def _print_devices(
@@ -361,12 +381,88 @@ def _show_topology(
     return EXIT_OK
 
 
-def _export_mesh(
-    adapters: Adapters, ip: str, credentials: Credentials, path: str, out: TextIO
+_CATEGORY_LABELS = {
+    HealthCategory.SIGNAL: "Signalqualität",
+    HealthCategory.STABILITY: "Mesh-Stabilität",
+    HealthCategory.CHANNEL: "Kanalbelegung",
+    HealthCategory.INTERFERENCE: "Interferenzen",
+    HealthCategory.LOAD: "Auslastung",
+    HealthCategory.ROAMING: "Roaming",
+}
+_SEVERITY_SYMBOLS = {Severity.CRITICAL: "✖", Severity.WARNING: "⚠", Severity.INFO: "ℹ"}
+
+
+def _bar(score: float, width: int = 20) -> str:
+    filled = round(score / 100 * width)
+    return "█" * filled + "░" * (width - filled)
+
+
+def format_health(score: HealthScore) -> str:
+    lines = [
+        f"Health-Score: {score.total:.1f} / 100  (Note {score.grade.value})  "
+        f"· Datenabdeckung {score.coverage:.0%}",
+        "",
+    ]
+    for component in score.components:
+        label = _CATEGORY_LABELS[component.category].ljust(16)
+        weight = f"{component.weight:.0%}".rjust(4)
+        if component.score is None:
+            lines.append(f"  {label} {'–':>5}  {'keine Daten'.ljust(20)}  Gewicht {weight}")
+        else:
+            lines.append(
+                f"  {label} {component.score:5.1f}  {_bar(component.score)}  Gewicht {weight}"
+            )
+    if score.findings:
+        lines += ["", "Befunde:"]
+        lines += [f"  {_SEVERITY_SYMBOLS[f.severity]} {f.message}" for f in score.findings]
+    return "\n".join(lines)
+
+
+def health_to_json(score: HealthScore) -> dict[str, object]:
+    return {
+        "total": score.total,
+        "grade": score.grade.value,
+        "coverage": score.coverage,
+        "algorithm_version": score.algorithm_version,
+        "components": [
+            {
+                "category": c.category.value,
+                "score": c.score,
+                "weight": c.weight,
+                "coverage": c.coverage,
+                "metrics": c.metrics,
+            }
+            for c in score.components
+        ],
+        "findings": [
+            {"severity": f.severity.value, "code": f.code, "message": f.message}
+            for f in score.findings
+        ],
+    }
+
+
+def _show_health(
+    adapters: Adapters, args: argparse.Namespace, credentials: Credentials, out: TextIO
 ) -> int:
-    raw = adapters.topology.read_raw_mesh_list(parse_lan_address(ip), credentials)
+    reading = adapters.topology.read_topology(parse_lan_address(args.ip), credentials)
+    score = HealthScorer().score(topology_from_reading(reading, root_mac=None))
+    if args.json:
+        out.write(json.dumps(health_to_json(score), ensure_ascii=False, indent=2) + "\n")
+    else:
+        out.write(format_health(score) + "\n")
+        out.write(
+            "\nHinweis: Ohne Verlauf wird die Stabilität nur aus der aktuellen Momentaufnahme "
+            "bewertet.\n"
+        )
+    return EXIT_OK
+
+
+def _export_mesh(
+    adapters: Adapters, args: argparse.Namespace, credentials: Credentials, out: TextIO
+) -> int:
+    raw = adapters.topology.read_raw_mesh_list(parse_lan_address(args.ip), credentials)
     anonymized = anonymize_mesh_list(raw)
-    target = Path(path)
+    target = Path(args.export_mesh)
     target.write_text(json.dumps(anonymized, ensure_ascii=False, indent=2) + "\n", "utf-8")
     nodes = anonymized.get("nodes")
     count = len(nodes) if isinstance(nodes, list) else 0

@@ -60,6 +60,11 @@ class WifiBand(StrEnum):
     GHZ_5 = "5GHz"
     GHZ_6 = "6GHz"
 
+    @property
+    def label(self) -> str:
+        """Anzeigeform, z. B. „2,4 GHz“."""
+        return {"2.4GHz": "2,4 GHz", "5GHz": "5 GHz", "6GHz": "6 GHz"}[self.value]
+
 
 class PlacementHint(StrEnum):
     """Standortbewertung, die AVM selbst je Repeater-Uplink meldet (``client_position``)."""
@@ -89,6 +94,10 @@ class ObservedInterface:
     channel_utilization: int | None = None
     """Kanalauslastung in Prozent (laut AVM)."""
     placement_hint: PlacementHint | None = None
+    noise_dbm: int | None = None
+    """Rauschpegel des Funkkanals (AVM: ``anpi``)."""
+    phymodes: tuple[str, ...] = ()
+    """Unterstützte WLAN-Standards, z. B. ``("b", "g", "n")`` oder ``("a", "n", "ac", "ax")``."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -125,6 +134,8 @@ class ObservedLink:
     """Signalstärke, gemessen an ``node_2`` (AVM: ``tx_rcpi``)."""
     placement_hint: PlacementHint | None = None
     """AVM-Standortbewertung des Repeater-Uplinks dieser Verbindung."""
+    availability_pct: int | None = None
+    """Verfügbarkeit der Verbindung in Prozent (Minimum aus rx/tx, AVM: ``cur_availability_*``)."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -150,6 +161,23 @@ class TopologyNode:
     hops: int | None = None
     """Anzahl der Verbindungen bis zum Master (Master = 0, nicht erreichbar = ``None``)."""
     uplink_uid: str | None = None
+    supports_5ghz: bool | None = None
+    """Für Clients: unterstützt 5 GHz (aus den WLAN-Standards abgeleitet); ``None`` = unbekannt."""
+
+
+@dataclass(frozen=True, slots=True)
+class TopologyRadio:
+    """Funkmodul eines AVM-Geräts (Access Point oder Repeater-Uplink)."""
+
+    node_uid: str
+    interface_uid: str
+    band: WifiBand
+    is_access_point: bool
+    """``True`` für ``AP``-Schnittstellen, ``False`` für Repeater-Uplinks (``REPEATER``)."""
+    channel: int | None
+    channel_width_mhz: int | None
+    channel_utilization: int | None
+    noise_dbm: int | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -177,6 +205,7 @@ class TopologyLink:
     Bänder gleichzeitig – dann sind mehrere Verbindungen Uplinks; die primäre steht in
     ``TopologyNode.uplink_uid``."""
     placement_hint: PlacementHint | None = None
+    availability_pct: int | None = None
 
     @property
     def rate_ratio(self) -> float | None:
@@ -199,6 +228,7 @@ class Topology:
     root_uid: str | None
     nodes: tuple[TopologyNode, ...]
     links: tuple[TopologyLink, ...]
+    radios: tuple[TopologyRadio, ...] = ()
     _index: dict[str, TopologyNode] = field(init=False, repr=False, compare=False, hash=False)
 
     def __post_init__(self) -> None:
@@ -242,6 +272,9 @@ class Topology:
                 return tuple(path)
             current = self.node(current.parent_uid) if current.parent_uid else None
         return ()
+
+    def access_points(self) -> tuple[TopologyRadio, ...]:
+        return tuple(radio for radio in self.radios if radio.is_access_point)
 
     def count_by_kind(self) -> dict[NodeKind, int]:
         counts = Counter(node.kind for node in self.nodes)

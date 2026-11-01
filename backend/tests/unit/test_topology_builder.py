@@ -313,3 +313,44 @@ class TestEdgeCases:
         table = {MacAddress.parse("B6:FC:7D:00:00:02"): ipaddress.IPv4Address("192.168.178.26")}
         topology = build_topology(parse_mesh_observation(RAW, ip_by_mac=table))
         assert str(topology.node("n-rep").ip_address) == "192.168.178.26"  # type: ignore[union-attr]
+
+
+class TestFiveGhzCapability:
+    def _client(self, *modes: str, band: WifiBand | None = None) -> ObservedNode:
+        from fmo.domain.models import ObservedInterface
+
+        interface = ObservedInterface(
+            uid="i", name="", medium=Medium.WLAN, band=band, opmode="STATION", phymodes=modes
+        )
+        return _node("c", interfaces=(interface,))
+
+    @pytest.mark.parametrize(
+        ("modes", "band", "expected"),
+        [
+            (("a", "n", "ac"), None, True),
+            (("b", "g", "n"), None, False),
+            (("b", "g", "n", "ax"), None, None),
+            (("n",), WifiBand.GHZ_5, True),
+            ((), None, None),
+        ],
+    )
+    def test_from_phymodes(
+        self, modes: tuple[str, ...], band: WifiBand | None, expected: bool | None
+    ) -> None:
+        from fmo.domain.topology.builder import supports_5ghz
+
+        assert supports_5ghz(self._client(*modes, band=band), []) is expected
+
+    def test_from_5ghz_link(self) -> None:
+        from fmo.domain.topology.builder import supports_5ghz
+
+        client = self._client("b", "g", "n")
+        link_5 = _link("l", "m", "c", Medium.WLAN, band=WifiBand.GHZ_5)
+        assert supports_5ghz(client, [link_5]) is True
+
+    def test_radios_only_for_infrastructure(self, topology: Topology) -> None:
+        assert topology.radios == ()  # synthetische Fixture ohne opmode
+        raw = json.loads((FIXTURES / "meshlist_real_6690_fos825.json").read_text(encoding="utf-8"))
+        real = build_topology(parse_mesh_observation(raw))
+        assert len(real.access_points()) == 8
+        assert {r.node_uid for r in real.radios} <= {n.uid for n in real.infrastructure}

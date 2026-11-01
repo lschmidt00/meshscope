@@ -24,6 +24,7 @@ from fmo.application.ports.discovery import (
 from fmo.application.ports.repositories import UnitOfWorkPort
 from fmo.application.ports.topology import MeshTopologyPort
 from fmo.application.use_cases.discover_devices import DiscoverDevices, DiscoveryOptions
+from fmo.application.use_cases.health import ComputeHealthScore, HealthQueries
 from fmo.application.use_cases.networks import (
     InspectDevice,
     NetworkQueries,
@@ -32,6 +33,7 @@ from fmo.application.use_cases.networks import (
 )
 from fmo.application.use_cases.topology import RefreshTopology, TopologyQueries
 from fmo.core.config import Settings
+from fmo.domain.scoring.scorer import HealthScorer
 from fmo.infrastructure.clock import SystemClock
 from fmo.infrastructure.discovery.arp_cache import SystemMacLookup
 from fmo.infrastructure.discovery.description import HttpDescriptionFetcher
@@ -97,6 +99,8 @@ class Services:
     networks: NetworkQueries
     refresh_topology: RefreshTopology
     topology: TopologyQueries
+    compute_health: ComputeHealthScore
+    health: HealthQueries
 
     @classmethod
     def build(cls, settings: Settings, database: Database, adapters: Adapters) -> Services:
@@ -104,6 +108,12 @@ class Services:
             return SqlUnitOfWork(database)
 
         inspect = InspectDevice(adapters.inspector, adapters.mac_lookup)
+        refresh_topology = RefreshTopology(
+            reader=adapters.topology,
+            uow_factory=uow_factory,
+            credentials=adapters.credentials,
+            clock=adapters.clock,
+        )
         return cls(
             clock=adapters.clock,
             jobs=JobRegistry(adapters.clock),
@@ -130,13 +140,15 @@ class Services:
                 clock=adapters.clock,
             ),
             networks=NetworkQueries(uow_factory=uow_factory, credentials=adapters.credentials),
-            refresh_topology=RefreshTopology(
-                reader=adapters.topology,
-                uow_factory=uow_factory,
-                credentials=adapters.credentials,
-                clock=adapters.clock,
-            ),
+            refresh_topology=refresh_topology,
             topology=TopologyQueries(uow_factory=uow_factory),
+            compute_health=ComputeHealthScore(
+                uow_factory=uow_factory,
+                clock=adapters.clock,
+                scorer=HealthScorer(),
+                refresh=refresh_topology,
+            ),
+            health=HealthQueries(uow_factory=uow_factory),
         )
 
 

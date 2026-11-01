@@ -21,6 +21,7 @@ uv pip install -e ".[dev]"
 | Server starten | `uv run fmo-backend --port 8000` |
 | Geräte im Netz suchen (CLI) | `uv run fmo-discover` · `uv run fmo-discover --ip 192.168.178.1 --user fmo` |
 | Mesh-Baum / anonymer Export | `uv run fmo-discover --ip … --user … --topology` · `… --export-mesh mesh.json` |
+| Health-Score | `uv run fmo-discover --ip … --user … --health` |
 | Neue Migration | `uv run alembic revision --autogenerate -m "beschreibung"` |
 
 Beim Start schreibt der Server **eine** JSON-Zeile nach stdout (Handshake für Tauri), z. B.
@@ -66,7 +67,8 @@ src/fmo/
 ├── domain/
 │   ├── models/              Value Objects/Entitäten (MacAddress, DiscoveredDevice, Credentials, …)
 │   ├── discovery/           Reine Fachlogik: Gerätetyp, Mesh-Rolle, MAC aus UDN, Firmware
-│   └── topology/            Klassifikation (Master/Repeater/Powerline …) und Graphaufbau
+│   ├── topology/            Klassifikation (Master/Repeater/Powerline …) und Graphaufbau
+│   └── scoring/             Health-Score: sechs Teilbewertungen, Gewichtung, Befunde
 ├── application/
 │   ├── ports/               Protocols: Discovery, TR-064, Credentials, Repositories, Clock
 │   ├── use_cases/           DiscoverDevices, InspectDevice, RegisterNetwork, Refresh…, Queries
@@ -97,9 +99,12 @@ src/fmo/
 | POST | `/api/v1/networks/{id}/topology/refresh` | ja | Mesh-Topologie lesen und als Snapshot speichern |
 | GET | `/api/v1/networks/{id}/topology` | ja | Aktuelle Topologie: Knoten (Typ, Eltern, Hops) und Verbindungen (Medium, Band, Raten, Signal) |
 | GET | `/api/v1/networks/{id}/topology/snapshots[/{sid}]` | ja | Snapshot-Historie |
+| POST | `/api/v1/networks/{id}/health-scores` | ja | Health-Score berechnen (`?refresh=true` liest die Topologie vorher neu) |
+| GET | `/api/v1/networks/{id}/health-scores/latest` | ja | Letzter Score mit sechs Teilbewertungen und Befunden |
+| GET | `/api/v1/networks/{id}/health-scores[/{sid}]` | ja | Score-Verlauf bzw. einzelner Score |
 | GET | `/api/v1/openapi.json`, `/api/v1/docs` | nein | API-Schema / Swagger UI |
 
-Details: [Geräteerkennung](../docs/03-geraeteerkennung.md) · [Mesh-Topologie](../docs/04-mesh-topologie.md)
+Details: [Geräteerkennung](../docs/03-geraeteerkennung.md) · [Mesh-Topologie](../docs/04-mesh-topologie.md) · [Health-Score](../docs/05-health-score.md)
 
 Fehler werden als [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457)
 (`application/problem+json`) mit stabilem `code` und `request_id` geliefert.

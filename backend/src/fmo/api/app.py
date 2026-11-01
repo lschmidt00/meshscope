@@ -15,7 +15,15 @@ from fmo import __version__
 from fmo.api.container import AppContainer
 from fmo.api.errors import register_exception_handlers
 from fmo.api.middleware import REQUEST_ID_HEADER, RequestContextMiddleware
-from fmo.api.routers import discovery, health, jobs, networks, system, topology
+from fmo.api.routers import (
+    discovery,
+    health,
+    health_scores,
+    jobs,
+    networks,
+    system,
+    topology,
+)
 from fmo.api.security import RequireToken
 from fmo.composition import Adapters, Services
 from fmo.core.config import Settings
@@ -100,6 +108,7 @@ def create_app(
     protected.include_router(jobs.router)
     protected.include_router(networks.router)
     protected.include_router(topology.router)
+    protected.include_router(health_scores.router)
 
     app.include_router(public)
     app.include_router(protected)

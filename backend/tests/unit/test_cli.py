@@ -148,7 +148,7 @@ def test_topology_tree() -> None:
     assert lines[0].startswith("FRITZ!Box 6690 Cable  [Mesh Master]")
     assert any(line.startswith("└─ FRITZ!Repeater 2400  [Mesh Repeater]") for line in lines)
     assert any(line.startswith("   └─ FRITZ!WLAN Repeater 1750E") for line in lines)
-    assert "WLAN 5GHz · ↓ 1200/1201 ↑ 866/1201 Mbit/s" in text
+    assert "WLAN 5 GHz · ↓ 1200/1201 ↑ 866/1201 Mbit/s" in text
     assert "-58 dBm" in text
     assert "Laptop" not in text
     assert "1 Client(s)" in text
@@ -237,3 +237,53 @@ def test_topology_requires_ip(capsys: object) -> None:
     assert cli.main(["--export-mesh", "x.json"], adapters=fake_adapters(), settings=SETTINGS) == (
         cli.EXIT_USAGE
     )
+
+
+def test_health_output() -> None:
+    out = io.StringIO()
+    code = cli.main(
+        ["--ip", "192.168.178.1", "--health"],
+        adapters=_topology_adapters(),
+        settings=SETTINGS,
+        stdout=out,
+        password_prompt=lambda _text: "richtig",
+    )
+    text = out.getvalue()
+    assert code == cli.EXIT_OK
+    assert text.startswith("Health-Score: ")
+    for label in [
+        "Signalqualität",
+        "Mesh-Stabilität",
+        "Kanalbelegung",
+        "Interferenzen",
+        "Auslastung",
+        "Roaming",
+    ]:
+        assert label in text
+    assert "Befunde:" in text
+    assert "Gewicht  25%" in text
+
+
+def test_health_json_and_missing_data() -> None:
+    out = io.StringIO()
+    cli.main(
+        ["--ip", "192.168.178.1", "--health", "--json"],
+        adapters=_topology_adapters(),
+        settings=SETTINGS,
+        stdout=out,
+        password_prompt=lambda _text: "richtig",
+    )
+    payload = json.loads(out.getvalue())
+    assert payload["algorithm_version"] == "1.0.0"
+    assert len(payload["components"]) == 6
+
+    from fmo.domain.models import Grade, HealthCategory, HealthScore, ScoreComponent, ScoringWeights
+
+    score = HealthScore(
+        total=50.0,
+        grade=Grade.D,
+        components=(ScoreComponent(HealthCategory.SIGNAL, None, 0.25, "x"),),
+        weights=ScoringWeights(),
+        coverage=0.1,
+    )
+    assert "keine Daten" in cli.format_health(score)

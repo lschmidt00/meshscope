@@ -9,11 +9,12 @@ from sqlalchemy import Select, func, select
 from sqlalchemy.orm import Session, selectinload
 
 from fmo.application.ports.repositories import SnapshotSummary, StoredSnapshot
-from fmo.domain.models import MacAddress, Topology, TopologyLink, TopologyNode
+from fmo.domain.models import MacAddress, Topology, TopologyLink, TopologyNode, TopologyRadio
 from fmo.infrastructure.persistence.orm import (
     Device,
     MeshLinkRow,
     SnapshotNode,
+    SnapshotRadio,
     TopologySnapshot,
 )
 
@@ -63,6 +64,7 @@ class SqlTopologyRepository:
                 parent_uid=node.parent_uid,
                 hops=node.hops,
                 uplink_uid=node.uplink_uid,
+                supports_5ghz=node.supports_5ghz,
             )
             rows[node.uid] = row
             snapshot.nodes.append(row)
@@ -82,6 +84,20 @@ class SqlTopologyRepository:
                     is_backhaul=link.is_backhaul,
                     is_uplink=link.is_uplink,
                     placement_hint=link.placement_hint,
+                    availability_pct=link.availability_pct,
+                )
+            )
+        for radio in topology.radios:
+            snapshot.radios.append(
+                SnapshotRadio(
+                    node_uid=radio.node_uid,
+                    interface_uid=radio.interface_uid,
+                    band=radio.band,
+                    is_access_point=radio.is_access_point,
+                    channel=radio.channel,
+                    channel_width_mhz=radio.channel_width_mhz,
+                    channel_utilization=radio.channel_utilization,
+                    noise_dbm=radio.noise_dbm,
                 )
             )
         self._session.add(snapshot)
@@ -131,7 +147,22 @@ class SqlTopologyRepository:
             selectinload(TopologySnapshot.nodes),
             selectinload(TopologySnapshot.links).selectinload(MeshLinkRow.source_node),
             selectinload(TopologySnapshot.links).selectinload(MeshLinkRow.target_node),
+            selectinload(TopologySnapshot.radios),
         )
+
+    def summaries_between(
+        self, network_id: int, start: datetime, end: datetime
+    ) -> list[SnapshotSummary]:
+        rows = self._session.scalars(
+            select(TopologySnapshot)
+            .where(
+                TopologySnapshot.network_id == network_id,
+                TopologySnapshot.captured_at >= start,
+                TopologySnapshot.captured_at <= end,
+            )
+            .order_by(TopologySnapshot.captured_at, TopologySnapshot.id)
+        )
+        return [_summary(row) for row in rows]
 
 
 def _summary(row: TopologySnapshot) -> SnapshotSummary:
@@ -163,6 +194,7 @@ def _to_stored(row: TopologySnapshot) -> StoredSnapshot:
             parent_uid=node.parent_uid,
             hops=node.hops,
             uplink_uid=node.uplink_uid,
+            supports_5ghz=node.supports_5ghz,
         )
         for node in row.nodes
     )
@@ -181,10 +213,24 @@ def _to_stored(row: TopologySnapshot) -> StoredSnapshot:
             is_backhaul=link.is_backhaul,
             is_uplink=link.is_uplink,
             placement_hint=link.placement_hint,
+            availability_pct=link.availability_pct,
         )
         for link in row.links
     )
+    radios = tuple(
+        TopologyRadio(
+            node_uid=radio.node_uid,
+            interface_uid=radio.interface_uid,
+            band=radio.band,
+            is_access_point=radio.is_access_point,
+            channel=radio.channel,
+            channel_width_mhz=radio.channel_width_mhz,
+            channel_utilization=radio.channel_utilization,
+            noise_dbm=radio.noise_dbm,
+        )
+        for radio in row.radios
+    )
     return StoredSnapshot(
         summary=_summary(row),
-        topology=Topology(root_uid=row.root_uid, nodes=nodes, links=links),
+        topology=Topology(root_uid=row.root_uid, nodes=nodes, links=links, radios=radios),
     )

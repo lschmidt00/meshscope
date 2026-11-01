@@ -310,6 +310,12 @@ def _parse_interface(raw: Mapping[str, Any]) -> ObservedInterface | None:
         channel_width_mhz=channel_width_mhz(raw.get("current_channel_info")) if is_wlan else None,
         channel_utilization=_int(raw.get("channel_utilization")) if is_wlan else None,
         placement_hint=placement_hint(raw.get("client_position")) if is_wlan else None,
+        noise_dbm=signal_dbm_from_rcpi(raw.get("anpi")) if is_wlan else None,
+        phymodes=tuple(
+            str(mode).lower() for mode in raw.get("phymodes") or [] if isinstance(mode, str)
+        )
+        if is_wlan
+        else (),
     )
 
 
@@ -345,4 +351,14 @@ def _parse_link(
         signal_1_dbm=signal_dbm_from_rcpi(raw.get("rx_rcpi")) if is_wlan else None,
         signal_2_dbm=signal_dbm_from_rcpi(raw.get("tx_rcpi")) if is_wlan else None,
         placement_hint=hint,
+        availability_pct=_availability(raw),
     )
+
+
+def _availability(raw: Mapping[str, Any]) -> int | None:
+    values = [
+        value
+        for key in ("cur_availability_rx", "cur_availability_tx")
+        if (value := _int(raw.get(key))) is not None and 0 <= value <= 100  # noqa: PLR2004
+    ]
+    return min(values) if values else None

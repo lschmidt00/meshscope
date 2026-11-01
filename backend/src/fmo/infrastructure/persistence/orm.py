@@ -7,7 +7,8 @@ setzen sie an der Persistenzgrenze durch, damit keine ungültigen Daten gespeich
 Phase 2: ``MeshNetwork``, ``Device``, ``Measurement``.
 Phase 4: ``TopologySnapshot``, ``SnapshotNode``, ``MeshLinkRow`` (Tabelle ``mesh_link``,
 inkl. AVM-Standortbewertung ``placement_hint``).
-Weitere Tabellen (Health-Scores, Empfehlungen, …) folgen in späteren Phasen.
+Phase 5: ``SnapshotRadio``, ``HealthScoreRow``, ``HealthScoreComponentRow``.
+Weitere Tabellen (Empfehlungen, Berichte, …) folgen in späteren Phasen.
 """
 
 from __future__ import annotations
@@ -17,9 +18,10 @@ import math
 import re
 from datetime import datetime
 from enum import StrEnum
-from typing import Final
+from typing import Any, Final
 
 from sqlalchemy import (
+    JSON,
     BigInteger,
     Boolean,
     Enum,
@@ -29,12 +31,15 @@ from sqlalchemy import (
     Integer,
     MetaData,
     String,
+    Text,
     UniqueConstraint,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, validates
 
 from fmo.domain.models import (
     DeviceType,
+    Grade,
+    HealthCategory,
     MacAddress,
     MeasurementResolution,
     MeasurementSubject,
@@ -279,6 +284,12 @@ class TopologySnapshot(Base):
         passive_deletes=True,
         order_by="MeshLinkRow.id",
     )
+    radios: Mapped[list[SnapshotRadio]] = relationship(
+        back_populates="snapshot",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+        order_by="SnapshotRadio.id",
+    )
 
 
 class SnapshotNode(Base):
@@ -309,6 +320,7 @@ class SnapshotNode(Base):
     parent_uid: Mapped[str | None] = mapped_column(String(64))
     hops: Mapped[int | None] = mapped_column(Integer)
     uplink_uid: Mapped[str | None] = mapped_column(String(64))
+    supports_5ghz: Mapped[bool | None] = mapped_column(Boolean)
 
     snapshot: Mapped[TopologySnapshot] = relationship(back_populates="nodes")
 
@@ -341,7 +353,79 @@ class MeshLinkRow(Base):
     placement_hint: Mapped[PlacementHint | None] = mapped_column(
         _str_enum(PlacementHint, "placement_hint")
     )
+    availability_pct: Mapped[int | None] = mapped_column(Integer)
 
     snapshot: Mapped[TopologySnapshot] = relationship(back_populates="links")
     source_node: Mapped[SnapshotNode] = relationship(foreign_keys=[source_node_id])
     target_node: Mapped[SnapshotNode] = relationship(foreign_keys=[target_node_id])
+
+
+class SnapshotRadio(Base):
+    """Funkmodul eines AVM-Geräts im Snapshot (Kanal, Breite, Auslastung, Rauschen)."""
+
+    __tablename__ = "snapshot_radio"
+
+    id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
+    snapshot_id: Mapped[int] = mapped_column(
+        ForeignKey("topology_snapshot.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    node_uid: Mapped[str] = mapped_column(String(64), nullable=False)
+    interface_uid: Mapped[str] = mapped_column(String(64), nullable=False)
+    band: Mapped[WifiBand] = mapped_column(_str_enum(WifiBand, "radio_band"), nullable=False)
+    is_access_point: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    channel: Mapped[int | None] = mapped_column(Integer)
+    channel_width_mhz: Mapped[int | None] = mapped_column(Integer)
+    channel_utilization: Mapped[int | None] = mapped_column(Integer)
+    noise_dbm: Mapped[int | None] = mapped_column(Integer)
+
+    snapshot: Mapped[TopologySnapshot] = relationship(back_populates="radios")
+
+
+class HealthScoreRow(Base):
+    """Berechneter Health-Score (Tabelle ``health_score``)."""
+
+    __tablename__ = "health_score"
+    __table_args__ = (Index("ix_health_score_network_computed", "network_id", "computed_at"),)
+
+    id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
+    network_id: Mapped[int] = mapped_column(
+        ForeignKey("mesh_network.id", ondelete="CASCADE"), nullable=False
+    )
+    snapshot_id: Mapped[int | None] = mapped_column(
+        ForeignKey("topology_snapshot.id", ondelete="SET NULL")
+    )
+    computed_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False, default=utcnow)
+    total: Mapped[float] = mapped_column(Float, nullable=False)
+    grade: Mapped[Grade] = mapped_column(_str_enum(Grade, "health_grade"), nullable=False)
+    coverage: Mapped[float] = mapped_column(Float, nullable=False)
+    algorithm_version: Mapped[str] = mapped_column(String(16), nullable=False)
+    weights_json: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+
+    components: Mapped[list[HealthScoreComponentRow]] = relationship(
+        back_populates="health_score",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+        order_by="HealthScoreComponentRow.id",
+    )
+
+
+class HealthScoreComponentRow(Base):
+    """Teilbewertung eines Health-Scores (Tabelle ``health_score_component``)."""
+
+    __tablename__ = "health_score_component"
+
+    id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
+    health_score_id: Mapped[int] = mapped_column(
+        ForeignKey("health_score.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    category: Mapped[HealthCategory] = mapped_column(
+        _str_enum(HealthCategory, "health_category"), nullable=False
+    )
+    score: Mapped[float | None] = mapped_column(Float)
+    weight: Mapped[float] = mapped_column(Float, nullable=False)
+    coverage: Mapped[float] = mapped_column(Float, nullable=False)
+    explanation: Mapped[str] = mapped_column(Text, nullable=False)
+    findings_json: Mapped[list[dict[str, Any]]] = mapped_column(JSON, nullable=False)
+    metrics_json: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+
+    health_score: Mapped[HealthScoreRow] = relationship(back_populates="components")
