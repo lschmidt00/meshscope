@@ -38,28 +38,57 @@ Repeater-Betrieb ist also `kind = mesh_repeater`, `device_type = router`.
 | `rate_rx_mbps` / `rate_tx_mbps` | aktuelle Rate aus Sicht des Zielknotens: rx = Empfang (Downlink), tx = Senden (Uplink) |
 | `max_rate_*` | maximal ausgehandelte Rate |
 | `rate_ratio` | aktuelle/maximale Rate (0…1), Mittel beider Richtungen |
-| `signal_dbm` | Signalstärke (aus RCPI: `dBm = RCPI/2 − 110`) |
+| `signal_dbm` | Signalstärke am Zielknoten in dBm (Fallback: am Quellknoten) |
+| `placement_hint` | AVM-Standortbewertung des Repeater-Uplinks: `ok`, `too_far`, `too_close` |
 | `is_uplink` | gewählte Anbindung des Zielknotens |
 | `is_backhaul` | Verbindung zwischen zwei AVM-Geräten |
 
-**Uplink-Wahl** bei mehreren Möglichkeiten: kürzester Weg zum Master; bei Gleichstand
-LAN > Powerline > WLAN 6 GHz > 5 GHz > 2,4 GHz, dann höhere Maximalrate. Clients leiten nie weiter.
+**Uplinks:** Elternknoten ist der Nachbar auf dem kürzesten Weg zum Master. Alle Verbindungen
+zu ihm sind Uplinks (`is_uplink`); der **primäre** (`uplink_uid`) wird gewählt nach
+LAN > Powerline > WLAN, dann höchster aktueller Rate, dann Maximalrate, dann Band.
+Clients leiten nie weiter.
 
-## Annahmen zum AVM-Format (noch mit echtem Export zu verifizieren)
+## AVM-Format: verifiziert an einem realen Export
 
-1. Datenraten (`cur_data_rate_*`, `max_data_rate_*`) in **kbit/s**.
-2. `rx`/`tx` gelten aus Sicht von `node_1` der Verbindung.
-3. Signalstärke als **RCPI** in `rx_rcpi` (255 = nicht verfügbar); negative Werte werden als dBm gelesen.
-4. Getrennte Verbindungen haben `state != "CONNECTED"`.
+Grundlage: FRITZ!Box 6690 Cable, FRITZ!OS 8.25, Mesh-Liste `schema_version` 8.7, mit
+FRITZ!Repeater 2400, FRITZ!Box 7490 und FRITZ!WLAN Repeater 1750E (Fixture
+`backend/tests/fixtures/meshlist_real_6690_fos825.json`, anonymisiert).
 
-Prüfung: `fmo-discover --ip <IP> --user <Benutzer> --export-mesh mesh.json` erzeugt einen
-anonymisierten Export (MACs mit erhaltenem Herstellerteil, IPs, Namen und SSIDs ersetzt), der
-als Test-Fixture dient. Werte lassen sich mit der Mesh-Übersicht der FRITZ!Box-Oberfläche
-vergleichen.
+| Annahme | Ergebnis |
+|---|---|
+| Datenraten in kbit/s | ✅ bestätigt |
+| `rx`/`tx` aus Sicht von `node_1` | ✅ bestätigt – die FRITZ!Box meldet ihre Messung als `rx_*`, wenn sie `node_1` ist, sonst als `tx_*` |
+| Signal als RCPI | ❌ korrigiert: `rx_rcpi`/`tx_rcpi` sind **dBm**, gemessen an `node_1` bzw. `node_2`; `255` = fehlt |
+| Getrennte Verbindungen über `state` | ✅ Feld vorhanden (`CONNECTED`) |
+| Ein Uplink je Repeater | ❌ korrigiert: Repeater nutzen **2,4 und 5 GHz gleichzeitig** – alle Verbindungen zum Elternknoten sind Uplinks |
+
+Zusätzlich genutzte Felder:
+
+| Feld | Verwendung |
+|---|---|
+| `node_interfaces[].client_position` (`ok`/`too_far`/`too_close`) | AVMs eigene **Standortbewertung** je Repeater-Uplink → `placement_hint` (Grundlage für Standortempfehlungen) |
+| `ip_addresses` (mit Präfix und Attributen) | IP der Knoten; bevorzugt `MANAGEMENT`, ohne Link-Local und Gastnetz. Host-Tabelle nur noch als Fallback |
+| `opmode`, `current_channel`, `current_channel_info.channel_width`, `channel_utilization` | Schnittstellendetails für Kanal- und Auslastungsbewertung (Phase 5) |
+
+Beispiel aus dem realen Netz:
+
+```
+FRITZ!Box 6690 Cable  [Mesh Master]  FW 8.25  8 Client(s)
+└─ FRITZ!Repeater 2400  [Mesh Repeater]  FW 8.25  2 Client(s)
+      ↳ WLAN 5GHz · ↓ 292/1733 ↑ 390/1733 Mbit/s · 20% der Maximalrate · -79 dBm · AVM: zu weit entfernt  (primär)
+      ↳ WLAN 2.4GHz · ↓ 260/288 ↑ 288/288 Mbit/s · 95% der Maximalrate · -60 dBm · AVM: Standort ok
+```
+
+## Datenschutz beim Export
+
+`--export-mesh` ersetzt MAC-Adressen (Herstellerteil bleibt), **alle IP-Adressen inkl.
+Präfixschreibweise** (IPv6-Adressen enthalten das öffentliche Präfix des Anschlusses und bei
+EUI-64 die echte MAC), Gerätenamen, LLDP-Namen, DHCP-Herstellerkennungen und SSIDs.
 
 ## Struktur-Hash
 
-`structure_hash` umfasst AVM-Geräte, ihren Typ, Elternknoten, Medium und Band der Uplinks –
+`structure_hash` umfasst AVM-Geräte, ihren Typ, Elternknoten und die Menge aller Uplinks
+(Medium/Band; nicht der primäre, der mit den Raten wechseln kann) –
 **nicht** Datenraten und Clients. Er ändert sich also nur bei echten Topologieänderungen
 (z. B. Repeater fällt von 5 GHz auf 2,4 GHz zurück) und dient ab Phase 7 dazu, Snapshots nur
 bei Änderungen zu speichern.

@@ -5,12 +5,15 @@ import json
 import pytest
 
 from fmo.core.errors import ValidationError
-from fmo.domain.models import Medium, MeshRole, WifiBand
+from fmo.domain.models import Medium, MeshRole, PlacementHint, WifiBand
 from fmo.infrastructure.fritz.anonymize import anonymize_mesh_list
 from fmo.infrastructure.fritz.meshlist import (
     band_from_interface,
+    channel_width_mhz,
     medium_from_type,
+    node_ipv4,
     parse_mesh_observation,
+    placement_hint,
     rate_mbps,
     signal_dbm_from_rcpi,
 )
@@ -209,3 +212,76 @@ class TestAnonymizer:
         assert result["addresses"][0] == result["addresses"][1] == "fd00::1"
         assert result["addresses"][2:] == ["kein-ip", "1.2.3"]
         assert raw["addresses"][0] == "fe80::1"
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("ok", PlacementHint.OK),
+        ("TOO_FAR", PlacementHint.TOO_FAR),
+        (" too_close ", PlacementHint.TOO_CLOSE),
+        ("unknown", None),
+        (None, None),
+        (1, None),
+    ],
+)
+def test_placement_hint(raw: object, expected: PlacementHint | None) -> None:
+    assert placement_hint(raw) is expected
+
+
+@pytest.mark.parametrize(
+    ("info", "expected"),
+    [
+        ({"channel_width": "80 MHz"}, 80),
+        ({"channel_width": "80+80 MHz"}, 80),
+        ({"channel_width": "20MHz"}, 20),
+        ({"channel_width": None}, None),
+        ("80 MHz", None),
+        (None, None),
+    ],
+)
+def test_channel_width(info: object, expected: int | None) -> None:
+    assert channel_width_mhz(info) == expected
+
+
+def test_node_ipv4_prefers_management_and_skips_link_local_and_guest() -> None:
+    node = {
+        "ip_addresses": [
+            {"version": "V4", "value": "169.254.1.1/16", "attributes": ["LINK_LOCAL", "AUTO_IP"]},
+            {"version": "V4", "value": "192.168.179.1/24", "attributes": ["GUEST"]},
+            {"version": "V4", "value": "192.168.178.50/24", "attributes": ["NEIGHBOUR_LIST"]},
+            {"version": "V4", "value": "192.168.178.1/24", "attributes": ["MANAGEMENT"]},
+            {"version": "V6", "value": "fd00::1/64", "attributes": ["MANAGEMENT"]},
+            {"version": "V4", "value": "8.8.8.8/32", "attributes": ["MANAGEMENT"]},
+            {"version": "V4", "value": 5},
+        ]
+    }
+    assert str(node_ipv4(node)) == "192.168.178.1"
+    assert node_ipv4({}) is None
+    assert node_ipv4({"ip_addresses": [{"version": "V4", "value": "192.168.178.9/24"}]}) is not None
+
+
+def test_anonymizer_handles_prefixed_addresses_and_identifiers() -> None:
+    raw = {
+        "nodes": [
+            {
+                "device_model": "FRITZ!Box 6690 Cable",
+                "device_manufacturer": "AVM",
+                "device_name": "fritz.box",
+                "device_name_lldp": "fritz.box",
+                "device_vendor_class_id": "dhcpcd-6.8.2:Linux-4.4.22+",
+                "ip_addresses": [
+                    {"version": "V4", "value": "192.168.178.1/24"},
+                    {"version": "V6", "value": "2a02:8070:8882:7600:62b5:8dff:fed2:dd5a/64"},
+                    {"version": "V6", "value": "2a02:8070:8882:7600:62b5:8dff:fed2:dd5a"},
+                ],
+            }
+        ]
+    }
+    result = anonymize_mesh_list(raw)
+    text = json.dumps(result)
+    for secret in ["2a02", "8dff:fe", "fritz.box", "dhcpcd", "192.168.178.1/"]:
+        assert secret not in text, secret
+    addresses = [entry["value"] for entry in result["nodes"][0]["ip_addresses"]]
+    assert addresses[0].endswith("/24")
+    assert addresses[1] == f"{addresses[2]}/64"  # gleiche Adresse → gleicher Ersatz

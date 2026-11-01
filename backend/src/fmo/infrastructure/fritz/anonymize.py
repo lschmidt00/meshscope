@@ -5,9 +5,11 @@ alles, was ein Gerät oder eine Person identifiziert, wird konsistent ersetzt:
 
 * MAC-Adressen → gleicher Herstellerteil (OUI), laufende Nummer im Geräteteil
   (``60:B5:8D:D2:DD:5A`` → ``60:B5:8D:00:00:01``). Gleiche MAC → gleicher Ersatz.
-* IP-Adressen → ``192.168.178.<n>`` bzw. ``fd00::<n>``
+* IP-Adressen (auch mit Präfix, z. B. ``192.168.178.1/24``) → ``192.168.178.<n>`` bzw.
+  ``fd00::<n>``. Das ist wichtig, weil IPv6-Adressen das öffentliche Präfix des Anschlusses
+  und – bei EUI-64 – die echte MAC-Adresse enthalten.
 * Gerätenamen → Modellname (AVM-Geräte) bzw. ``client-<n>``
-* SSIDs und sonstige Namensfelder → Platzhalter
+* SSIDs, LLDP-Namen, DHCP-Herstellerkennungen und sonstige Namensfelder → Platzhalter
 """
 
 from __future__ import annotations
@@ -22,7 +24,16 @@ _MAC: Final = re.compile(
     r"(?i)\b([0-9a-f]{2})[:-]([0-9a-f]{2})[:-]([0-9a-f]{2})[:-][0-9a-f]{2}[:-][0-9a-f]{2}[:-][0-9a-f]{2}\b"
 )
 _NAME_KEYS: Final = frozenset(
-    {"device_name", "device_friendly_name", "hostname", "host_name", "friendly_name", "user_name"}
+    {
+        "device_name_lldp",
+        "device_friendly_name",
+        "device_vendor_class_id",
+        "hostname",
+        "host_name",
+        "friendly_name",
+        "user_name",
+        "username",
+    }
 )
 _SSID_KEYS: Final = frozenset({"ssid", "ssid_2g", "ssid_5g", "ssid_6g"})
 _INTERFACE_NAME: Final = re.compile(r"^[A-Z0-9]+(:[A-Z0-9]+)*$")
@@ -74,9 +85,11 @@ class MeshListAnonymizer:
             return self._mapped(self._names, value, lambda n: f"name-{n}")
         if key == "name" and value and not _INTERFACE_NAME.match(value):
             return "name"
-        ip = _as_ip(value)
-        if ip is not None:
-            return self._mapped(self._ips, str(ip), lambda n: _fake_ip(ip, n))
+        interface = _as_ip_interface(value)
+        if interface is not None:
+            ip = interface.ip
+            fake = self._mapped(self._ips, str(ip), lambda n: _fake_ip(ip, n))
+            return f"{fake}/{interface.network.prefixlen}" if "/" in value else fake
         return _MAC.sub(self._fake_mac, value)
 
     def _fake_mac(self, match: re.Match[str]) -> str:
@@ -95,11 +108,15 @@ class MeshListAnonymizer:
         return table[original]
 
 
-def _as_ip(value: str) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
-    if not value or len(value) > 45 or not (value[0].isdigit() or ":" in value):  # noqa: PLR2004
+def _as_ip_interface(value: str) -> ipaddress.IPv4Interface | ipaddress.IPv6Interface | None:
+    """Erkennt IP-Adressen mit oder ohne Präfixlänge (``192.168.178.1/24``, ``fe80::1/64``)."""
+    candidate = value.strip()
+    if not candidate or len(candidate) > 50 or not (candidate[0].isdigit() or ":" in candidate):  # noqa: PLR2004
+        return None
+    if candidate.count("/") > 1:
         return None
     try:
-        return ipaddress.ip_address(value)
+        return ipaddress.ip_interface(candidate)
     except ValueError:
         return None
 

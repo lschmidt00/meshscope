@@ -81,6 +81,7 @@ class SqlTopologyRepository:
                     signal_dbm=link.signal_dbm,
                     is_backhaul=link.is_backhaul,
                     is_uplink=link.is_uplink,
+                    placement_hint=link.placement_hint,
                 )
             )
         self._session.add(snapshot)
@@ -179,6 +180,7 @@ def _to_stored(row: TopologySnapshot) -> StoredSnapshot:
             signal_dbm=link.signal_dbm,
             is_backhaul=link.is_backhaul,
             is_uplink=link.is_uplink,
+            placement_hint=link.placement_hint,
         )
         for link in row.links
     )

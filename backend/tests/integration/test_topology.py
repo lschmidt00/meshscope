@@ -225,6 +225,7 @@ def test_topology_api_flow(api: TestClient) -> None:
         "signal_dbm": -58,
         "is_backhaul": True,
         "is_uplink": True,
+        "placement_hint": None,
     }
 
     infra = api.get(base, params={"include_clients": "false"}).json()

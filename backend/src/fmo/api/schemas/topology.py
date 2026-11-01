@@ -13,6 +13,7 @@ from fmo.domain.models import (
     Medium,
     MeshRole,
     NodeKind,
+    PlacementHint,
     Topology,
     TopologyLink,
     TopologyNode,
@@ -72,6 +73,9 @@ class TopologyLinkRead(_Frozen):
     signal_dbm: int | None
     is_backhaul: bool
     is_uplink: bool
+    placement_hint: PlacementHint | None = Field(
+        description="AVM-Standortbewertung des Repeater-Uplinks: ok, too_far, too_close"
+    )
 
     @classmethod
     def from_domain(cls, link: TopologyLink) -> TopologyLinkRead:
@@ -89,6 +93,7 @@ class TopologyLinkRead(_Frozen):
             signal_dbm=link.signal_dbm,
             is_backhaul=link.is_backhaul,
             is_uplink=link.is_uplink,
+            placement_hint=link.placement_hint,
         )
 
 

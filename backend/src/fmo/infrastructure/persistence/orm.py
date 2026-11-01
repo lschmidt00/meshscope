@@ -5,7 +5,8 @@ Fachliche Regeln (z. B. MAC-Normalisierung) kommen aus der Domänenschicht; die 
 setzen sie an der Persistenzgrenze durch, damit keine ungültigen Daten gespeichert werden.
 
 Phase 2: ``MeshNetwork``, ``Device``, ``Measurement``.
-Phase 4: ``TopologySnapshot``, ``SnapshotNode``, ``MeshLinkRow`` (Tabelle ``mesh_link``).
+Phase 4: ``TopologySnapshot``, ``SnapshotNode``, ``MeshLinkRow`` (Tabelle ``mesh_link``,
+inkl. AVM-Standortbewertung ``placement_hint``).
 Weitere Tabellen (Health-Scores, Empfehlungen, …) folgen in späteren Phasen.
 """
 
@@ -40,6 +41,7 @@ from fmo.domain.models import (
     Medium,
     MeshRole,
     NodeKind,
+    PlacementHint,
     WifiBand,
 )
 from fmo.infrastructure.persistence.types import UTCDateTime, utcnow
@@ -336,6 +338,9 @@ class MeshLinkRow(Base):
     signal_dbm: Mapped[int | None] = mapped_column(Integer)
     is_backhaul: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     is_uplink: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    placement_hint: Mapped[PlacementHint | None] = mapped_column(
+        _str_enum(PlacementHint, "placement_hint")
+    )
 
     snapshot: Mapped[TopologySnapshot] = relationship(back_populates="links")
     source_node: Mapped[SnapshotNode] = relationship(foreign_keys=[source_node_id])

@@ -42,7 +42,9 @@ from fmo.domain.models import (
     DiscoveredDevice,
     Medium,
     NodeKind,
+    PlacementHint,
     Topology,
+    TopologyLink,
     TopologyNode,
     parse_lan_address,
 )
@@ -139,10 +141,14 @@ def _rate(value: float | None) -> str:
     return "?" if value is None else f"{value:.0f}"
 
 
-def _uplink_text(topology: Topology, node: TopologyNode) -> str:
-    link = topology.uplink_of(node.uid)
-    if link is None:
-        return ""
+_PLACEMENT_LABELS = {
+    PlacementHint.OK: "AVM: Standort ok",
+    PlacementHint.TOO_FAR: "AVM: zu weit entfernt",
+    PlacementHint.TOO_CLOSE: "AVM: zu nah",
+}
+
+
+def _link_text(link: TopologyLink, *, primary: bool) -> str:
     parts = [_MEDIUM_LABELS[link.medium] + (f" {link.band.value}" if link.band else "")]
     if link.cur_rate_rx_mbps is not None or link.max_rate_rx_mbps is not None:
         parts.append(
@@ -153,7 +159,19 @@ def _uplink_text(topology: Topology, node: TopologyNode) -> str:
         parts.append(f"{link.rate_ratio:.0%} der Maximalrate")
     if link.signal_dbm is not None:
         parts.append(f"{link.signal_dbm} dBm")
-    return " · ".join(parts)
+    if link.placement_hint is not None:
+        parts.append(_PLACEMENT_LABELS[link.placement_hint])
+    text = " · ".join(parts)
+    return f"{text}  (primär)" if primary else text
+
+
+def _uplink_lines(topology: Topology, node: TopologyNode) -> list[str]:
+    """Alle Uplinks eines Knotens; der primäre zuerst."""
+    uplinks = sorted(topology.uplinks_of(node.uid), key=lambda link: link.uid != node.uplink_uid)
+    show_primary = len(uplinks) > 1
+    return [
+        _link_text(link, primary=show_primary and link.uid == node.uplink_uid) for link in uplinks
+    ]
 
 
 def format_tree(topology: Topology, *, show_clients: bool = False) -> str:
@@ -179,9 +197,7 @@ def format_tree(topology: Topology, *, show_clients: bool = False) -> str:
             prefix = "?? "
             details.append("nicht mit dem Master verbunden")
         lines.append(f"{prefix}{label}  " + "  ".join(details))
-        uplink = _uplink_text(topology, node)
-        if uplink:
-            lines.append("   " * depth + f"   ↳ {uplink}")
+        lines.extend("   " * depth + f"   ↳ {text}" for text in _uplink_lines(topology, node))
     return "\n".join(lines)
 
 
@@ -215,6 +231,7 @@ def topology_to_json(topology: Topology) -> dict[str, object]:
                 "signal_dbm": link.signal_dbm,
                 "is_uplink": link.is_uplink,
                 "is_backhaul": link.is_backhaul,
+                "placement_hint": link.placement_hint.value if link.placement_hint else None,
             }
             for link in topology.links
         ],

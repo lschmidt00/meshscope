@@ -61,6 +61,16 @@ class WifiBand(StrEnum):
     GHZ_6 = "6GHz"
 
 
+class PlacementHint(StrEnum):
+    """Standortbewertung, die AVM selbst je Repeater-Uplink meldet (``client_position``)."""
+
+    OK = "ok"
+    TOO_FAR = "too_far"
+    """Repeater steht zu weit vom übergeordneten Gerät entfernt."""
+    TOO_CLOSE = "too_close"
+    """Repeater steht unnötig nah – er könnte weiter entfernt mehr Fläche abdecken."""
+
+
 IPAddress = ipaddress.IPv4Address | ipaddress.IPv6Address
 
 
@@ -72,6 +82,13 @@ class ObservedInterface:
     medium: Medium
     mac: MacAddress | None = None
     band: WifiBand | None = None
+    opmode: str | None = None
+    """WLAN-Betriebsart laut AVM: ``AP``, ``REPEATER`` (Uplink eines Repeaters), ``STATION``."""
+    channel: int | None = None
+    channel_width_mhz: int | None = None
+    channel_utilization: int | None = None
+    """Kanalauslastung in Prozent (laut AVM)."""
+    placement_hint: PlacementHint | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -102,7 +119,12 @@ class ObservedLink:
     cur_rate_tx_mbps: float | None = None
     max_rate_rx_mbps: float | None = None
     max_rate_tx_mbps: float | None = None
-    signal_dbm: int | None = None
+    signal_1_dbm: int | None = None
+    """Signalstärke, gemessen an ``node_1`` (AVM: ``rx_rcpi``)."""
+    signal_2_dbm: int | None = None
+    """Signalstärke, gemessen an ``node_2`` (AVM: ``tx_rcpi``)."""
+    placement_hint: PlacementHint | None = None
+    """AVM-Standortbewertung des Repeater-Uplinks dieser Verbindung."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -147,10 +169,14 @@ class TopologyLink:
     max_rate_rx_mbps: float | None
     max_rate_tx_mbps: float | None
     signal_dbm: int | None
+    """Signalstärke am Zielknoten (Fallback: am Quellknoten)."""
     is_backhaul: bool
     """Verbindung zwischen zwei Infrastrukturknoten (Mesh-Backbone)."""
     is_uplink: bool
-    """Gewählte Anbindung des Zielknotens an seinen Elternknoten."""
+    """Verbindung zwischen Zielknoten und seinem Elternknoten. Repeater nutzen oft mehrere
+    Bänder gleichzeitig – dann sind mehrere Verbindungen Uplinks; die primäre steht in
+    ``TopologyNode.uplink_uid``."""
+    placement_hint: PlacementHint | None = None
 
     @property
     def rate_ratio(self) -> float | None:
@@ -202,6 +228,10 @@ class Topology:
             return None
         return next((link for link in self.links if link.uid == node.uplink_uid), None)
 
+    def uplinks_of(self, uid: str) -> tuple[TopologyLink, ...]:
+        """Alle Uplink-Verbindungen eines Knotens (z. B. 2,4 und 5 GHz gleichzeitig)."""
+        return tuple(link for link in self.links if link.is_uplink and link.target_uid == uid)
+
     def path_to_root(self, uid: str) -> tuple[TopologyNode, ...]:
         """Knoten vom gegebenen Knoten bis einschließlich Master; leer, wenn nicht erreichbar."""
         path: list[TopologyNode] = []
@@ -239,20 +269,24 @@ class Topology:
         """Fingerabdruck der Infrastruktur und ihrer Uplinks – ohne Raten und Clients.
 
         Ändert sich nur, wenn Geräte hinzukommen/wegfallen, ihre Rolle wechseln oder sich
-        anders anbinden (z. B. Repeater wechselt von 5 GHz auf 2,4 GHz oder auf LAN).
+        anders anbinden (z. B. Repeater verliert die 5-GHz-Anbindung oder wechselt auf LAN).
+        Berücksichtigt die Menge aller Uplinks, nicht die primäre Verbindung – diese kann bei
+        Mehrband-Anbindung mit den aktuellen Raten wechseln.
         """
         parts: list[str] = []
         for node in sorted(self.infrastructure, key=lambda n: (str(n.mac), n.uid)):
             parent = self.node(node.parent_uid) if node.parent_uid else None
-            uplink = self.uplink_of(node.uid)
+            uplinks = sorted(
+                f"{link.medium.value}:{link.band.value if link.band else '-'}"
+                for link in self.uplinks_of(node.uid)
+            )
             parts.append(
                 "|".join(
                     [
                         str(node.mac or node.uid),
                         node.kind.value,
                         str(parent.mac or parent.uid) if parent else "-",
-                        uplink.medium.value if uplink else "-",
-                        uplink.band.value if uplink and uplink.band else "-",
+                        ",".join(uplinks) or "-",
                     ]
                 )
             )

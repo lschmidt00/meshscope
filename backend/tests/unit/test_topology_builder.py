@@ -151,14 +151,17 @@ class TestStructure:
             "nl-8",
         ]  # nl-9 getrennt, nl-10 verweist auf unbekannten Knoten, Duplikate entfernt
 
-    def test_lan_wins_over_wlan_as_uplink(self, topology: Topology) -> None:
+    def test_lan_is_primary_uplink_and_all_parent_links_are_uplinks(
+        self, topology: Topology
+    ) -> None:
         uplink = topology.uplink_of("n-7490")
         assert uplink is not None
         assert uplink.uid == "nl-2"
         assert uplink.medium is Medium.LAN
         alternative = next(link for link in topology.links if link.uid == "nl-11")
-        assert not alternative.is_uplink
+        assert alternative.is_uplink  # zweite Verbindung zum selben Elternknoten
         assert alternative.is_backhaul
+        assert {link.uid for link in topology.uplinks_of("n-7490")} == {"nl-2", "nl-11"}
 
     def test_orientation_and_rates_from_target_perspective(self, topology: Topology) -> None:
         link = topology.uplink_of("n-rep")

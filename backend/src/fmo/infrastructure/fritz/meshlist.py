@@ -7,8 +7,12 @@ ihren Schnittstellen (``node_interfaces``) und Verbindungen (``node_links``).
 * ``parse_mesh_observation``: alle Knoten und Verbindungen (Topologie, Phase 4)
 
 Das Format ist von AVM nicht öffentlich spezifiziert; alle Felder werden defensiv gelesen.
-Annahmen (zu verifizieren mit echten, anonymisierten Exporten): Datenraten in kbit/s,
-Signalstärke als RCPI in ``rx_rcpi``, Verbindungsstatus ``state == "CONNECTED"``.
+Verifiziert an einem realen Export (FRITZ!OS 8.25, ``schema_version`` 8.7):
+
+* Datenraten in kbit/s; ``rx``/``tx`` aus Sicht von ``node_1``.
+* ``rx_rcpi``/``tx_rcpi`` sind bereits dBm (gemessen an ``node_1`` bzw. ``node_2``); 255 = fehlt.
+* Repeater-Uplinks (``opmode = REPEATER``) tragen AVMs Standortbewertung ``client_position``.
+* Knoten führen ihre IP-Adressen in ``ip_addresses`` (mit Präfixlänge und Attributen).
 """
 
 from __future__ import annotations
@@ -34,7 +38,9 @@ from fmo.domain.models import (
     ObservedInterface,
     ObservedLink,
     ObservedNode,
+    PlacementHint,
     WifiBand,
+    parse_lan_address,
 )
 from fmo.domain.models.topology import IPAddress
 
@@ -166,10 +172,11 @@ def rate_mbps(raw: Any) -> float | None:
 
 
 def signal_dbm_from_rcpi(raw: Any) -> int | None:
-    """Wandelt einen RCPI-Wert (IEEE 802.11k) in dBm um: ``dBm = RCPI / 2 − 110``.
+    """Liest die Signalstärke aus ``rx_rcpi``/``tx_rcpi``.
 
-    Negative Werte werden als bereits in dBm angegeben interpretiert; 255 bzw. Werte außerhalb
-    des gültigen Bereichs bedeuten „nicht verfügbar“.
+    FRITZ!OS 8.x liefert negative dBm-Werte direkt (z. B. ``-60``); ``255`` bedeutet „nicht
+    verfügbar“. Positive Werte 0…220 werden vorsorglich als RCPI nach IEEE 802.11k
+    interpretiert (``dBm = RCPI / 2 − 110``).
     """
     if isinstance(raw, bool) or not isinstance(raw, int | float):
         return None
@@ -178,6 +185,50 @@ def signal_dbm_from_rcpi(raw: Any) -> int | None:
     if raw > _RCPI_MAX_VALID:
         return None
     return round(raw / 2 - 110)
+
+
+_PLACEMENT = {
+    "ok": PlacementHint.OK,
+    "too_far": PlacementHint.TOO_FAR,
+    "too_close": PlacementHint.TOO_CLOSE,
+}
+_WIDTH = re.compile(r"(\d+)\s*MHz", re.IGNORECASE)
+
+
+def placement_hint(raw: Any) -> PlacementHint | None:
+    return _PLACEMENT.get(raw.strip().lower()) if isinstance(raw, str) else None
+
+
+def _int(raw: Any) -> int | None:
+    return raw if isinstance(raw, int) and not isinstance(raw, bool) else None
+
+
+def channel_width_mhz(info: Any) -> int | None:
+    if not isinstance(info, Mapping):
+        return None
+    raw = info.get("channel_width")
+    match = _WIDTH.search(raw) if isinstance(raw, str) else None
+    return int(match.group(1)) if match else None
+
+
+def node_ipv4(raw_node: Mapping[str, Any]) -> IPAddress | None:
+    """Bevorzugte IPv4-Adresse aus ``ip_addresses`` (ohne Link-Local und Gastnetz)."""
+    best: tuple[int, IPAddress] | None = None
+    for entry in _list(raw_node.get("ip_addresses")):
+        value = entry.get("value")
+        if entry.get("version") != "V4" or not isinstance(value, str):
+            continue
+        attributes = {str(a).upper() for a in entry.get("attributes") or [] if isinstance(a, str)}
+        if attributes & {"LINK_LOCAL", "AUTO_IP", "GUEST"}:
+            continue
+        try:
+            address = parse_lan_address(value.split("/", 1)[0])
+        except ValidationError:
+            continue
+        rank = 0 if "MANAGEMENT" in attributes else 1
+        if best is None or rank < best[0]:
+            best = (rank, address)
+    return best[1] if best else None
 
 
 def parse_mesh_observation(
@@ -223,7 +274,7 @@ def parse_mesh_observation(
                     _str(raw, "mesh_role"), is_meshed=bool(raw.get("is_meshed", False))
                 ),
                 is_meshed=bool(raw.get("is_meshed", False)),
-                ip_address=next((ips[m] for m in all_macs if m in ips), None),
+                ip_address=node_ipv4(raw) or next((ips[m] for m in all_macs if m in ips), None),
                 interfaces=tuple(interfaces),
             )
         )
@@ -247,14 +298,18 @@ def _parse_interface(raw: Mapping[str, Any]) -> ObservedInterface | None:
         return None
     name = _str(raw, "name") or ""
     medium = medium_from_type(_str(raw, "type"))
+    is_wlan = medium is Medium.WLAN
     return ObservedInterface(
         uid=uid,
         name=name,
         medium=medium,
         mac=_parse_mac(_str(raw, "mac_address")),
-        band=band_from_interface(name, raw.get("current_channel"))
-        if medium is Medium.WLAN
-        else None,
+        band=band_from_interface(name, raw.get("current_channel")) if is_wlan else None,
+        opmode=_str(raw, "opmode") if is_wlan else None,
+        channel=_int(raw.get("current_channel")) if is_wlan else None,
+        channel_width_mhz=channel_width_mhz(raw.get("current_channel_info")) if is_wlan else None,
+        channel_utilization=_int(raw.get("channel_utilization")) if is_wlan else None,
+        placement_hint=placement_hint(raw.get("client_position")) if is_wlan else None,
     )
 
 
@@ -270,7 +325,9 @@ def _parse_link(
     medium = medium_from_type(_str(raw, "type"))
     if medium is Medium.UNKNOWN:
         medium = next((i.medium for i in ends if i and i.medium is not Medium.UNKNOWN), medium)
-    band = next((i.band for i in ends if i and i.band), None) if medium is Medium.WLAN else None
+    is_wlan = medium is Medium.WLAN
+    band = next((i.band for i in ends if i and i.band), None) if is_wlan else None
+    hint = next((i.placement_hint for i in ends if i and i.placement_hint), None)
     state = (_str(raw, "state") or "CONNECTED").upper()
     return ObservedLink(
         uid=_str(raw, "uid") or "",
@@ -285,5 +342,7 @@ def _parse_link(
         cur_rate_tx_mbps=rate_mbps(raw.get("cur_data_rate_tx")),
         max_rate_rx_mbps=rate_mbps(raw.get("max_data_rate_rx")),
         max_rate_tx_mbps=rate_mbps(raw.get("max_data_rate_tx")),
-        signal_dbm=signal_dbm_from_rcpi(raw.get("rx_rcpi")) if medium is Medium.WLAN else None,
+        signal_1_dbm=signal_dbm_from_rcpi(raw.get("rx_rcpi")) if is_wlan else None,
+        signal_2_dbm=signal_dbm_from_rcpi(raw.get("tx_rcpi")) if is_wlan else None,
+        placement_hint=hint,
     )

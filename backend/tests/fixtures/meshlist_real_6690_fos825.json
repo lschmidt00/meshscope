@@ -1,0 +1,9007 @@
+{
+ "schema_version": "8.7",
+ "nodes": [
+  {
+   "uid": "n-1",
+   "device_friendly_name": null,
+   "device_name": "FRITZ!Box 6690 Cable",
+   "device_name_lldp": "name-1",
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": null,
+   "device_model": "FRITZ!Box 6690 Cable",
+   "device_manufacturer": "AVM",
+   "device_firmware_version": "267.08.25",
+   "device_mac_address": "60:B5:8D:00:00:01",
+   "device_id": {
+    "subtype": "MAC_ADDRESS",
+    "value": "60:B5:8D:00:00:01"
+   },
+   "device_capabilities": [
+    "MAC_BRIDGE_COMPONENT",
+    "WLAN_ACCESS_POINT",
+    "ROUTER",
+    "DOCSIS_CABLE_DEVICE"
+   ],
+   "enabled_device_capabilities": [
+    "MAC_BRIDGE_COMPONENT",
+    "WLAN_ACCESS_POINT",
+    "ROUTER",
+    "DOCSIS_CABLE_DEVICE"
+   ],
+   "is_meshed": true,
+   "mesh_role": "master",
+   "meshd_version": "8.207",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 200762106,
+      "tx": 251706941
+     }
+    },
+    "latency_measurement": null
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.2/16",
+     "attributes": [
+      "LINK_LOCAL",
+      "AUTO_IP",
+      "MANAGEMENT"
+     ]
+    },
+    {
+     "version": "V4",
+     "value": "192.168.178.3/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "MANAGEMENT"
+     ]
+    },
+    {
+     "version": "V4",
+     "value": "192.168.178.4/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "GUEST"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::4/64",
+     "attributes": [
+      "NEIGHBOUR_LIST"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::5/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "GUEST"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::6/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "MANAGEMENT"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::7/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "GUEST"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::8/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::9/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-12",
+     "name": "name",
+     "type": "LAN",
+     "mac_address": "60:B5:8D:00:00:01",
+     "node_uid": "n-1",
+     "blocking_state": "NOT_BLOCKED",
+     "is_upstream": null,
+     "node_links": [],
+     "link_detected": false,
+     "cur_data_rate": null,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": false
+    },
+    {
+     "uid": "ni-15",
+     "name": "LAN:1",
+     "type": "LAN",
+     "mac_address": "60:B5:8D:00:00:01",
+     "node_uid": "n-1",
+     "blocking_state": "NOT_BLOCKED",
+     "is_upstream": false,
+     "node_links": [],
+     "link_detected": false,
+     "cur_data_rate": 0,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": null
+    },
+    {
+     "uid": "ni-16",
+     "name": "LAN:2",
+     "type": "LAN",
+     "mac_address": "60:B5:8D:00:00:01",
+     "node_uid": "n-1",
+     "blocking_state": "NOT_BLOCKED",
+     "is_upstream": false,
+     "node_links": [],
+     "link_detected": false,
+     "cur_data_rate": 0,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": null
+    },
+    {
+     "uid": "ni-17",
+     "name": "LAN:3",
+     "type": "LAN",
+     "mac_address": "60:B5:8D:00:00:01",
+     "node_uid": "n-1",
+     "blocking_state": "NOT_BLOCKED",
+     "is_upstream": false,
+     "node_links": [],
+     "link_detected": false,
+     "cur_data_rate": 0,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": null
+    },
+    {
+     "uid": "ni-18",
+     "name": "LAN:4",
+     "type": "LAN",
+     "mac_address": "60:B5:8D:00:00:01",
+     "node_uid": "n-1",
+     "blocking_state": "NOT_BLOCKED",
+     "is_upstream": false,
+     "node_links": [],
+     "link_detected": false,
+     "cur_data_rate": 0,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": null
+    },
+    {
+     "uid": "ni-26",
+     "name": "AP:2G:0",
+     "type": "WLAN",
+     "mac_address": "60:B5:8D:00:00:02",
+     "node_uid": "n-1",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-173",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1791829351,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-96",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-97",
+       "max_data_rate_rx": 72200,
+       "max_data_rate_tx": 72200,
+       "cur_data_rate_rx": 72200,
+       "cur_data_rate_tx": 1000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 45,
+       "tx_rsni": 255,
+       "rx_rcpi": -44,
+       "tx_rcpi": 255
+      },
+      {
+       "uid": "nl-155",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1790409554,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-30",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-154",
+       "max_data_rate_rx": 216000,
+       "max_data_rate_tx": 216000,
+       "cur_data_rate_rx": 216000,
+       "cur_data_rate_tx": 216700,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 36,
+       "tx_rsni": 255,
+       "rx_rcpi": -53,
+       "tx_rcpi": -53
+      },
+      {
+       "uid": "nl-315",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793367376,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-216",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-217",
+       "max_data_rate_rx": 72200,
+       "max_data_rate_tx": 72200,
+       "cur_data_rate_rx": 39000,
+       "cur_data_rate_tx": 26000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 20,
+       "tx_rsni": 255,
+       "rx_rcpi": -69,
+       "tx_rcpi": 255
+      },
+      {
+       "uid": "nl-265",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1791993894,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-203",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-204",
+       "max_data_rate_rx": 72200,
+       "max_data_rate_tx": 72200,
+       "cur_data_rate_rx": 72200,
+       "cur_data_rate_tx": 72200,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 74,
+       "tx_rsni": 255,
+       "rx_rcpi": -15,
+       "tx_rcpi": 255
+      },
+      {
+       "uid": "nl-257",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1792754051,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-253",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-256",
+       "max_data_rate_rx": 54000,
+       "max_data_rate_tx": 54000,
+       "cur_data_rate_rx": 24000,
+       "cur_data_rate_tx": 54000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 22,
+       "tx_rsni": 255,
+       "rx_rcpi": -67,
+       "tx_rcpi": 255
+      },
+      {
+       "uid": "nl-201",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1791401519,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-268",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-269",
+       "max_data_rate_rx": 144400,
+       "max_data_rate_tx": 144400,
+       "cur_data_rate_rx": 72200,
+       "cur_data_rate_tx": 1000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 32,
+       "tx_rsni": 255,
+       "rx_rcpi": -57,
+       "tx_rcpi": 255
+      },
+      {
+       "uid": "nl-288",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793448664,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-160",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-161",
+       "max_data_rate_rx": 72200,
+       "max_data_rate_tx": 72200,
+       "cur_data_rate_rx": 72200,
+       "cur_data_rate_tx": 1000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 29,
+       "tx_rsni": 255,
+       "rx_rcpi": -60,
+       "tx_rcpi": 255
+      },
+      {
+       "uid": "nl-110",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 0,
+       "node_1_uid": "n-119",
+       "node_2_uid": "n-1",
+       "node_interface_1_uid": "ni-100",
+       "node_interface_2_uid": "ni-26",
+       "max_data_rate_rx": 216000,
+       "max_data_rate_tx": 216000,
+       "cur_data_rate_rx": 156000,
+       "cur_data_rate_tx": 196000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 255,
+       "tx_rsni": 21,
+       "rx_rcpi": -67,
+       "tx_rcpi": -68
+      },
+      {
+       "uid": "nl-85",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1790409554,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-14",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-84",
+       "max_data_rate_rx": 288000,
+       "max_data_rate_tx": 288000,
+       "cur_data_rate_rx": 288000,
+       "cur_data_rate_tx": 260000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 24,
+       "tx_rsni": 255,
+       "rx_rcpi": -65,
+       "tx_rcpi": -60
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "SSID-1",
+     "opmode": "AP",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       4
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       4
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "g",
+      "n",
+      "ax"
+     ],
+     "channel_utilization": 6,
+     "anpi": -93,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": true,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 1,
+       "frequency": 2412000
+      },
+      {
+       "channel": 2,
+       "frequency": 2417000
+      },
+      {
+       "channel": 3,
+       "frequency": 2422000
+      },
+      {
+       "channel": 4,
+       "frequency": 2427000
+      },
+      {
+       "channel": 5,
+       "frequency": 2432000
+      },
+      {
+       "channel": 6,
+       "frequency": 2437000
+      },
+      {
+       "channel": 7,
+       "frequency": 2442000
+      },
+      {
+       "channel": 8,
+       "frequency": 2447000
+      },
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 10,
+       "frequency": 2457000
+      },
+      {
+       "channel": 11,
+       "frequency": 2462000
+      },
+      {
+       "channel": 12,
+       "frequency": 2467000
+      },
+      {
+       "channel": 13,
+       "frequency": 2472000
+      }
+     ],
+     "radio_id": [
+      101,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "uid": "ni-27",
+     "name": "AP:5G:0",
+     "type": "WLAN",
+     "mac_address": "60:B5:8D:00:00:03",
+     "node_uid": "n-1",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-123",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793359565,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-233",
+       "node_interface_1_uid": "ni-27",
+       "node_interface_2_uid": "ni-235",
+       "max_data_rate_rx": 1201000,
+       "max_data_rate_tx": 1201000,
+       "cur_data_rate_rx": 960800,
+       "cur_data_rate_tx": 720600,
+       "cur_availability_rx": 99,
+       "cur_availability_tx": 99,
+       "rx_rsni": 29,
+       "tx_rsni": 255,
+       "rx_rcpi": -60,
+       "tx_rcpi": 255
+      },
+      {
+       "uid": "nl-277",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793455674,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-30",
+       "node_interface_1_uid": "ni-27",
+       "node_interface_2_uid": "ni-151",
+       "max_data_rate_rx": 1300000,
+       "max_data_rate_tx": 1300000,
+       "cur_data_rate_rx": 975000,
+       "cur_data_rate_tx": 780000,
+       "cur_availability_rx": 99,
+       "cur_availability_tx": 99,
+       "rx_rsni": 29,
+       "tx_rsni": 255,
+       "rx_rcpi": -60,
+       "tx_rcpi": -64
+      },
+      {
+       "uid": "nl-245",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793480803,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-102",
+       "node_interface_1_uid": "ni-27",
+       "node_interface_2_uid": "ni-106",
+       "max_data_rate_rx": 1201000,
+       "max_data_rate_tx": 1201000,
+       "cur_data_rate_rx": 720600,
+       "cur_data_rate_tx": 576500,
+       "cur_availability_rx": 99,
+       "cur_availability_tx": 99,
+       "rx_rsni": 25,
+       "tx_rsni": 255,
+       "rx_rcpi": -64,
+       "tx_rcpi": 255
+      },
+      {
+       "uid": "nl-264",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793481186,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-14",
+       "node_interface_1_uid": "ni-27",
+       "node_interface_2_uid": "ni-86",
+       "max_data_rate_rx": 1733000,
+       "max_data_rate_tx": 1733000,
+       "cur_data_rate_rx": 390000,
+       "cur_data_rate_tx": 292500,
+       "cur_availability_rx": 99,
+       "cur_availability_tx": 99,
+       "rx_rsni": 15,
+       "tx_rsni": 255,
+       "rx_rcpi": -74,
+       "tx_rcpi": -79
+      },
+      {
+       "uid": "nl-267",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793485952,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-119",
+       "node_interface_1_uid": "ni-27",
+       "node_interface_2_uid": "ni-99",
+       "max_data_rate_rx": 1300000,
+       "max_data_rate_tx": 1300000,
+       "cur_data_rate_rx": 234000,
+       "cur_data_rate_tx": 97500,
+       "cur_availability_rx": 99,
+       "cur_availability_tx": 99,
+       "rx_rsni": 12,
+       "tx_rsni": 255,
+       "rx_rcpi": -77,
+       "tx_rcpi": -83
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "SSID-1",
+     "opmode": "AP",
+     "security": "WPA2_WPA3_MIXED",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       4
+      ],
+      [
+       "40 MHz",
+       4
+      ],
+      [
+       "80 MHz",
+       4
+      ],
+      [
+       "160 MHz",
+       4
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       4
+      ],
+      [
+       "40 MHz",
+       4
+      ],
+      [
+       "80 MHz",
+       4
+      ],
+      [
+       "160 MHz",
+       4
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "n",
+      "ac",
+      "ax"
+     ],
+     "channel_utilization": 1,
+     "anpi": -93,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": true,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 36,
+       "frequency": 5180000
+      },
+      {
+       "channel": 40,
+       "frequency": 5200000
+      },
+      {
+       "channel": 44,
+       "frequency": 5220000
+      },
+      {
+       "channel": 48,
+       "frequency": 5240000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 56,
+       "frequency": 5280000
+      },
+      {
+       "channel": 60,
+       "frequency": 5300000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      },
+      {
+       "channel": 100,
+       "frequency": 5500000
+      },
+      {
+       "channel": 104,
+       "frequency": 5520000
+      },
+      {
+       "channel": 108,
+       "frequency": 5540000
+      },
+      {
+       "channel": 112,
+       "frequency": 5560000
+      },
+      {
+       "channel": 116,
+       "frequency": 5580000
+      },
+      {
+       "channel": 120,
+       "frequency": 5600000
+      },
+      {
+       "channel": 124,
+       "frequency": 5620000
+      },
+      {
+       "channel": 128,
+       "frequency": 5640000
+      },
+      {
+       "channel": 132,
+       "frequency": 5660000
+      },
+      {
+       "channel": 136,
+       "frequency": 5680000
+      },
+      {
+       "channel": 140,
+       "frequency": 5700000
+      }
+     ],
+     "radio_id": [
+      111,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-22",
+   "device_friendly_name": null,
+   "device_name": "client-1",
+   "device_name_lldp": null,
+   "device_vendor_class_id": "name-2",
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "F0:81:73:00:00:04",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1791576147217,
+     "rt_latency": 2053
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.11/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::b/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::c/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "SLAAC"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-23",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "F0:81:73:00:00:04",
+     "node_uid": "n-22",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-51",
+   "device_friendly_name": null,
+   "device_name": "client-2",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "DC:4F:22:00:00:05",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1791818736125,
+     "rt_latency": 3703
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.14/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-52",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "DC:4F:22:00:00:05",
+     "node_uid": "n-51",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-14",
+   "device_friendly_name": "name-3",
+   "device_name": "FRITZ!Repeater 2400",
+   "device_name_lldp": "name-4",
+   "device_vendor_class_id": "name-5",
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "FRITZ!Repeater 2400",
+   "device_manufacturer": "AVM",
+   "device_firmware_version": "169.08.25",
+   "device_mac_address": "B4:FC:7D:00:00:06",
+   "device_id": {
+    "subtype": "MAC_ADDRESS",
+    "value": "B4:FC:7D:00:00:06"
+   },
+   "device_capabilities": [
+    "MAC_BRIDGE_COMPONENT",
+    "WLAN_ACCESS_POINT"
+   ],
+   "enabled_device_capabilities": [
+    "MAC_BRIDGE_COMPONENT",
+    "WLAN_ACCESS_POINT"
+   ],
+   "is_meshed": true,
+   "mesh_role": "slave",
+   "meshd_version": "8.207",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 72492,
+      "tx": 181969
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1793489196515,
+     "rt_latency": 5122
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.2/16",
+     "attributes": [
+      "LINK_LOCAL",
+      "AUTO_IP",
+      "MANAGEMENT"
+     ]
+    },
+    {
+     "version": "V4",
+     "value": "192.168.178.15/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP",
+      "MANAGEMENT"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::f/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::10/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC",
+      "MANAGEMENT"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::11/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-79",
+     "name": "name",
+     "type": "LAN",
+     "mac_address": "BA:FC:7D:00:00:07",
+     "node_uid": "n-14",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": false,
+     "node_links": [],
+     "link_detected": false,
+     "cur_data_rate": null,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": false
+    },
+    {
+     "uid": "ni-81",
+     "name": "LAN:1",
+     "type": "LAN",
+     "mac_address": "BA:FC:7D:00:00:07",
+     "node_uid": "n-14",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": false,
+     "node_links": [],
+     "link_detected": false,
+     "cur_data_rate": null,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": null
+    },
+    {
+     "uid": "ni-82",
+     "name": "AP:2G:0",
+     "type": "WLAN",
+     "mac_address": "B4:FC:7D:00:00:08",
+     "node_uid": "n-14",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-71",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793423709,
+       "node_1_uid": "n-14",
+       "node_2_uid": "n-158",
+       "node_interface_1_uid": "ni-82",
+       "node_interface_2_uid": "ni-159",
+       "max_data_rate_rx": 144000,
+       "max_data_rate_tx": 144000,
+       "cur_data_rate_rx": 144400,
+       "cur_data_rate_tx": 144000,
+       "cur_availability_rx": 83,
+       "cur_availability_tx": 83,
+       "rx_rsni": 255,
+       "tx_rsni": 255,
+       "rx_rcpi": -54,
+       "tx_rcpi": 255
+      },
+      {
+       "uid": "nl-236",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793484405,
+       "node_1_uid": "n-14",
+       "node_2_uid": "n-31",
+       "node_interface_1_uid": "ni-82",
+       "node_interface_2_uid": "ni-32",
+       "max_data_rate_rx": 144000,
+       "max_data_rate_tx": 144000,
+       "cur_data_rate_rx": 144400,
+       "cur_data_rate_tx": 144000,
+       "cur_availability_rx": 83,
+       "cur_availability_tx": 83,
+       "rx_rsni": 255,
+       "tx_rsni": 255,
+       "rx_rcpi": -66,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "SSID-1",
+     "opmode": "AP",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       4
+      ],
+      [
+       "40 MHz",
+       4
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       4
+      ],
+      [
+       "40 MHz",
+       4
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": 0
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 17,
+     "anpi": -106,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 1,
+       "frequency": 2412000
+      },
+      {
+       "channel": 2,
+       "frequency": 2417000
+      },
+      {
+       "channel": 3,
+       "frequency": 2422000
+      },
+      {
+       "channel": 4,
+       "frequency": 2427000
+      },
+      {
+       "channel": 5,
+       "frequency": 2432000
+      },
+      {
+       "channel": 6,
+       "frequency": 2437000
+      },
+      {
+       "channel": 7,
+       "frequency": 2442000
+      },
+      {
+       "channel": 8,
+       "frequency": 2447000
+      },
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 10,
+       "frequency": 2457000
+      },
+      {
+       "channel": 11,
+       "frequency": 2462000
+      },
+      {
+       "channel": 12,
+       "frequency": 2467000
+      },
+      {
+       "channel": 13,
+       "frequency": 2472000
+      }
+     ],
+     "radio_id": [
+      0,
+      0,
+      0,
+      101,
+      0,
+      0
+     ]
+    },
+    {
+     "uid": "ni-83",
+     "name": "AP:5G:0",
+     "type": "WLAN",
+     "mac_address": "B4:FC:7D:00:00:09",
+     "node_uid": "n-14",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "SSID-1",
+     "opmode": "AP",
+     "security": "WPA2_WPA3_MIXED",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       4
+      ],
+      [
+       "40 MHz",
+       4
+      ],
+      [
+       "80 MHz",
+       4
+      ],
+      [
+       "160 MHz",
+       4
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       4
+      ],
+      [
+       "40 MHz",
+       4
+      ],
+      [
+       "80 MHz",
+       4
+      ],
+      [
+       "160 MHz",
+       4
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": 0
+     },
+     "phymodes": [
+      "a",
+      "n",
+      "ac"
+     ],
+     "channel_utilization": 2,
+     "anpi": -104,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 36,
+       "frequency": 5180000
+      },
+      {
+       "channel": 40,
+       "frequency": 5200000
+      },
+      {
+       "channel": 44,
+       "frequency": 5220000
+      },
+      {
+       "channel": 48,
+       "frequency": 5240000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 56,
+       "frequency": 5280000
+      },
+      {
+       "channel": 60,
+       "frequency": 5300000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      },
+      {
+       "channel": 100,
+       "frequency": 5500000
+      },
+      {
+       "channel": 104,
+       "frequency": 5520000
+      },
+      {
+       "channel": 108,
+       "frequency": 5540000
+      },
+      {
+       "channel": 112,
+       "frequency": 5560000
+      },
+      {
+       "channel": 116,
+       "frequency": 5580000
+      },
+      {
+       "channel": 120,
+       "frequency": 5600000
+      },
+      {
+       "channel": 124,
+       "frequency": 5620000
+      },
+      {
+       "channel": 128,
+       "frequency": 5640000
+      },
+      {
+       "channel": 132,
+       "frequency": 5660000
+      },
+      {
+       "channel": 136,
+       "frequency": 5680000
+      },
+      {
+       "channel": 140,
+       "frequency": 5700000
+      }
+     ],
+     "radio_id": [
+      0,
+      0,
+      0,
+      111,
+      0,
+      0
+     ]
+    },
+    {
+     "uid": "ni-84",
+     "name": "UPLINK:2G:0",
+     "type": "WLAN",
+     "mac_address": "D6:FC:7D:00:00:0A",
+     "node_uid": "n-14",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-85",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1790409554,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-14",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-84",
+       "max_data_rate_rx": 288000,
+       "max_data_rate_tx": 288000,
+       "cur_data_rate_rx": 288000,
+       "cur_data_rate_tx": 260000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 24,
+       "tx_rsni": 255,
+       "rx_rcpi": -65,
+       "tx_rcpi": -60
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "REPEATER",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       4
+      ],
+      [
+       "40 MHz",
+       4
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       4
+      ],
+      [
+       "40 MHz",
+       4
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 17,
+     "anpi": -106,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 1,
+       "frequency": 2412000
+      },
+      {
+       "channel": 2,
+       "frequency": 2417000
+      },
+      {
+       "channel": 3,
+       "frequency": 2422000
+      },
+      {
+       "channel": 4,
+       "frequency": 2427000
+      },
+      {
+       "channel": 5,
+       "frequency": 2432000
+      },
+      {
+       "channel": 6,
+       "frequency": 2437000
+      },
+      {
+       "channel": 7,
+       "frequency": 2442000
+      },
+      {
+       "channel": 8,
+       "frequency": 2447000
+      },
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 10,
+       "frequency": 2457000
+      },
+      {
+       "channel": 11,
+       "frequency": 2462000
+      },
+      {
+       "channel": 12,
+       "frequency": 2467000
+      },
+      {
+       "channel": 13,
+       "frequency": 2472000
+      }
+     ],
+     "radio_id": [
+      0,
+      0,
+      0,
+      101,
+      0,
+      0
+     ],
+     "client_position": "ok"
+    },
+    {
+     "uid": "ni-86",
+     "name": "UPLINK:5G:0",
+     "type": "WLAN",
+     "mac_address": "D6:FC:7D:00:00:0B",
+     "node_uid": "n-14",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-264",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793481186,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-14",
+       "node_interface_1_uid": "ni-27",
+       "node_interface_2_uid": "ni-86",
+       "max_data_rate_rx": 1733000,
+       "max_data_rate_tx": 1733000,
+       "cur_data_rate_rx": 390000,
+       "cur_data_rate_tx": 292500,
+       "cur_availability_rx": 99,
+       "cur_availability_tx": 99,
+       "rx_rsni": 15,
+       "tx_rsni": 255,
+       "rx_rcpi": -74,
+       "tx_rcpi": -79
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "REPEATER",
+     "security": "WPA3PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       4
+      ],
+      [
+       "40 MHz",
+       4
+      ],
+      [
+       "80 MHz",
+       4
+      ],
+      [
+       "160 MHz",
+       4
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       4
+      ],
+      [
+       "40 MHz",
+       4
+      ],
+      [
+       "80 MHz",
+       4
+      ],
+      [
+       "160 MHz",
+       4
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "n",
+      "ac"
+     ],
+     "channel_utilization": 2,
+     "anpi": -104,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 36,
+       "frequency": 5180000
+      },
+      {
+       "channel": 40,
+       "frequency": 5200000
+      },
+      {
+       "channel": 44,
+       "frequency": 5220000
+      },
+      {
+       "channel": 48,
+       "frequency": 5240000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 56,
+       "frequency": 5280000
+      },
+      {
+       "channel": 60,
+       "frequency": 5300000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      },
+      {
+       "channel": 100,
+       "frequency": 5500000
+      },
+      {
+       "channel": 104,
+       "frequency": 5520000
+      },
+      {
+       "channel": 108,
+       "frequency": 5540000
+      },
+      {
+       "channel": 112,
+       "frequency": 5560000
+      },
+      {
+       "channel": 116,
+       "frequency": 5580000
+      },
+      {
+       "channel": 120,
+       "frequency": 5600000
+      },
+      {
+       "channel": 124,
+       "frequency": 5620000
+      },
+      {
+       "channel": 128,
+       "frequency": 5640000
+      },
+      {
+       "channel": 132,
+       "frequency": 5660000
+      },
+      {
+       "channel": 136,
+       "frequency": 5680000
+      },
+      {
+       "channel": 140,
+       "frequency": 5700000
+      }
+     ],
+     "radio_id": [
+      0,
+      0,
+      0,
+      111,
+      0,
+      0
+     ],
+     "client_position": "too_far"
+    }
+   ]
+  },
+  {
+   "uid": "n-75",
+   "device_friendly_name": null,
+   "device_name": "client-3",
+   "device_name_lldp": null,
+   "device_vendor_class_id": "name-6",
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "14:91:38:00:00:0C",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 556957184,
+      "tx": 169230361
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792556763470,
+     "rt_latency": 2364
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.19/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::13/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::14/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "SLAAC"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-76",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "14:91:38:00:00:0C",
+     "node_uid": "n-75",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-46",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793423709,
+       "node_1_uid": "n-30",
+       "node_2_uid": "n-75",
+       "node_interface_1_uid": "ni-153",
+       "node_interface_2_uid": "ni-76",
+       "max_data_rate_rx": 72000,
+       "max_data_rate_tx": 72000,
+       "cur_data_rate_rx": 72200,
+       "cur_data_rate_tx": 72000,
+       "cur_availability_rx": 93,
+       "cur_availability_tx": 93,
+       "rx_rsni": 255,
+       "tx_rsni": 255,
+       "rx_rcpi": -61,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       1
+      ],
+      [
+       "80 MHz",
+       1
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       1
+      ],
+      [
+       "80 MHz",
+       1
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n",
+      "ac"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": true,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 36,
+       "frequency": 5180000
+      },
+      {
+       "channel": 48,
+       "frequency": 5240000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 60,
+       "frequency": 5300000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-96",
+   "device_friendly_name": null,
+   "device_name": "client-4",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "00:1C:C2:00:00:0D",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 2391423,
+      "tx": 5352078
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792538978037,
+     "rt_latency": 3011
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.22/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-97",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "00:1C:C2:00:00:0D",
+     "node_uid": "n-96",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-173",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1791829351,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-96",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-97",
+       "max_data_rate_rx": 72200,
+       "max_data_rate_tx": 72200,
+       "cur_data_rate_rx": 72200,
+       "cur_data_rate_tx": 1000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 45,
+       "tx_rsni": 255,
+       "rx_rcpi": -44,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-124",
+   "device_friendly_name": null,
+   "device_name": "client-5",
+   "device_name_lldp": null,
+   "device_vendor_class_id": "name-7",
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "BC:2A:33:00:00:0E",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 8679940189,
+      "tx": 22636339060
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792554371374,
+     "rt_latency": 5465
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.23/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-125",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "BC:2A:33:00:00:0E",
+     "node_uid": "n-124",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-101",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793423709,
+       "node_1_uid": "n-30",
+       "node_2_uid": "n-124",
+       "node_interface_1_uid": "ni-153",
+       "node_interface_2_uid": "ni-125",
+       "max_data_rate_rx": 72000,
+       "max_data_rate_tx": 72000,
+       "cur_data_rate_rx": 72000,
+       "cur_data_rate_tx": 72000,
+       "cur_availability_rx": 93,
+       "cur_availability_tx": 93,
+       "rx_rsni": 255,
+       "tx_rsni": 255,
+       "rx_rcpi": -73,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       1
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       1
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-66",
+   "device_friendly_name": null,
+   "device_name": "client-6",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "92:86:01:00:00:0F",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792556656353,
+     "rt_latency": 9139
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.24/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::18/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::19/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::1a/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::1b/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::1c/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::1d/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::1e/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-68",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "92:86:01:00:00:0F",
+     "node_uid": "n-66",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       2
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       2
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n",
+      "ac",
+      "ax"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": true,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 36,
+       "frequency": 5180000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-88",
+   "device_friendly_name": null,
+   "device_name": "client-7",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "72:68:21:00:00:10",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792528878430,
+     "rt_latency": 6313
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.32/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::20/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::21/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::22/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::23/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::24/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::25/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-89",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "72:68:21:00:00:10",
+     "node_uid": "n-88",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n",
+      "ac",
+      "ax"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": true,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 36,
+       "frequency": 5180000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-94",
+   "device_friendly_name": null,
+   "device_name": "client-8",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "32:00:23:00:00:11",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 14094282437,
+      "tx": 1425796422
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792555910391,
+     "rt_latency": 4118
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.39/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::27/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::28/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::29/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::2a/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::2b/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::2c/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::2d/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::2e/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::2f/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::30/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::31/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-95",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "32:00:23:00:00:11",
+     "node_uid": "n-94",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-127",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793483373,
+       "node_1_uid": "n-30",
+       "node_2_uid": "n-94",
+       "node_interface_1_uid": "ni-150",
+       "node_interface_2_uid": "ni-95",
+       "max_data_rate_rx": 866000,
+       "max_data_rate_tx": 866000,
+       "cur_data_rate_rx": 468000,
+       "cur_data_rate_tx": 468000,
+       "cur_availability_rx": 96,
+       "cur_availability_tx": 96,
+       "rx_rsni": 255,
+       "tx_rsni": 255,
+       "rx_rcpi": -74,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n",
+      "ac"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": true,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 36,
+       "frequency": 5180000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-102",
+   "device_friendly_name": "name-8",
+   "device_name": "client-9",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "7A:FA:81:00:00:12",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 12931330395,
+      "tx": 4616563695
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792556949681,
+     "rt_latency": 4109
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.51/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::33/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::34/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::35/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::36/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::37/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::38/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::39/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::3a/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::3b/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::3c/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::3d/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::3e/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::3f/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-106",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "7A:FA:81:00:00:12",
+     "node_uid": "n-102",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-245",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793480803,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-102",
+       "node_interface_1_uid": "ni-27",
+       "node_interface_2_uid": "ni-106",
+       "max_data_rate_rx": 1201000,
+       "max_data_rate_tx": 1201000,
+       "cur_data_rate_rx": 720600,
+       "cur_data_rate_tx": 576500,
+       "cur_availability_rx": 99,
+       "cur_availability_tx": 99,
+       "rx_rsni": 25,
+       "tx_rsni": 255,
+       "rx_rcpi": -64,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA3PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       2
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       2
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n",
+      "ac",
+      "ax"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": true,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 36,
+       "frequency": 5180000
+      },
+      {
+       "channel": 48,
+       "frequency": 5240000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 60,
+       "frequency": 5300000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-31",
+   "device_friendly_name": null,
+   "device_name": "client-10",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "C6:2D:F5:00:00:13",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 7653877366,
+      "tx": 429189236
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792556507118,
+     "rt_latency": 4980
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.65/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::41/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::42/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::43/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-32",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "C6:2D:F5:00:00:13",
+     "node_uid": "n-31",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-236",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793484405,
+       "node_1_uid": "n-14",
+       "node_2_uid": "n-31",
+       "node_interface_1_uid": "ni-82",
+       "node_interface_2_uid": "ni-32",
+       "max_data_rate_rx": 144000,
+       "max_data_rate_tx": 144000,
+       "cur_data_rate_rx": 144400,
+       "cur_data_rate_tx": 144000,
+       "cur_availability_rx": 83,
+       "cur_availability_tx": 83,
+       "rx_rsni": 255,
+       "tx_rsni": 255,
+       "rx_rcpi": -66,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n",
+      "ac",
+      "ax"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": true,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": true,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-30",
+   "device_friendly_name": null,
+   "device_name": "FRITZ!Box 7490",
+   "device_name_lldp": null,
+   "device_vendor_class_id": "name-9",
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "FRITZ!Box 7490",
+   "device_manufacturer": "AVM",
+   "device_firmware_version": "113.07.62",
+   "device_mac_address": "38:10:D5:00:00:14",
+   "device_id": {
+    "subtype": "MAC_ADDRESS",
+    "value": "38:10:D5:00:00:14"
+   },
+   "device_capabilities": [
+    "MAC_BRIDGE_COMPONENT",
+    "WLAN_ACCESS_POINT",
+    "ROUTER"
+   ],
+   "enabled_device_capabilities": [
+    "MAC_BRIDGE_COMPONENT",
+    "WLAN_ACCESS_POINT"
+   ],
+   "is_meshed": true,
+   "mesh_role": "slave",
+   "meshd_version": "4.129",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 2478685,
+      "tx": 1468614
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1793489196514,
+     "rt_latency": 3593
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.69/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP",
+      "STATIC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::45/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::46/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::47/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-144",
+     "name": "name",
+     "type": "LAN",
+     "mac_address": "38:10:D5:00:00:14",
+     "node_uid": "n-30",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": false,
+     "node_links": [],
+     "link_detected": false,
+     "cur_data_rate": null,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": false
+    },
+    {
+     "uid": "ni-146",
+     "name": "LAN:1",
+     "type": "LAN",
+     "mac_address": "38:10:D5:00:00:14",
+     "node_uid": "n-30",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": false,
+     "node_links": [
+      {
+       "uid": "nl-232",
+       "type": "LAN",
+       "state": "CONNECTED",
+       "last_connected": 0,
+       "node_1_uid": "n-30",
+       "node_2_uid": "n-156",
+       "node_interface_1_uid": "ni-146",
+       "node_interface_2_uid": "ni-157",
+       "max_data_rate_rx": 100000,
+       "max_data_rate_tx": 100000,
+       "cur_data_rate_rx": 100000,
+       "cur_data_rate_tx": 100000,
+       "cur_availability_rx": 255,
+       "cur_availability_tx": 99,
+       "learned_via_lldp": false
+      }
+     ],
+     "link_detected": true,
+     "cur_data_rate": null,
+     "cur_availability_rx": null,
+     "cur_availability_tx": 99,
+     "lldp_active": null
+    },
+    {
+     "uid": "ni-147",
+     "name": "LAN:2",
+     "type": "LAN",
+     "mac_address": "38:10:D5:00:00:14",
+     "node_uid": "n-30",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": false,
+     "node_links": [],
+     "link_detected": false,
+     "cur_data_rate": null,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": null
+    },
+    {
+     "uid": "ni-148",
+     "name": "LAN:3",
+     "type": "LAN",
+     "mac_address": "38:10:D5:00:00:14",
+     "node_uid": "n-30",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": false,
+     "node_links": [],
+     "link_detected": false,
+     "cur_data_rate": null,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": null
+    },
+    {
+     "uid": "ni-149",
+     "name": "LAN:4",
+     "type": "LAN",
+     "mac_address": "38:10:D5:00:00:14",
+     "node_uid": "n-30",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": false,
+     "node_links": [],
+     "link_detected": false,
+     "cur_data_rate": null,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": null
+    },
+    {
+     "uid": "ni-150",
+     "name": "AP:5G:0",
+     "type": "WLAN",
+     "mac_address": "38:10:D5:00:00:15",
+     "node_uid": "n-30",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-127",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793483373,
+       "node_1_uid": "n-30",
+       "node_2_uid": "n-94",
+       "node_interface_1_uid": "ni-150",
+       "node_interface_2_uid": "ni-95",
+       "max_data_rate_rx": 866000,
+       "max_data_rate_tx": 866000,
+       "cur_data_rate_rx": 468000,
+       "cur_data_rate_tx": 468000,
+       "cur_availability_rx": 96,
+       "cur_availability_tx": 96,
+       "rx_rsni": 255,
+       "tx_rsni": 255,
+       "rx_rcpi": -74,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "SSID-1",
+     "opmode": "AP",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       3
+      ],
+      [
+       "80 MHz",
+       3
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       3
+      ],
+      [
+       "80 MHz",
+       3
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": 0
+     },
+     "phymodes": [
+      "a",
+      "n",
+      "ac"
+     ],
+     "channel_utilization": 4,
+     "anpi": -104,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 36,
+       "frequency": 5180000
+      },
+      {
+       "channel": 40,
+       "frequency": 5200000
+      },
+      {
+       "channel": 44,
+       "frequency": 5220000
+      },
+      {
+       "channel": 48,
+       "frequency": 5240000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 56,
+       "frequency": 5280000
+      },
+      {
+       "channel": 60,
+       "frequency": 5300000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      },
+      {
+       "channel": 100,
+       "frequency": 5500000
+      },
+      {
+       "channel": 104,
+       "frequency": 5520000
+      },
+      {
+       "channel": 108,
+       "frequency": 5540000
+      },
+      {
+       "channel": 112,
+       "frequency": 5560000
+      },
+      {
+       "channel": 116,
+       "frequency": 5580000
+      },
+      {
+       "channel": 120,
+       "frequency": 5600000
+      },
+      {
+       "channel": 124,
+       "frequency": 5620000
+      },
+      {
+       "channel": 128,
+       "frequency": 5640000
+      },
+      {
+       "channel": 132,
+       "frequency": 5660000
+      },
+      {
+       "channel": 136,
+       "frequency": 5680000
+      },
+      {
+       "channel": 140,
+       "frequency": 5700000
+      }
+     ],
+     "radio_id": [
+      0,
+      0,
+      0,
+      111,
+      0,
+      0
+     ]
+    },
+    {
+     "uid": "ni-151",
+     "name": "UPLINK:5G:0",
+     "type": "WLAN",
+     "mac_address": "4A:10:D5:00:00:16",
+     "node_uid": "n-30",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-277",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793455674,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-30",
+       "node_interface_1_uid": "ni-27",
+       "node_interface_2_uid": "ni-151",
+       "max_data_rate_rx": 1300000,
+       "max_data_rate_tx": 1300000,
+       "cur_data_rate_rx": 975000,
+       "cur_data_rate_tx": 780000,
+       "cur_availability_rx": 99,
+       "cur_availability_tx": 99,
+       "rx_rsni": 29,
+       "tx_rsni": 255,
+       "rx_rcpi": -60,
+       "tx_rcpi": -64
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "REPEATER",
+     "security": "WPA3PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       3
+      ],
+      [
+       "80 MHz",
+       3
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       3
+      ],
+      [
+       "80 MHz",
+       3
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "n",
+      "ac"
+     ],
+     "channel_utilization": 4,
+     "anpi": -104,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 36,
+       "frequency": 5180000
+      },
+      {
+       "channel": 40,
+       "frequency": 5200000
+      },
+      {
+       "channel": 44,
+       "frequency": 5220000
+      },
+      {
+       "channel": 48,
+       "frequency": 5240000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 56,
+       "frequency": 5280000
+      },
+      {
+       "channel": 60,
+       "frequency": 5300000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      },
+      {
+       "channel": 100,
+       "frequency": 5500000
+      },
+      {
+       "channel": 104,
+       "frequency": 5520000
+      },
+      {
+       "channel": 108,
+       "frequency": 5540000
+      },
+      {
+       "channel": 112,
+       "frequency": 5560000
+      },
+      {
+       "channel": 116,
+       "frequency": 5580000
+      },
+      {
+       "channel": 120,
+       "frequency": 5600000
+      },
+      {
+       "channel": 124,
+       "frequency": 5620000
+      },
+      {
+       "channel": 128,
+       "frequency": 5640000
+      },
+      {
+       "channel": 132,
+       "frequency": 5660000
+      },
+      {
+       "channel": 136,
+       "frequency": 5680000
+      },
+      {
+       "channel": 140,
+       "frequency": 5700000
+      }
+     ],
+     "radio_id": [
+      0,
+      0,
+      0,
+      111,
+      0,
+      0
+     ],
+     "client_position": "ok"
+    },
+    {
+     "uid": "ni-153",
+     "name": "AP:2G:0",
+     "type": "WLAN",
+     "mac_address": "38:10:D5:00:00:17",
+     "node_uid": "n-30",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-171",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793423709,
+       "node_1_uid": "n-30",
+       "node_2_uid": "n-248",
+       "node_interface_1_uid": "ni-153",
+       "node_interface_2_uid": "ni-249",
+       "max_data_rate_rx": 72000,
+       "max_data_rate_tx": 72000,
+       "cur_data_rate_rx": 12100,
+       "cur_data_rate_tx": 12000,
+       "cur_availability_rx": 93,
+       "cur_availability_tx": 93,
+       "rx_rsni": 255,
+       "tx_rsni": 255,
+       "rx_rcpi": -78,
+       "tx_rcpi": 255
+      },
+      {
+       "uid": "nl-101",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793423709,
+       "node_1_uid": "n-30",
+       "node_2_uid": "n-124",
+       "node_interface_1_uid": "ni-153",
+       "node_interface_2_uid": "ni-125",
+       "max_data_rate_rx": 72000,
+       "max_data_rate_tx": 72000,
+       "cur_data_rate_rx": 72000,
+       "cur_data_rate_tx": 72000,
+       "cur_availability_rx": 93,
+       "cur_availability_tx": 93,
+       "rx_rsni": 255,
+       "tx_rsni": 255,
+       "rx_rcpi": -73,
+       "tx_rcpi": 255
+      },
+      {
+       "uid": "nl-46",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793423709,
+       "node_1_uid": "n-30",
+       "node_2_uid": "n-75",
+       "node_interface_1_uid": "ni-153",
+       "node_interface_2_uid": "ni-76",
+       "max_data_rate_rx": 72000,
+       "max_data_rate_tx": 72000,
+       "cur_data_rate_rx": 72200,
+       "cur_data_rate_tx": 72000,
+       "cur_availability_rx": 93,
+       "cur_availability_tx": 93,
+       "rx_rsni": 255,
+       "tx_rsni": 255,
+       "rx_rcpi": -61,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "SSID-1",
+     "opmode": "AP",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": 0
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 7,
+     "anpi": -107,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 1,
+       "frequency": 2412000
+      },
+      {
+       "channel": 2,
+       "frequency": 2417000
+      },
+      {
+       "channel": 3,
+       "frequency": 2422000
+      },
+      {
+       "channel": 4,
+       "frequency": 2427000
+      },
+      {
+       "channel": 5,
+       "frequency": 2432000
+      },
+      {
+       "channel": 6,
+       "frequency": 2437000
+      },
+      {
+       "channel": 7,
+       "frequency": 2442000
+      },
+      {
+       "channel": 8,
+       "frequency": 2447000
+      },
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 10,
+       "frequency": 2457000
+      },
+      {
+       "channel": 11,
+       "frequency": 2462000
+      },
+      {
+       "channel": 12,
+       "frequency": 2467000
+      },
+      {
+       "channel": 13,
+       "frequency": 2472000
+      }
+     ],
+     "radio_id": [
+      0,
+      0,
+      0,
+      101,
+      0,
+      0
+     ]
+    },
+    {
+     "uid": "ni-154",
+     "name": "UPLINK:2G:0",
+     "type": "WLAN",
+     "mac_address": "4A:10:D5:00:00:18",
+     "node_uid": "n-30",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-155",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1790409554,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-30",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-154",
+       "max_data_rate_rx": 216000,
+       "max_data_rate_tx": 216000,
+       "cur_data_rate_rx": 216000,
+       "cur_data_rate_tx": 216700,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 36,
+       "tx_rsni": 255,
+       "rx_rcpi": -53,
+       "tx_rcpi": -53
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "REPEATER",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 7,
+     "anpi": -107,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 1,
+       "frequency": 2412000
+      },
+      {
+       "channel": 2,
+       "frequency": 2417000
+      },
+      {
+       "channel": 3,
+       "frequency": 2422000
+      },
+      {
+       "channel": 4,
+       "frequency": 2427000
+      },
+      {
+       "channel": 5,
+       "frequency": 2432000
+      },
+      {
+       "channel": 6,
+       "frequency": 2437000
+      },
+      {
+       "channel": 7,
+       "frequency": 2442000
+      },
+      {
+       "channel": 8,
+       "frequency": 2447000
+      },
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 10,
+       "frequency": 2457000
+      },
+      {
+       "channel": 11,
+       "frequency": 2462000
+      },
+      {
+       "channel": 12,
+       "frequency": 2467000
+      },
+      {
+       "channel": 13,
+       "frequency": 2472000
+      }
+     ],
+     "radio_id": [
+      0,
+      0,
+      0,
+      101,
+      0,
+      0
+     ],
+     "client_position": "too_close"
+    }
+   ]
+  },
+  {
+   "uid": "n-156",
+   "device_friendly_name": "name-10",
+   "device_name": "client-11",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "64:DA:A0:00:00:19",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 60097855,
+      "tx": 14174707
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792556293864,
+     "rt_latency": 6457
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.73/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::49/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::4a/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "SLAAC"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-157",
+     "name": "",
+     "type": "LAN",
+     "mac_address": "64:DA:A0:00:00:19",
+     "node_uid": "n-156",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-232",
+       "type": "LAN",
+       "state": "CONNECTED",
+       "last_connected": 0,
+       "node_1_uid": "n-30",
+       "node_2_uid": "n-156",
+       "node_interface_1_uid": "ni-146",
+       "node_interface_2_uid": "ni-157",
+       "max_data_rate_rx": 100000,
+       "max_data_rate_tx": 100000,
+       "cur_data_rate_rx": 100000,
+       "cur_data_rate_tx": 100000,
+       "cur_availability_rx": 255,
+       "cur_availability_tx": 99,
+       "learned_via_lldp": false
+      }
+     ],
+     "link_detected": null,
+     "cur_data_rate": null,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": null
+    }
+   ]
+  },
+  {
+   "uid": "n-158",
+   "device_friendly_name": null,
+   "device_name": "client-12",
+   "device_name_lldp": null,
+   "device_vendor_class_id": "name-11",
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "34:D2:70:00:00:1A",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 1486902100,
+      "tx": 230435227
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792556867600,
+     "rt_latency": 26998
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.76/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-159",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "34:D2:70:00:00:1A",
+     "node_uid": "n-158",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-71",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793423709,
+       "node_1_uid": "n-14",
+       "node_2_uid": "n-158",
+       "node_interface_1_uid": "ni-82",
+       "node_interface_2_uid": "ni-159",
+       "max_data_rate_rx": 144000,
+       "max_data_rate_tx": 144000,
+       "cur_data_rate_rx": 144400,
+       "cur_data_rate_tx": 144000,
+       "cur_availability_rx": 83,
+       "cur_availability_tx": 83,
+       "rx_rsni": 255,
+       "tx_rsni": 255,
+       "rx_rcpi": -54,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 36,
+       "frequency": 5180000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-160",
+   "device_friendly_name": null,
+   "device_name": "client-13",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "42:EF:C8:00:00:1B",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 213117,
+      "tx": 388364
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792319417517,
+     "rt_latency": 7834
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.77/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::4d/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::4e/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::4f/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::50/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::51/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::52/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-161",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "42:EF:C8:00:00:1B",
+     "node_uid": "n-160",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-288",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793448664,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-160",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-161",
+       "max_data_rate_rx": 72200,
+       "max_data_rate_tx": 72200,
+       "cur_data_rate_rx": 72200,
+       "cur_data_rate_tx": 1000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 29,
+       "tx_rsni": 255,
+       "rx_rcpi": -60,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 48,
+       "frequency": 5240000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 60,
+       "frequency": 5300000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-187",
+   "device_friendly_name": "name-12",
+   "device_name": "client-14",
+   "device_name_lldp": null,
+   "device_vendor_class_id": "name-13",
+   "device_class": "COMPUTER",
+   "device_class_user": "COMPUTER",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "E8:BF:B8:00:00:1C",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792521525382,
+     "rt_latency": 3165
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.84/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP",
+      "STATIC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::54/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::55/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::56/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::57/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::58/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::59/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::5a/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-188",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "E8:BF:B8:00:00:1C",
+     "node_uid": "n-187",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA3PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       2
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       2
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "n",
+      "ac",
+      "ax"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": true,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": true,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 48,
+       "frequency": 5240000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 60,
+       "frequency": 5300000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-268",
+   "device_friendly_name": null,
+   "device_name": "client-15",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "1C:45:86:00:00:1D",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 307985159,
+      "tx": 21280369
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792552863576,
+     "rt_latency": 2723
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.92/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-269",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "1C:45:86:00:00:1D",
+     "node_uid": "n-268",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-201",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1791401519,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-268",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-269",
+       "max_data_rate_rx": 144400,
+       "max_data_rate_tx": 144400,
+       "cur_data_rate_rx": 72200,
+       "cur_data_rate_tx": 1000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 32,
+       "tx_rsni": 255,
+       "rx_rcpi": -57,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-214",
+   "device_friendly_name": "name-14",
+   "device_name": "client-16",
+   "device_name_lldp": null,
+   "device_vendor_class_id": "name-15",
+   "device_class": "SMARTPHONE",
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "B0:F7:C4:00:00:1E",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792502994428,
+     "rt_latency": 3839
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.93/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::5d/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::5e/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::5f/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::60/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::61/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "SLAAC"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-215",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "B0:F7:C4:00:00:1E",
+     "node_uid": "n-214",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n",
+      "ac"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": true,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": []
+    }
+   ]
+  },
+  {
+   "uid": "n-59",
+   "device_friendly_name": "name-16",
+   "device_name": "client-17",
+   "device_name_lldp": null,
+   "device_vendor_class_id": "name-17",
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "24:4B:03:00:00:1F",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792503136575,
+     "rt_latency": 23090
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.99/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-60",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "24:4B:03:00:00:1F",
+     "node_uid": "n-59",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5270000,
+      "channel_width": "40 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": []
+    }
+   ]
+  },
+  {
+   "uid": "n-230",
+   "device_friendly_name": null,
+   "device_name": "client-18",
+   "device_name_lldp": null,
+   "device_vendor_class_id": "name-18",
+   "device_class": "GAMING_DEVICE",
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "E4:2A:AC:00:00:20",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792555093334,
+     "rt_latency": 5467
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.100/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP",
+      "STATIC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::64/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::65/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::66/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::67/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::68/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::69/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::6a/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::6b/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::6c/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::6d/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::6e/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::6f/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::70/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::71/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::72/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "SLAAC"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-231",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "E4:2A:AC:00:00:20",
+     "node_uid": "n-230",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n",
+      "ac"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 48,
+       "frequency": 5240000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-254",
+   "device_friendly_name": null,
+   "device_name": "client-19",
+   "device_name_lldp": null,
+   "device_vendor_class_id": "name-7",
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "28:7B:11:00:00:21",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792521367201,
+     "rt_latency": 2121
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.116/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::74/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::75/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::76/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-255",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "28:7B:11:00:00:21",
+     "node_uid": "n-254",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n",
+      "ac"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": false,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-233",
+   "device_friendly_name": null,
+   "device_name": "client-20",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "4A:0B:E7:00:00:22",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 33919358223,
+      "tx": 1383632852
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792556721424,
+     "rt_latency": 3619
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.120/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::78/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-235",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "4A:0B:E7:00:00:22",
+     "node_uid": "n-233",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-123",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793359565,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-233",
+       "node_interface_1_uid": "ni-27",
+       "node_interface_2_uid": "ni-235",
+       "max_data_rate_rx": 1201000,
+       "max_data_rate_tx": 1201000,
+       "cur_data_rate_rx": 960800,
+       "cur_data_rate_tx": 720600,
+       "cur_availability_rx": 99,
+       "cur_availability_tx": 99,
+       "rx_rsni": 29,
+       "tx_rsni": 255,
+       "rx_rcpi": -60,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA3PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n",
+      "ac",
+      "ax"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": true,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 48,
+       "frequency": 5240000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-53",
+   "device_friendly_name": "name-19",
+   "device_name": "client-21",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "9C:32:CE:00:00:23",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792174950148,
+     "rt_latency": 4329
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V6",
+     "value": "fd00::79/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "SLAAC"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-54",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "9C:32:CE:00:00:23",
+     "node_uid": "n-53",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": []
+    }
+   ]
+  },
+  {
+   "uid": "n-216",
+   "device_friendly_name": null,
+   "device_name": "client-22",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "50:03:CF:00:00:24",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 166873,
+      "tx": 98434
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792420929470,
+     "rt_latency": 4258
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.123/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::7b/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "SLAAC"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-217",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "50:03:CF:00:00:24",
+     "node_uid": "n-216",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-315",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793367376,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-216",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-217",
+       "max_data_rate_rx": 72200,
+       "max_data_rate_tx": 72200,
+       "cur_data_rate_rx": 39000,
+       "cur_data_rate_tx": 26000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 20,
+       "tx_rsni": 255,
+       "rx_rcpi": -69,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-135",
+   "device_friendly_name": null,
+   "device_name": "client-23",
+   "device_name_lldp": null,
+   "device_vendor_class_id": "name-20",
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "5C:A3:9D:00:00:25",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792198103110,
+     "rt_latency": 5382
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.125/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-137",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "5C:A3:9D:00:00:25",
+     "node_uid": "n-135",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": null,
+      "channel_width": null,
+      "puncturing_map": null,
+      "secondary_center": null,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": []
+    }
+   ]
+  },
+  {
+   "uid": "n-139",
+   "device_friendly_name": null,
+   "device_name": "client-24",
+   "device_name_lldp": null,
+   "device_vendor_class_id": "name-15",
+   "device_class": "SMARTPHONE",
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "E8:D8:7E:00:00:26",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792198123133,
+     "rt_latency": 5181
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.126/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::7e/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::7f/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::80/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "SLAAC"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-140",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "E8:D8:7E:00:00:26",
+     "node_uid": "n-139",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 64,
+     "current_channel_info": {
+      "primary_freq": 5320000,
+      "primary_center": 5310000,
+      "channel_width": "40 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n",
+      "ac"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": true,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": []
+    }
+   ]
+  },
+  {
+   "uid": "n-203",
+   "device_friendly_name": null,
+   "device_name": "client-25",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "70:AD:43:00:00:27",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 77565511,
+      "tx": 86823668
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792431392886,
+     "rt_latency": 3192
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.130/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-204",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "70:AD:43:00:00:27",
+     "node_uid": "n-203",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-265",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1791993894,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-203",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-204",
+       "max_data_rate_rx": 72200,
+       "max_data_rate_tx": 72200,
+       "cur_data_rate_rx": 72200,
+       "cur_data_rate_tx": 72200,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 74,
+       "tx_rsni": 255,
+       "rx_rcpi": -15,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-271",
+   "device_friendly_name": null,
+   "device_name": "client-26",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "8C:2A:85:00:00:28",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792555637104,
+     "rt_latency": 9418
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.131/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-272",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "8C:2A:85:00:00:28",
+     "node_uid": "n-271",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-197",
+   "device_friendly_name": null,
+   "device_name": "client-27",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "70:AD:43:00:00:29",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1792535882192,
+     "rt_latency": 15740
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.132/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-199",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "70:AD:43:00:00:29",
+     "node_uid": "n-197",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-253",
+   "device_friendly_name": null,
+   "device_name": "client-28",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "C8:0A:35:00:00:2A",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 3643015,
+      "tx": 28154339
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1788977519127,
+     "rt_latency": 3853
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.133/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-256",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "C8:0A:35:00:00:2A",
+     "node_uid": "n-253",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-257",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1792754051,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-253",
+       "node_interface_1_uid": "ni-26",
+       "node_interface_2_uid": "ni-256",
+       "max_data_rate_rx": 54000,
+       "max_data_rate_tx": 54000,
+       "cur_data_rate_rx": 24000,
+       "cur_data_rate_tx": 54000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 22,
+       "tx_rsni": 255,
+       "rx_rcpi": -67,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-248",
+   "device_friendly_name": null,
+   "device_name": "client-29",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "A8:E2:91:00:00:2B",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 2511425,
+      "tx": 51384973
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1789194135359,
+     "rt_latency": 10058
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.134/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::86/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::87/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::88/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "SLAAC"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-249",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "A8:E2:91:00:00:2B",
+     "node_uid": "n-248",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-171",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793423709,
+       "node_1_uid": "n-30",
+       "node_2_uid": "n-248",
+       "node_interface_1_uid": "ni-153",
+       "node_interface_2_uid": "ni-249",
+       "max_data_rate_rx": 72000,
+       "max_data_rate_tx": 72000,
+       "cur_data_rate_rx": 12100,
+       "cur_data_rate_tx": 12000,
+       "cur_availability_rx": 93,
+       "cur_availability_tx": 93,
+       "rx_rsni": 255,
+       "tx_rsni": 255,
+       "rx_rcpi": -78,
+       "tx_rcpi": 255
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       1
+      ],
+      [
+       "40 MHz",
+       0
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": []
+    }
+   ]
+  },
+  {
+   "uid": "n-119",
+   "device_friendly_name": "name-21",
+   "device_name": "FRITZ!WLAN Repeater 1750E",
+   "device_name_lldp": null,
+   "device_vendor_class_id": "name-22",
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "FRITZ!WLAN Repeater 1750E",
+   "device_manufacturer": "AVM",
+   "device_firmware_version": "134.07.32",
+   "device_mac_address": "38:10:D5:00:00:2C",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": true,
+   "mesh_role": "slave",
+   "meshd_version": "3.13",
+   "metrics": {
+    "wan_counters": {
+     "last_update": 1793489246119,
+     "bytes": {
+      "rx": 71186,
+      "tx": 253119
+     }
+    },
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1793489196512,
+     "rt_latency": 2133
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.138/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::8a/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::8b/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-93",
+     "name": "LAN:1",
+     "type": "LAN",
+     "mac_address": "38:10:D5:00:00:2C",
+     "node_uid": "n-119",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": false,
+     "node_links": [],
+     "link_detected": false,
+     "cur_data_rate": null,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": null
+    },
+    {
+     "uid": "ni-98",
+     "name": "name",
+     "type": "LAN",
+     "mac_address": "3E:10:D5:00:00:2D",
+     "node_uid": "n-119",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": false,
+     "node_links": [],
+     "link_detected": false,
+     "cur_data_rate": null,
+     "cur_availability_rx": null,
+     "cur_availability_tx": null,
+     "lldp_active": false
+    },
+    {
+     "uid": "ni-99",
+     "name": "UPLINK:5G:0",
+     "type": "WLAN",
+     "mac_address": "5A:10:D5:00:00:2E",
+     "node_uid": "n-119",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-267",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 1793485952,
+       "node_1_uid": "n-1",
+       "node_2_uid": "n-119",
+       "node_interface_1_uid": "ni-27",
+       "node_interface_2_uid": "ni-99",
+       "max_data_rate_rx": 1300000,
+       "max_data_rate_tx": 1300000,
+       "cur_data_rate_rx": 234000,
+       "cur_data_rate_tx": 97500,
+       "cur_availability_rx": 99,
+       "cur_availability_tx": 99,
+       "rx_rsni": 12,
+       "tx_rsni": 255,
+       "rx_rcpi": -77,
+       "tx_rcpi": -83
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "REPEATER",
+     "security": "WPA3PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       3
+      ],
+      [
+       "80 MHz",
+       3
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       3
+      ],
+      [
+       "80 MHz",
+       3
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "n",
+      "ac"
+     ],
+     "channel_utilization": 4,
+     "anpi": -102,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 36,
+       "frequency": 5180000
+      },
+      {
+       "channel": 40,
+       "frequency": 5200000
+      },
+      {
+       "channel": 44,
+       "frequency": 5220000
+      },
+      {
+       "channel": 48,
+       "frequency": 5240000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 56,
+       "frequency": 5280000
+      },
+      {
+       "channel": 60,
+       "frequency": 5300000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      },
+      {
+       "channel": 100,
+       "frequency": 5500000
+      },
+      {
+       "channel": 104,
+       "frequency": 5520000
+      },
+      {
+       "channel": 108,
+       "frequency": 5540000
+      },
+      {
+       "channel": 112,
+       "frequency": 5560000
+      },
+      {
+       "channel": 116,
+       "frequency": 5580000
+      },
+      {
+       "channel": 120,
+       "frequency": 5600000
+      },
+      {
+       "channel": 124,
+       "frequency": 5620000
+      },
+      {
+       "channel": 128,
+       "frequency": 5640000
+      },
+      {
+       "channel": 132,
+       "frequency": 5660000
+      },
+      {
+       "channel": 136,
+       "frequency": 5680000
+      },
+      {
+       "channel": 140,
+       "frequency": 5700000
+      }
+     ],
+     "radio_id": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+     ],
+     "client_position": "too_far"
+    },
+    {
+     "uid": "ni-100",
+     "name": "UPLINK:2G:0",
+     "type": "WLAN",
+     "mac_address": "5A:10:D5:00:00:2F",
+     "node_uid": "n-119",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [
+      {
+       "uid": "nl-110",
+       "type": "WLAN",
+       "state": "CONNECTED",
+       "last_connected": 0,
+       "node_1_uid": "n-119",
+       "node_2_uid": "n-1",
+       "node_interface_1_uid": "ni-100",
+       "node_interface_2_uid": "ni-26",
+       "max_data_rate_rx": 216000,
+       "max_data_rate_tx": 216000,
+       "cur_data_rate_rx": 156000,
+       "cur_data_rate_tx": 196000,
+       "cur_availability_rx": 94,
+       "cur_availability_tx": 94,
+       "rx_rsni": 255,
+       "tx_rsni": 21,
+       "rx_rcpi": -67,
+       "tx_rcpi": -68
+      }
+     ],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "REPEATER",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       3
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       3
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": 2452000,
+      "channel_width": "20 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 6,
+     "anpi": -104,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 1,
+       "frequency": 2412000
+      },
+      {
+       "channel": 2,
+       "frequency": 2417000
+      },
+      {
+       "channel": 3,
+       "frequency": 2422000
+      },
+      {
+       "channel": 4,
+       "frequency": 2427000
+      },
+      {
+       "channel": 5,
+       "frequency": 2432000
+      },
+      {
+       "channel": 6,
+       "frequency": 2437000
+      },
+      {
+       "channel": 7,
+       "frequency": 2442000
+      },
+      {
+       "channel": 8,
+       "frequency": 2447000
+      },
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 10,
+       "frequency": 2457000
+      },
+      {
+       "channel": 11,
+       "frequency": 2462000
+      },
+      {
+       "channel": 12,
+       "frequency": 2467000
+      },
+      {
+       "channel": 13,
+       "frequency": 2472000
+      }
+     ],
+     "radio_id": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "client_position": "ok"
+    },
+    {
+     "uid": "ni-103",
+     "name": "AP:5G:0",
+     "type": "WLAN",
+     "mac_address": "38:10:D5:00:00:30",
+     "node_uid": "n-119",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "SSID-1",
+     "opmode": "AP",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       3
+      ],
+      [
+       "80 MHz",
+       3
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       3
+      ],
+      [
+       "80 MHz",
+       3
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": null,
+      "channel_width": null,
+      "puncturing_map": null,
+      "secondary_center": null,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "n",
+      "ac"
+     ],
+     "channel_utilization": 4,
+     "anpi": -102,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 36,
+       "frequency": 5180000
+      },
+      {
+       "channel": 40,
+       "frequency": 5200000
+      },
+      {
+       "channel": 44,
+       "frequency": 5220000
+      },
+      {
+       "channel": 48,
+       "frequency": 5240000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      },
+      {
+       "channel": 56,
+       "frequency": 5280000
+      },
+      {
+       "channel": 60,
+       "frequency": 5300000
+      },
+      {
+       "channel": 64,
+       "frequency": 5320000
+      },
+      {
+       "channel": 100,
+       "frequency": 5500000
+      },
+      {
+       "channel": 104,
+       "frequency": 5520000
+      },
+      {
+       "channel": 108,
+       "frequency": 5540000
+      },
+      {
+       "channel": 112,
+       "frequency": 5560000
+      },
+      {
+       "channel": 116,
+       "frequency": 5580000
+      },
+      {
+       "channel": 120,
+       "frequency": 5600000
+      },
+      {
+       "channel": 124,
+       "frequency": 5620000
+      },
+      {
+       "channel": 128,
+       "frequency": 5640000
+      },
+      {
+       "channel": 132,
+       "frequency": 5660000
+      },
+      {
+       "channel": 136,
+       "frequency": 5680000
+      },
+      {
+       "channel": 140,
+       "frequency": 5700000
+      }
+     ],
+     "radio_id": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "uid": "ni-108",
+     "name": "AP:2G:0",
+     "type": "WLAN",
+     "mac_address": "38:10:D5:00:00:31",
+     "node_uid": "n-119",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "SSID-1",
+     "opmode": "AP",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       3
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       3
+      ],
+      [
+       "40 MHz",
+       3
+      ],
+      [
+       "80 MHz",
+       0
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 9,
+     "current_channel_info": {
+      "primary_freq": 2452000,
+      "primary_center": null,
+      "channel_width": null,
+      "puncturing_map": null,
+      "secondary_center": null,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "b",
+      "g",
+      "n"
+     ],
+     "channel_utilization": 6,
+     "anpi": -104,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": false,
+     "legacy_friendly": true,
+     "rrm_compliant": false,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 1,
+       "frequency": 2412000
+      },
+      {
+       "channel": 2,
+       "frequency": 2417000
+      },
+      {
+       "channel": 3,
+       "frequency": 2422000
+      },
+      {
+       "channel": 4,
+       "frequency": 2427000
+      },
+      {
+       "channel": 5,
+       "frequency": 2432000
+      },
+      {
+       "channel": 6,
+       "frequency": 2437000
+      },
+      {
+       "channel": 7,
+       "frequency": 2442000
+      },
+      {
+       "channel": 8,
+       "frequency": 2447000
+      },
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 10,
+       "frequency": 2457000
+      },
+      {
+       "channel": 11,
+       "frequency": 2462000
+      },
+      {
+       "channel": 12,
+       "frequency": 2467000
+      },
+      {
+       "channel": 13,
+       "frequency": 2472000
+      }
+     ],
+     "radio_id": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-238",
+   "device_friendly_name": null,
+   "device_name": "client-30",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "8A:6D:30:00:00:32",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1789142464472,
+     "rt_latency": 22072
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.141/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::8d/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::8e/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::8f/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::90/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::91/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::92/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::93/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::94/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::95/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::96/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::97/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "UNIQUE_LOCAL",
+      "SLAAC"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::98/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    },
+    {
+     "version": "V6",
+     "value": "fd00::99/64",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "LINK_LOCAL",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-240",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "8A:6D:30:00:00:32",
+     "node_uid": "n-238",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       2
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       2
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n",
+      "ac",
+      "ax"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": true,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "n-241",
+   "device_friendly_name": null,
+   "device_name": "client-31",
+   "device_name_lldp": null,
+   "device_vendor_class_id": null,
+   "device_class": null,
+   "device_class_user": "GENERIC",
+   "device_model": "",
+   "device_manufacturer": "",
+   "device_firmware_version": "",
+   "device_mac_address": "B2:EB:71:00:00:33",
+   "device_id": null,
+   "device_capabilities": null,
+   "enabled_device_capabilities": null,
+   "is_meshed": false,
+   "mesh_role": "unknown",
+   "meshd_version": "0.0",
+   "metrics": {
+    "wan_counters": null,
+    "latency_measurement": {
+     "status_code": "SUCCESS",
+     "timestamp": 1789142536560,
+     "rt_latency": 6666
+    }
+   },
+   "ip_addresses": [
+    {
+     "version": "V4",
+     "value": "192.168.178.155/24",
+     "attributes": [
+      "NEIGHBOUR_LIST",
+      "DHCP"
+     ]
+    }
+   ],
+   "node_interfaces": [
+    {
+     "uid": "ni-243",
+     "name": "",
+     "type": "WLAN",
+     "mac_address": "B2:EB:71:00:00:33",
+     "node_uid": "n-241",
+     "blocking_state": "UNKNOWN",
+     "is_upstream": null,
+     "node_links": [],
+     "mld_mac_address": null,
+     "link_id": null,
+     "ul_ttlm": null,
+     "dl_ttlm": null,
+     "ssid": "",
+     "opmode": "STATION",
+     "security": "WPA2PSK",
+     "supported_streams_tx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "supported_streams_rx": [
+      [
+       "20 MHz",
+       2
+      ],
+      [
+       "40 MHz",
+       2
+      ],
+      [
+       "80 MHz",
+       2
+      ],
+      [
+       "160 MHz",
+       0
+      ],
+      [
+       "80+80 MHz",
+       0
+      ],
+      [
+       "320 MHz",
+       0
+      ]
+     ],
+     "current_channel": 52,
+     "current_channel_info": {
+      "primary_freq": 5260000,
+      "primary_center": 5290000,
+      "channel_width": "80 MHz",
+      "puncturing_map": 0,
+      "secondary_center": 0,
+      "max_regulatory_power": null
+     },
+     "phymodes": [
+      "a",
+      "b",
+      "g",
+      "n",
+      "ac",
+      "ax"
+     ],
+     "channel_utilization": 0,
+     "anpi": 255,
+     "steering_enabled": true,
+     "11k_friendly": false,
+     "11v_friendly": true,
+     "legacy_friendly": true,
+     "rrm_compliant": true,
+     "mlo_modes": [],
+     "channel_list": [
+      {
+       "channel": 9,
+       "frequency": 2452000
+      },
+      {
+       "channel": 52,
+       "frequency": 5260000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
