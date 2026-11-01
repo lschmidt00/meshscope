@@ -39,6 +39,7 @@ class TopologyNodeRead(_Frozen):
     parent_uid: str | None = Field(description="Elternknoten Richtung Mesh Master")
     hops: int | None = Field(description="Verbindungen bis zum Master; null = nicht erreichbar")
     uplink_uid: str | None
+    supports_5ghz: bool | None = Field(description="Für Geräte: 5-GHz-fähig (null = unbekannt)")
 
     @classmethod
     def from_domain(cls, node: TopologyNode) -> TopologyNodeRead:
@@ -56,6 +57,7 @@ class TopologyNodeRead(_Frozen):
             parent_uid=node.parent_uid,
             hops=node.hops,
             uplink_uid=node.uplink_uid,
+            supports_5ghz=node.supports_5ghz,
         )
 
 
@@ -76,6 +78,7 @@ class TopologyLinkRead(_Frozen):
     placement_hint: PlacementHint | None = Field(
         description="AVM-Standortbewertung des Repeater-Uplinks: ok, too_far, too_close"
     )
+    availability_pct: int | None = Field(description="Verfügbarkeit der Verbindung in Prozent")
 
     @classmethod
     def from_domain(cls, link: TopologyLink) -> TopologyLinkRead:
@@ -94,6 +97,7 @@ class TopologyLinkRead(_Frozen):
             is_backhaul=link.is_backhaul,
             is_uplink=link.is_uplink,
             placement_hint=link.placement_hint,
+            availability_pct=link.availability_pct,
         )
 
 

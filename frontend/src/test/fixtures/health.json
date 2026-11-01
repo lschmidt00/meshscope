@@ -1,0 +1,223 @@
+{
+ "id": 1,
+ "network_id": 1,
+ "snapshot_id": 1,
+ "computed_at": "2026-10-31T12:00:00Z",
+ "total": 85.0,
+ "grade": "B",
+ "coverage": 0.96,
+ "algorithm_version": "1.0.0",
+ "weights_name": "v1",
+ "components": [
+  {
+   "category": "signal",
+   "score": 83.03,
+   "weight": 0.25,
+   "coverage": 1.0,
+   "explanation": "Signalstärke und erreichte Datenrate der Repeater-Anbindungen (60 %) sowie Signalstärke der WLAN-Geräte (40 %).",
+   "findings": [
+    {
+     "severity": "info",
+     "code": "backhaul_weak_signal",
+     "message": "FRITZ!Repeater 2400: Anbindung über 5 GHz schwach (-79 dBm).",
+     "subject_uid": "n-14",
+     "impact_points": 0.0
+    },
+    {
+     "severity": "info",
+     "code": "backhaul_weak_signal",
+     "message": "FRITZ!WLAN Repeater 1750E: Anbindung über 5 GHz schwach (-83 dBm).",
+     "subject_uid": "n-119",
+     "impact_points": 0.0
+    },
+    {
+     "severity": "info",
+     "code": "clients_weak_signal",
+     "message": "1 WLAN-Gerät(e) mit schwachem Signal (unter -75 dBm).",
+     "subject_uid": null,
+     "impact_points": 0.0
+    }
+   ],
+   "metrics": {
+    "backhaul_score": 95.33,
+    "client_score": 64.57,
+    "clients_evaluated": 14,
+    "weak_clients": 1
+   }
+  },
+  {
+   "category": "stability",
+   "score": 81.33,
+   "weight": 0.2,
+   "coverage": 0.8,
+   "explanation": "Robustheit der Repeater-Anbindungen: Erreichbarkeit, Reserve über ein zweites Band oder Kabel, AVM-Standortbewertung, Repeater-Ketten, Verfügbarkeit und Strukturwechsel im Verlauf.",
+   "findings": [
+    {
+     "severity": "warning",
+     "code": "repeater_too_far",
+     "message": "FRITZ!Repeater 2400: laut FRITZ!Box für 5 GHz zu weit vom übergeordneten Gerät entfernt.",
+     "subject_uid": "n-14",
+     "impact_points": 15.0
+    },
+    {
+     "severity": "info",
+     "code": "repeater_too_close",
+     "message": "FRITZ!Box 7490: laut FRITZ!Box für 2,4 GHz sehr nah am übergeordneten Gerät – ein entfernterer Standort würde mehr Fläche abdecken.",
+     "subject_uid": "n-30",
+     "impact_points": 5.0
+    },
+    {
+     "severity": "warning",
+     "code": "repeater_too_far",
+     "message": "FRITZ!WLAN Repeater 1750E: laut FRITZ!Box für 5 GHz zu weit vom übergeordneten Gerät entfernt.",
+     "subject_uid": "n-119",
+     "impact_points": 15.0
+    }
+   ],
+   "metrics": {
+    "repeaters": 3,
+    "repeater_score": 81.33,
+    "structure_changes": 0
+   }
+  },
+  {
+   "category": "channel",
+   "score": 100.0,
+   "weight": 0.15,
+   "coverage": 1.0,
+   "explanation": "Auslastung der genutzten Funkkanäle laut FRITZ!Box (inkl. Nachbarnetze).",
+   "findings": [],
+   "metrics": {
+    "radios_evaluated": 8,
+    "max_utilization_pct": 17
+   }
+  },
+  {
+   "category": "interference",
+   "score": 94.17,
+   "weight": 0.15,
+   "coverage": 1.0,
+   "explanation": "Rauschpegel der Funkkanäle, Kanalbreite im 2,4-GHz-Band und Nutzung von DFS-Kanälen. Nachbarnetze werden mit dem Kanalscan ergänzt.",
+   "findings": [
+    {
+     "severity": "info",
+     "code": "dfs_channel",
+     "message": "5 GHz nutzt den DFS-Kanal 52: Bei erkanntem Radar muss der Kanal kurzzeitig gewechselt werden.",
+     "subject_uid": null,
+     "impact_points": 5.0
+    }
+   ],
+   "metrics": {
+    "radios_evaluated": 8,
+    "worst_noise_dbm": -93
+   }
+  },
+  {
+   "category": "load",
+   "score": 92.9,
+   "weight": 0.15,
+   "coverage": 1.0,
+   "explanation": "Anzahl der WLAN-Geräte je Funkmodul und ihre Verteilung auf die Access Points.",
+   "findings": [],
+   "metrics": {
+    "wlan_clients": 14,
+    "max_clients_per_radio": 6,
+    "max_share_one_ap": 0.571
+   }
+  },
+  {
+   "category": "roaming",
+   "score": 49.03,
+   "weight": 0.1,
+   "coverage": 1.0,
+   "explanation": "Geräte mit schwachem Signal, die nicht wechseln, und Nutzung des 5-GHz-Bands durch fähige Geräte.",
+   "findings": [
+    {
+     "severity": "info",
+     "code": "sticky_clients",
+     "message": "3 Gerät(e) mit schwachem Signal bleiben an ihrem Access Point (mögliche „Sticky Clients“).",
+     "subject_uid": null,
+     "impact_points": 0.0
+    },
+    {
+     "severity": "warning",
+     "code": "band_steering",
+     "message": "3 von 8 5-GHz-fähigen Geräten nutzen trotz gutem Signal 2,4 GHz.",
+     "subject_uid": null,
+     "impact_points": 0.0
+    }
+   ],
+   "metrics": {
+    "sticky_clients": 3,
+    "sticky_share": 0.214,
+    "capable_5ghz": 8,
+    "capable_on_24ghz_good_signal": 3
+   }
+  }
+ ],
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "repeater_too_far",
+   "message": "FRITZ!Repeater 2400: laut FRITZ!Box für 5 GHz zu weit vom übergeordneten Gerät entfernt.",
+   "subject_uid": "n-14",
+   "impact_points": 15.0
+  },
+  {
+   "severity": "warning",
+   "code": "repeater_too_far",
+   "message": "FRITZ!WLAN Repeater 1750E: laut FRITZ!Box für 5 GHz zu weit vom übergeordneten Gerät entfernt.",
+   "subject_uid": "n-119",
+   "impact_points": 15.0
+  },
+  {
+   "severity": "warning",
+   "code": "band_steering",
+   "message": "3 von 8 5-GHz-fähigen Geräten nutzen trotz gutem Signal 2,4 GHz.",
+   "subject_uid": null,
+   "impact_points": 0.0
+  },
+  {
+   "severity": "info",
+   "code": "repeater_too_close",
+   "message": "FRITZ!Box 7490: laut FRITZ!Box für 2,4 GHz sehr nah am übergeordneten Gerät – ein entfernterer Standort würde mehr Fläche abdecken.",
+   "subject_uid": "n-30",
+   "impact_points": 5.0
+  },
+  {
+   "severity": "info",
+   "code": "dfs_channel",
+   "message": "5 GHz nutzt den DFS-Kanal 52: Bei erkanntem Radar muss der Kanal kurzzeitig gewechselt werden.",
+   "subject_uid": null,
+   "impact_points": 5.0
+  },
+  {
+   "severity": "info",
+   "code": "backhaul_weak_signal",
+   "message": "FRITZ!Repeater 2400: Anbindung über 5 GHz schwach (-79 dBm).",
+   "subject_uid": "n-14",
+   "impact_points": 0.0
+  },
+  {
+   "severity": "info",
+   "code": "backhaul_weak_signal",
+   "message": "FRITZ!WLAN Repeater 1750E: Anbindung über 5 GHz schwach (-83 dBm).",
+   "subject_uid": "n-119",
+   "impact_points": 0.0
+  },
+  {
+   "severity": "info",
+   "code": "clients_weak_signal",
+   "message": "1 WLAN-Gerät(e) mit schwachem Signal (unter -75 dBm).",
+   "subject_uid": null,
+   "impact_points": 0.0
+  },
+  {
+   "severity": "info",
+   "code": "sticky_clients",
+   "message": "3 Gerät(e) mit schwachem Signal bleiben an ihrem Access Point (mögliche „Sticky Clients“).",
+   "subject_uid": null,
+   "impact_points": 0.0
+  }
+ ]
+}

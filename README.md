@@ -3,14 +3,16 @@
 Lokale Desktop-Anwendung zur Analyse, Bewertung und Optimierung von FRITZ!Box-Mesh-Netzwerken –
 ohne Cloud, ohne Telemetrie.
 
-> **Status:** Phasen 1–5 und 8 abgeschlossen (Erkennung, Topologie, Health-Score, Empfehlungen). Als Nächstes: Frontend (Phase 6). Siehe [Roadmap](docs/01-systemplanung.md#9-entwicklungs-roadmap).
+> **Status:** Phasen 1–6 und 8 abgeschlossen (Erkennung, Topologie, Health-Score, Empfehlungen, Oberfläche).
+
+![Dashboard](docs/images/dashboard-hell.png) Siehe [Roadmap](docs/01-systemplanung.md#9-entwicklungs-roadmap).
 
 ## Komponenten
 
 | Ordner | Inhalt | Status |
 |---|---|---|
 | [`backend/`](backend/) | Python 3.12 · FastAPI · SQLAlchemy · SQLite · fritzconnection | Erkennung, Topologie, Health-Score, Empfehlungen |
-| `frontend/` | React · TypeScript · Tailwind · Recharts | Phase 6 |
+| [`frontend/`](frontend/) | React · TypeScript · Tailwind · React Flow · Recharts | Dashboard lauffähig |
 | `desktop/` | Tauri 2 (Windows-Shell, startet das Backend als Sidecar) | Phase 10 |
 | [`docs/`](docs/) | Architektur, Entscheidungen, Formeln | laufend |
 
@@ -24,4 +26,15 @@ uv run fmo-backend --port 8000
 uv run fmo-discover          # FRITZ!-Geräte im eigenen Netz suchen
 ```
 
-Details: [backend/README.md](backend/README.md) · Architektur: [docs/01-systemplanung.md](docs/01-systemplanung.md)
+## Oberfläche (Entwicklung)
+
+```bash
+cd backend && FMO_API_TOKEN=<mind. 32 Zeichen> uv run fmo-backend --port 8000
+```
+```bash
+cd frontend && echo "VITE_FMO_API_TOKEN=<derselbe Token>" > .env.local && npm install && npm run dev
+```
+
+Dann <http://localhost:5173> öffnen.
+
+Details: [backend/README.md](backend/README.md) · [frontend/README.md](frontend/README.md) · Architektur: [docs/01-systemplanung.md](docs/01-systemplanung.md)

@@ -106,7 +106,7 @@ include_external_packages = true
 name = "Clean-Architecture-Schichten"
 type = "layers"
 layers = [
-    "fmo.main | fmo.cli",
+    "fmo.main | fmo.cli | fmo.openapi_export",
     "fmo.api",
     "fmo.composition",
     "fmo.infrastructure",

@@ -1,0 +1,77 @@
+[
+ {
+  "node_uid": "n-14",
+  "node_label": "FRITZ!Repeater 2400",
+  "parent_uid": "n-1",
+  "parent_label": "FRITZ!Box 6690 Cable",
+  "verdict": "move_closer",
+  "distance_factor": 0.4,
+  "explanation": "FRITZ!Repeater 2400 steht für 5 GHz zu weit von FRITZ!Box 6690 Cable entfernt. Näher heran gestellt, kann die schnellere Anbindung genutzt werden. Richtwert: auf etwa 40 % der heutigen Entfernung (oder ein bis zwei Wände/Decken weniger). Dafür reicht das WLAN des Repeaters weniger weit nach außen – ist das nicht gewünscht, ist eine Anbindung per LAN-Kabel oder Powerline die Alternative.",
+  "bands": [
+   {
+    "band": "2.4GHz",
+    "signal_dbm": -60,
+    "rate_ratio": 0.9514,
+    "avm_hint": "ok",
+    "verdict": "keep"
+   },
+   {
+    "band": "5GHz",
+    "signal_dbm": -79,
+    "rate_ratio": 0.1969,
+    "avm_hint": "too_far",
+    "verdict": "move_closer"
+   }
+  ]
+ },
+ {
+  "node_uid": "n-30",
+  "node_label": "FRITZ!Box 7490",
+  "parent_uid": "n-1",
+  "parent_label": "FRITZ!Box 6690 Cable",
+  "verdict": "keep",
+  "distance_factor": null,
+  "explanation": "Standort von FRITZ!Box 7490 ist passend. Für 2,4 GHz könnte er weiter entfernt stehen; die übrigen Bänder sind gut angebunden und haben Vorrang.",
+  "bands": [
+   {
+    "band": "2.4GHz",
+    "signal_dbm": -53,
+    "rate_ratio": 1.0,
+    "avm_hint": "too_close",
+    "verdict": "move_away"
+   },
+   {
+    "band": "5GHz",
+    "signal_dbm": -64,
+    "rate_ratio": 0.675,
+    "avm_hint": "ok",
+    "verdict": "keep"
+   }
+  ]
+ },
+ {
+  "node_uid": "n-119",
+  "node_label": "FRITZ!WLAN Repeater 1750E",
+  "parent_uid": "n-1",
+  "parent_label": "FRITZ!Box 6690 Cable",
+  "verdict": "move_closer",
+  "distance_factor": 0.29,
+  "explanation": "FRITZ!WLAN Repeater 1750E steht für 5 GHz zu weit von FRITZ!Box 6690 Cable entfernt. Näher heran gestellt, kann die schnellere Anbindung genutzt werden. Richtwert: auf etwa 29 % der heutigen Entfernung (oder ein bis zwei Wände/Decken weniger). Dafür reicht das WLAN des Repeaters weniger weit nach außen – ist das nicht gewünscht, ist eine Anbindung per LAN-Kabel oder Powerline die Alternative.",
+  "bands": [
+   {
+    "band": "2.4GHz",
+    "signal_dbm": -67,
+    "rate_ratio": 0.8148,
+    "avm_hint": "ok",
+    "verdict": "keep"
+   },
+   {
+    "band": "5GHz",
+    "signal_dbm": -83,
+    "rate_ratio": 0.1275,
+    "avm_hint": "too_far",
+    "verdict": "move_closer"
+   }
+  ]
+ }
+]

@@ -1,0 +1,192 @@
+[
+ {
+  "id": 1,
+  "status": "open",
+  "rule_id": "R10_band_steering",
+  "priority": "medium",
+  "category": "roaming",
+  "title": "5-GHz-fähige Geräte ins 5-GHz-Band bringen",
+  "description": "3 von 8 5-GHz-fähigen Geräten nutzen trotz gutem Signal das langsamere und stärker belegte 2,4-GHz-Band.",
+  "actions": [
+   "Prüfen, ob in der FRITZ!Box die Bandsteuerung (Mesh Steering) aktiv ist (unter „WLAN > Funkkanal“ bzw. „WLAN > Mesh“, je nach FRITZ!OS-Version).",
+   "Für 2,4 und 5 GHz denselben WLAN-Namen verwenden, damit die FRITZ!Box die Geräte zwischen den Bändern lenken kann.",
+   "Betroffene Geräte einmal neu mit dem WLAN verbinden: client-3, client-12, client-13."
+  ],
+  "subject_key": null,
+  "subject_label": null,
+  "expected_gain_points": 2.7,
+  "evidence": {
+   "affected": 3,
+   "capable": 8
+  },
+  "created_at": "2026-10-31T12:00:00Z",
+  "updated_at": "2026-10-31T12:00:00Z",
+  "resolved_at": null
+ },
+ {
+  "id": 2,
+  "status": "open",
+  "rule_id": "R02_repeater_use_wired",
+  "priority": "medium",
+  "category": "signal",
+  "title": "FRITZ!WLAN Repeater 1750E per LAN-Kabel oder Powerline anbinden",
+  "description": "FRITZ!WLAN Repeater 1750E müsste für eine gute Funkanbindung sehr viel näher an FRITZ!Box 6690 Cable rücken (auf etwa 29 % der Entfernung). Wenn der Repeater seinen heutigen Bereich weiter versorgen soll, ist eine Kabel- oder Powerline-Anbindung die bessere Lösung.",
+  "actions": [
+   "FRITZ!WLAN Repeater 1750E per Netzwerkkabel mit der FRITZ!Box (oder einem Switch dahinter) verbinden; alternativ ein Powerline-Adapterpaar nutzen.",
+   "In der Oberfläche des Repeaters als Zugangsart „LAN-Brücke“ wählen (Bezeichnung je nach Modell/FRITZ!OS).",
+   "Der Repeater bleibt im Mesh; sein WLAN erreicht dann die volle Geschwindigkeit, unabhängig von der Funkstrecke zur FRITZ!Box."
+  ],
+  "subject_key": "38:10:D5:00:00:2C",
+  "subject_label": "FRITZ!WLAN Repeater 1750E",
+  "expected_gain_points": 2.4,
+  "evidence": {
+   "verdict": "move_closer",
+   "distance_factor": 0.29
+  },
+  "created_at": "2026-10-31T12:00:00Z",
+  "updated_at": "2026-10-31T12:00:00Z",
+  "resolved_at": null
+ },
+ {
+  "id": 3,
+  "status": "open",
+  "rule_id": "R01_repeater_move_closer",
+  "priority": "medium",
+  "category": "stability",
+  "title": "FRITZ!Repeater 2400 näher an die FRITZ!Box stellen",
+  "description": "FRITZ!Repeater 2400 steht für 5 GHz zu weit von FRITZ!Box 6690 Cable entfernt. Näher heran gestellt, kann die schnellere Anbindung genutzt werden. Richtwert: auf etwa 40 % der heutigen Entfernung (oder ein bis zwei Wände/Decken weniger). Dafür reicht das WLAN des Repeaters weniger weit nach außen – ist das nicht gewünscht, ist eine Anbindung per LAN-Kabel oder Powerline die Alternative.",
+  "actions": [
+   "FRITZ!Repeater 2400 näher an FRITZ!Box 6690 Cable stellen – Richtwert: etwa 40 % der heutigen Entfernung bzw. eine Wand oder Decke weniger dazwischen.",
+   "Ideal ist ein Platz etwa auf halber Strecke zwischen FRITZ!Box und dem Bereich mit schwachem WLAN, frei stehend und nicht im Schrank oder auf dem Boden.",
+   "Nach dem Umstellen einige Minuten warten und die Analyse erneut ausführen – die FRITZ!Box bewertet den Standort dann neu."
+  ],
+  "subject_key": "B4:FC:7D:00:00:06",
+  "subject_label": "FRITZ!Repeater 2400",
+  "expected_gain_points": 1.7,
+  "evidence": {
+   "signal_2.4GHz_dbm": -60,
+   "signal_5GHz_dbm": -79,
+   "distance_factor": 0.4,
+   "bands_too_far": "5 GHz"
+  },
+  "created_at": "2026-10-31T12:00:00Z",
+  "updated_at": "2026-10-31T12:00:00Z",
+  "resolved_at": null
+ },
+ {
+  "id": 4,
+  "status": "open",
+  "rule_id": "R01_repeater_move_closer",
+  "priority": "medium",
+  "category": "stability",
+  "title": "FRITZ!WLAN Repeater 1750E näher an die FRITZ!Box stellen",
+  "description": "FRITZ!WLAN Repeater 1750E steht für 5 GHz zu weit von FRITZ!Box 6690 Cable entfernt. Näher heran gestellt, kann die schnellere Anbindung genutzt werden. Richtwert: auf etwa 29 % der heutigen Entfernung (oder ein bis zwei Wände/Decken weniger). Dafür reicht das WLAN des Repeaters weniger weit nach außen – ist das nicht gewünscht, ist eine Anbindung per LAN-Kabel oder Powerline die Alternative.",
+  "actions": [
+   "FRITZ!WLAN Repeater 1750E näher an FRITZ!Box 6690 Cable stellen – Richtwert: etwa 29 % der heutigen Entfernung bzw. eine Wand oder Decke weniger dazwischen.",
+   "Ideal ist ein Platz etwa auf halber Strecke zwischen FRITZ!Box und dem Bereich mit schwachem WLAN, frei stehend und nicht im Schrank oder auf dem Boden.",
+   "Nach dem Umstellen einige Minuten warten und die Analyse erneut ausführen – die FRITZ!Box bewertet den Standort dann neu."
+  ],
+  "subject_key": "38:10:D5:00:00:2C",
+  "subject_label": "FRITZ!WLAN Repeater 1750E",
+  "expected_gain_points": 1.7,
+  "evidence": {
+   "signal_2.4GHz_dbm": -67,
+   "signal_5GHz_dbm": -83,
+   "distance_factor": 0.29,
+   "bands_too_far": "5 GHz"
+  },
+  "created_at": "2026-10-31T12:00:00Z",
+  "updated_at": "2026-10-31T12:00:00Z",
+  "resolved_at": null
+ },
+ {
+  "id": 5,
+  "status": "open",
+  "rule_id": "R11_sticky_clients",
+  "priority": "low",
+  "category": "roaming",
+  "title": "Geräte mit schwachem Signal neu verbinden",
+  "description": "3 Gerät(e) halten trotz schwachem Signal an ihrem Access Point fest, obwohl im Mesh weitere Access Points verfügbar sind („Sticky Clients“). Ob ein besserer Access Point erreichbar ist, lässt sich aus einer Momentaufnahme nicht sicher sagen.",
+  "actions": [
+   "WLAN an den betroffenen Geräten kurz aus- und einschalten: client-5 (-73 dBm), client-8 (-74 dBm), client-29 (-78 dBm).",
+   "Gerätesoftware bzw. WLAN-Treiber aktualisieren – ältere Geräte unterstützen die Übergabe zwischen Access Points (802.11k/v) oft schlecht.",
+   "Bleibt das Signal schwach, liegt das Gerät außerhalb der guten Abdeckung (siehe Empfehlungen zu Repeater-Standorten)."
+  ],
+  "subject_key": null,
+  "subject_label": null,
+  "expected_gain_points": 1.9,
+  "evidence": {
+   "devices": 3
+  },
+  "created_at": "2026-10-31T12:00:00Z",
+  "updated_at": "2026-10-31T12:00:00Z",
+  "resolved_at": null
+ },
+ {
+  "id": 6,
+  "status": "open",
+  "rule_id": "R15_firmware_behind_master",
+  "priority": "low",
+  "category": "stability",
+  "title": "FRITZ!OS von FRITZ!Box 7490 prüfen (7.62)",
+  "description": "FRITZ!Box 7490 läuft mit FRITZ!OS 7.62, der Mesh Master mit 8.25. Neuere Versionen verbessern oft Mesh-Steuerung und Stabilität. Ältere Modelle erhalten teilweise keine Updates mehr – dann ist dies der aktuelle Stand.",
+  "actions": [
+   "In der Oberfläche von FRITZ!Box 7490 unter „System > Update“ nach neuer FRITZ!OS-Version suchen (oder über die Mesh-Übersicht der FRITZ!Box).",
+   "Automatische Updates aktivieren, falls verfügbar."
+  ],
+  "subject_key": "38:10:D5:00:00:14",
+  "subject_label": "FRITZ!Box 7490",
+  "expected_gain_points": null,
+  "evidence": {
+   "firmware": "7.62",
+   "master_firmware": "8.25"
+  },
+  "created_at": "2026-10-31T12:00:00Z",
+  "updated_at": "2026-10-31T12:00:00Z",
+  "resolved_at": null
+ },
+ {
+  "id": 7,
+  "status": "open",
+  "rule_id": "R15_firmware_behind_master",
+  "priority": "low",
+  "category": "stability",
+  "title": "FRITZ!OS von FRITZ!WLAN Repeater 1750E prüfen (7.32)",
+  "description": "FRITZ!WLAN Repeater 1750E läuft mit FRITZ!OS 7.32, der Mesh Master mit 8.25. Neuere Versionen verbessern oft Mesh-Steuerung und Stabilität. Ältere Modelle erhalten teilweise keine Updates mehr – dann ist dies der aktuelle Stand.",
+  "actions": [
+   "In der Oberfläche von FRITZ!WLAN Repeater 1750E unter „System > Update“ nach neuer FRITZ!OS-Version suchen (oder über die Mesh-Übersicht der FRITZ!Box).",
+   "Automatische Updates aktivieren, falls verfügbar."
+  ],
+  "subject_key": "38:10:D5:00:00:2C",
+  "subject_label": "FRITZ!WLAN Repeater 1750E",
+  "expected_gain_points": null,
+  "evidence": {
+   "firmware": "7.32",
+   "master_firmware": "8.25"
+  },
+  "created_at": "2026-10-31T12:00:00Z",
+  "updated_at": "2026-10-31T12:00:00Z",
+  "resolved_at": null
+ },
+ {
+  "id": 8,
+  "status": "open",
+  "rule_id": "R09_dfs_channel",
+  "priority": "info",
+  "category": "interference",
+  "title": "Hinweis: 5 GHz nutzt den DFS-Kanal 52",
+  "description": "DFS-Kanäle sind zulässig und oft weniger belegt. Erkennt die FRITZ!Box ein Radarsignal (z. B. Wetterradar), muss sie den Kanal wechseln; 5-GHz-Geräte verlieren dabei kurz die Verbindung.",
+  "actions": [
+   "Nur bei regelmäßigen kurzen 5-GHz-Aussetzern: unter „WLAN > Funkkanal“ einen Kanal zwischen 36 und 48 festlegen."
+  ],
+  "subject_key": null,
+  "subject_label": null,
+  "expected_gain_points": null,
+  "evidence": {
+   "channel": 52
+  },
+  "created_at": "2026-10-31T12:00:00Z",
+  "updated_at": "2026-10-31T12:00:00Z",
+  "resolved_at": null
+ }
+]

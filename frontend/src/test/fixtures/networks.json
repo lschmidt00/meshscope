@@ -1,0 +1,11 @@
+[
+ {
+  "id": 1,
+  "name": "Heimnetz",
+  "master_mac": "60:B5:8D:00:00:01",
+  "has_credentials": true,
+  "tls_fingerprint": null,
+  "created_at": "2026-11-01T07:50:08.431992Z",
+  "updated_at": "2026-11-01T07:50:08.435484Z"
+ }
+]

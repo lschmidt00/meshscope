@@ -44,3 +44,30 @@ jobs:
 
       - name: Tests mit Coverage
         run: uv run pytest --cov --cov-report=term --cov-report=xml
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Typprüfung (strict)
+        run: npm run typecheck
+
+      - name: Tests
+        run: npm test
+
+      - name: Produktions-Build
+        run: npm run build

@@ -1,0 +1,3310 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FRITZ! Mesh Optimizer",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Liveness- und Readiness-Prüfung",
+        "operationId": "get_health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Mindestens eine Prüfung schlägt fehl",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/system/info": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Laufzeitinformationen",
+        "operationId": "get_system_info_api_v1_system_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemInfoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/discovery/scans": {
+      "post": {
+        "tags": [
+          "discovery"
+        ],
+        "summary": "Netzwerkscan nach FRITZ!-Geräten starten",
+        "description": "Startet einen Hintergrund-Job. Läuft bereits ein Scan, wird dieser zurückgegeben. Fortschritt und Ergebnis über `GET /jobs/{job_id}`.",
+        "operationId": "start_scan_api_v1_discovery_scans_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/DiscoveryScanRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/discovery/candidates": {
+      "get": {
+        "tags": [
+          "discovery"
+        ],
+        "summary": "Ergebnis des letzten erfolgreichen Scans",
+        "operationId": "get_candidates_api_v1_discovery_candidates_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscoveryResultRead"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/discovery/inspect": {
+      "post": {
+        "tags": [
+          "discovery"
+        ],
+        "summary": "Gerät mit Zugangsdaten auslesen (ohne zu speichern)",
+        "description": "Liest Modell, Firmware, MAC und Mesh-Rolle des Geräts sowie aller AVM-Knoten seines Mesh per TR-064. Das angesprochene Gerät steht an erster Stelle.",
+        "operationId": "inspect_device_api_v1_discovery_inspect_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceAccessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DiscoveredDeviceRead"
+                  },
+                  "type": "array",
+                  "title": "Response Inspect Device Api V1 Discovery Inspect Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Job-Status und Ergebnis",
+        "operationId": "get_job_api_v1_jobs__job_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks": {
+      "get": {
+        "tags": [
+          "networks"
+        ],
+        "summary": "Alle Netzwerke",
+        "operationId": "list_networks_api_v1_networks_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MeshNetworkRead"
+                  },
+                  "type": "array",
+                  "title": "Response List Networks Api V1 Networks Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "networks"
+        ],
+        "summary": "Netzwerk einrichten",
+        "description": "Liest das Gerät per TR-064, legt das Mesh-Netzwerk mit allen AVM-Geräten an und speichert die Zugangsdaten im Credential Store des Betriebssystems. Ist das Mesh bereits bekannt, werden Zugangsdaten und Geräte aktualisiert (HTTP 200).",
+        "operationId": "register_network_api_v1_networks_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterNetworkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkDetailRead"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Netzwerk existierte bereits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkDetailRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/networks/{network_id}": {
+      "get": {
+        "tags": [
+          "networks"
+        ],
+        "summary": "Ein Netzwerk",
+        "operationId": "get_network_api_v1_networks__network_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeshNetworkRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "networks"
+        ],
+        "summary": "Netzwerk inkl. Historie und Zugangsdaten löschen",
+        "operationId": "delete_network_api_v1_networks__network_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/devices": {
+      "get": {
+        "tags": [
+          "networks"
+        ],
+        "summary": "AVM-Geräte des Netzwerks",
+        "operationId": "list_devices_api_v1_networks__network_id__devices_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DeviceRead"
+                  },
+                  "title": "Response List Devices Api V1 Networks  Network Id  Devices Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/devices/refresh": {
+      "post": {
+        "tags": [
+          "networks"
+        ],
+        "summary": "Geräteinformationen neu auslesen",
+        "description": "Nutzt die gespeicherten Zugangsdaten und liest alle AVM-Geräte erneut.",
+        "operationId": "refresh_devices_api_v1_networks__network_id__devices_refresh_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DeviceRead"
+                  },
+                  "title": "Response Refresh Devices Api V1 Networks  Network Id  Devices Refresh Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/topology/refresh": {
+      "post": {
+        "tags": [
+          "topology"
+        ],
+        "summary": "Topologie neu auslesen und als Snapshot speichern",
+        "description": "Liest Mesh-Liste und Host-Tabelle per TR-064 mit den gespeicherten Zugangsdaten, aktualisiert das Geräteinventar und speichert einen Snapshot. Dauert je nach Netz einige Sekunden.",
+        "operationId": "refresh_topology_api_v1_networks__network_id__topology_refresh_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          },
+          {
+            "name": "include_clients",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "false = nur AVM-Infrastruktur und Backbone-Verbindungen",
+              "default": true,
+              "title": "Include Clients"
+            },
+            "description": "false = nur AVM-Infrastruktur und Backbone-Verbindungen"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopologyRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/topology": {
+      "get": {
+        "tags": [
+          "topology"
+        ],
+        "summary": "Aktuelle (zuletzt erfasste) Topologie",
+        "operationId": "get_latest_topology_api_v1_networks__network_id__topology_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          },
+          {
+            "name": "include_clients",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "false = nur AVM-Infrastruktur und Backbone-Verbindungen",
+              "default": true,
+              "title": "Include Clients"
+            },
+            "description": "false = nur AVM-Infrastruktur und Backbone-Verbindungen"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopologyRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/topology/snapshots": {
+      "get": {
+        "tags": [
+          "topology"
+        ],
+        "summary": "Snapshot-Historie",
+        "operationId": "list_snapshots_api_v1_networks__network_id__topology_snapshots_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SnapshotPageRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/topology/snapshots/{snapshot_id}": {
+      "get": {
+        "tags": [
+          "topology"
+        ],
+        "summary": "Historischer Snapshot",
+        "operationId": "get_snapshot_api_v1_networks__network_id__topology_snapshots__snapshot_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          },
+          {
+            "name": "snapshot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Snapshot Id"
+            }
+          },
+          {
+            "name": "include_clients",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "false = nur AVM-Infrastruktur und Backbone-Verbindungen",
+              "default": true,
+              "title": "Include Clients"
+            },
+            "description": "false = nur AVM-Infrastruktur und Backbone-Verbindungen"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopologyRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/health-scores": {
+      "post": {
+        "tags": [
+          "health-score"
+        ],
+        "summary": "Health-Score berechnen",
+        "description": "Bewertet den neuesten Topologie-Snapshot (oder `snapshot_id`). Mit `refresh=true` wird die Topologie vorher per TR-064 neu gelesen.",
+        "operationId": "compute_health_score_api_v1_networks__network_id__health_scores_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          },
+          {
+            "name": "refresh",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Topologie vorher neu auslesen",
+              "default": false,
+              "title": "Refresh"
+            },
+            "description": "Topologie vorher neu auslesen"
+          },
+          {
+            "name": "snapshot_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Snapshot Id"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthScoreRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "health-score"
+        ],
+        "summary": "Verlauf der Health-Scores",
+        "operationId": "list_health_scores_api_v1_networks__network_id__health_scores_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthScorePageRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/health-scores/latest": {
+      "get": {
+        "tags": [
+          "health-score"
+        ],
+        "summary": "Letzter Health-Score",
+        "operationId": "get_latest_health_score_api_v1_networks__network_id__health_scores_latest_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthScoreRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/health-scores/{score_id}": {
+      "get": {
+        "tags": [
+          "health-score"
+        ],
+        "summary": "Einzelner Health-Score",
+        "operationId": "get_health_score_api_v1_networks__network_id__health_scores__score_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          },
+          {
+            "name": "score_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Score Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthScoreRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/recommendations/refresh": {
+      "post": {
+        "tags": [
+          "recommendations"
+        ],
+        "summary": "Empfehlungen neu berechnen",
+        "description": "Berechnet den Health-Score des neuesten Snapshots (mit `refresh_topology=true` vorher neu ausgelesen) und gleicht die Empfehlungen ab: neue werden geöffnet, nicht mehr zutreffende automatisch geschlossen, verworfene bleiben verworfen.",
+        "operationId": "refresh_recommendations_api_v1_networks__network_id__recommendations_refresh_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          },
+          {
+            "name": "refresh_topology",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Refresh Topology"
+            }
+          },
+          {
+            "name": "include_closed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "auch erledigte/verworfene liefern",
+              "default": false,
+              "title": "Include Closed"
+            },
+            "description": "auch erledigte/verworfene liefern"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationRunRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/recommendations": {
+      "get": {
+        "tags": [
+          "recommendations"
+        ],
+        "summary": "Empfehlungen (Standard: offene), wichtigste zuerst",
+        "operationId": "list_recommendations_api_v1_networks__network_id__recommendations_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecommendationStatus"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter; mehrfach angebbar. Standard: open",
+              "title": "Status"
+            },
+            "description": "Filter; mehrfach angebbar. Standard: open"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecommendationRead"
+                  },
+                  "title": "Response List Recommendations Api V1 Networks  Network Id  Recommendations Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/recommendations/{recommendation_id}": {
+      "patch": {
+        "tags": [
+          "recommendations"
+        ],
+        "summary": "Status einer Empfehlung ändern (open, done, dismissed)",
+        "operationId": "update_recommendation_api_v1_networks__network_id__recommendations__recommendation_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          },
+          {
+            "name": "recommendation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Recommendation Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendationStatusUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/placement": {
+      "get": {
+        "tags": [
+          "recommendations"
+        ],
+        "summary": "Standortberatung für alle Repeater (neuester Snapshot)",
+        "operationId": "get_placement_api_v1_networks__network_id__placement_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlacementAdviceRead"
+                  },
+                  "title": "Response Get Placement Api V1 Networks  Network Id  Placement Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BandAssessmentRead": {
+        "properties": {
+          "band": {
+            "$ref": "#/components/schemas/WifiBand"
+          },
+          "signal_dbm": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signal Dbm"
+          },
+          "rate_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Ratio"
+          },
+          "avm_hint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlacementHint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/PlacementVerdict"
+          }
+        },
+        "type": "object",
+        "required": [
+          "band",
+          "signal_dbm",
+          "rate_ratio",
+          "avm_hint",
+          "verdict"
+        ],
+        "title": "BandAssessmentRead"
+      },
+      "ComponentHealth": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "error"
+            ],
+            "title": "Status"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "ComponentHealth"
+      },
+      "DeviceAccessRequest": {
+        "properties": {
+          "ip_address": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Ip Address",
+            "examples": [
+              "192.168.178.1"
+            ]
+          },
+          "username": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username",
+            "description": "FRITZ!Box-Benutzer; leer = zuletzt angemeldeter Benutzer (FRITZ!OS ≥ 7.24)."
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "format": "password",
+            "title": "Password",
+            "writeOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ip_address",
+          "password"
+        ],
+        "title": "DeviceAccessRequest",
+        "description": "Adresse und Zugangsdaten eines FRITZ!-Geräts (TR-064)."
+      },
+      "DeviceRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "network_id": {
+            "type": "integer",
+            "title": "Network Id"
+          },
+          "mac": {
+            "type": "string",
+            "pattern": "^([0-9A-F]{2}:){5}[0-9A-F]{2}$",
+            "title": "Mac"
+          },
+          "ip_address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ip Address"
+          },
+          "hostname": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hostname"
+          },
+          "vendor": {
+            "type": "string",
+            "title": "Vendor"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "hardware_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hardware Version"
+          },
+          "firmware_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Firmware Version"
+          },
+          "serial_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serial Number"
+          },
+          "device_type": {
+            "$ref": "#/components/schemas/DeviceType"
+          },
+          "mesh_role": {
+            "$ref": "#/components/schemas/MeshRole"
+          },
+          "tr064_available": {
+            "type": "boolean",
+            "title": "Tr064 Available"
+          },
+          "first_seen": {
+            "type": "string",
+            "format": "date-time",
+            "title": "First Seen"
+          },
+          "last_seen": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Seen"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "network_id",
+          "mac",
+          "ip_address",
+          "hostname",
+          "vendor",
+          "model",
+          "hardware_version",
+          "firmware_version",
+          "serial_number",
+          "device_type",
+          "mesh_role",
+          "tr064_available",
+          "first_seen",
+          "last_seen"
+        ],
+        "title": "DeviceRead"
+      },
+      "DeviceType": {
+        "type": "string",
+        "enum": [
+          "router",
+          "repeater",
+          "powerline",
+          "unknown"
+        ],
+        "title": "DeviceType",
+        "description": "Physische Geräteklasse."
+      },
+      "DiscoveredDeviceRead": {
+        "properties": {
+          "ip_address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ip Address"
+          },
+          "mac": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mac"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "friendly_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Friendly Name"
+          },
+          "manufacturer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manufacturer"
+          },
+          "firmware_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Firmware Version"
+          },
+          "hardware_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hardware Version"
+          },
+          "serial_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serial Number"
+          },
+          "device_type": {
+            "$ref": "#/components/schemas/DeviceType"
+          },
+          "mesh_role": {
+            "$ref": "#/components/schemas/MeshRole"
+          },
+          "tr064_available": {
+            "type": "boolean",
+            "title": "Tr064 Available"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/DiscoverySource"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ip_address",
+          "mac",
+          "model",
+          "friendly_name",
+          "manufacturer",
+          "firmware_version",
+          "hardware_version",
+          "serial_number",
+          "device_type",
+          "mesh_role",
+          "tr064_available",
+          "sources"
+        ],
+        "title": "DiscoveredDeviceRead"
+      },
+      "DiscoveryResultRead": {
+        "properties": {
+          "scanned_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scanned At"
+          },
+          "duration_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration S"
+          },
+          "devices": {
+            "items": {
+              "$ref": "#/components/schemas/DiscoveredDeviceRead"
+            },
+            "type": "array",
+            "title": "Devices"
+          },
+          "interfaces": {
+            "items": {
+              "$ref": "#/components/schemas/NetworkInterfaceRead"
+            },
+            "type": "array",
+            "title": "Interfaces"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scanned_at",
+          "duration_s",
+          "devices",
+          "interfaces",
+          "warnings"
+        ],
+        "title": "DiscoveryResultRead"
+      },
+      "DiscoveryScanRequest": {
+        "properties": {
+          "port_probe": {
+            "$ref": "#/components/schemas/PortProbeMode",
+            "description": "TCP-Scan des Subnetzes: 'auto' nur wenn SSDP/DNS nichts finden.",
+            "default": "auto"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "DiscoveryScanRequest"
+      },
+      "DiscoverySource": {
+        "type": "string",
+        "enum": [
+          "ssdp",
+          "dns",
+          "port_probe",
+          "description",
+          "tr064",
+          "mesh_list",
+          "arp_cache"
+        ],
+        "title": "DiscoverySource",
+        "description": "Wie ein Gerät gefunden bzw. angereichert wurde."
+      },
+      "FindingRead": {
+        "properties": {
+          "severity": {
+            "$ref": "#/components/schemas/Severity"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "subject_uid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Uid"
+          },
+          "impact_points": {
+            "type": "number",
+            "title": "Impact Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "severity",
+          "code",
+          "message",
+          "subject_uid",
+          "impact_points"
+        ],
+        "title": "FindingRead"
+      },
+      "Grade": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F"
+        ],
+        "title": "Grade"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthCategory": {
+        "type": "string",
+        "enum": [
+          "signal",
+          "stability",
+          "channel",
+          "interference",
+          "load",
+          "roaming"
+        ],
+        "title": "HealthCategory"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status",
+            "description": "'ok', wenn alle Prüfungen erfolgreich sind, sonst 'degraded' (HTTP 503)."
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "uptime_s": {
+            "type": "number",
+            "title": "Uptime S"
+          },
+          "checks": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ComponentHealth"
+            },
+            "type": "object",
+            "title": "Checks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "uptime_s",
+          "checks"
+        ],
+        "title": "HealthResponse",
+        "description": "Liveness/Readiness. Bewusst ohne sensible Informationen, da ohne Token abrufbar."
+      },
+      "HealthScorePageRead": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/HealthScoreSummaryRead"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "HealthScorePageRead"
+      },
+      "HealthScoreRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "network_id": {
+            "type": "integer",
+            "title": "Network Id"
+          },
+          "snapshot_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Id"
+          },
+          "computed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Computed At"
+          },
+          "total": {
+            "type": "number",
+            "title": "Total",
+            "description": "Gesamtpunktzahl 0–100"
+          },
+          "grade": {
+            "$ref": "#/components/schemas/Grade",
+            "description": "A ≥ 90, B ≥ 75, C ≥ 60, D ≥ 40, F < 40"
+          },
+          "coverage": {
+            "type": "number",
+            "title": "Coverage"
+          },
+          "algorithm_version": {
+            "type": "string",
+            "title": "Algorithm Version"
+          },
+          "weights_name": {
+            "type": "string",
+            "title": "Weights Name"
+          },
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/ScoreComponentRead"
+            },
+            "type": "array",
+            "title": "Components"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/FindingRead"
+            },
+            "type": "array",
+            "title": "Findings",
+            "description": "Alle Befunde, schwerwiegendste zuerst"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "network_id",
+          "snapshot_id",
+          "computed_at",
+          "total",
+          "grade",
+          "coverage",
+          "algorithm_version",
+          "weights_name",
+          "components",
+          "findings"
+        ],
+        "title": "HealthScoreRead"
+      },
+      "HealthScoreSummaryRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "snapshot_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Id"
+          },
+          "computed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Computed At"
+          },
+          "total": {
+            "type": "number",
+            "title": "Total"
+          },
+          "grade": {
+            "$ref": "#/components/schemas/Grade"
+          },
+          "category_scores": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/HealthCategory"
+            },
+            "type": "object",
+            "title": "Category Scores"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "snapshot_id",
+          "computed_at",
+          "total",
+          "grade",
+          "category_scores"
+        ],
+        "title": "HealthScoreSummaryRead"
+      },
+      "JobError": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "JobError"
+      },
+      "JobRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "const": "discovery",
+            "title": "Kind"
+          },
+          "state": {
+            "$ref": "#/components/schemas/JobState"
+          },
+          "progress": {
+            "type": "number",
+            "title": "Progress"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryResultRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "state",
+          "progress",
+          "message",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "error",
+          "result"
+        ],
+        "title": "JobRead"
+      },
+      "JobState": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "running",
+          "succeeded",
+          "failed"
+        ],
+        "title": "JobState"
+      },
+      "Medium": {
+        "type": "string",
+        "enum": [
+          "lan",
+          "wlan",
+          "plc",
+          "unknown"
+        ],
+        "title": "Medium"
+      },
+      "MeshNetworkRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "master_mac": {
+            "type": "string",
+            "pattern": "^([0-9A-F]{2}:){5}[0-9A-F]{2}$",
+            "title": "Master Mac"
+          },
+          "has_credentials": {
+            "type": "boolean",
+            "title": "Has Credentials",
+            "description": "True, wenn Zugangsdaten hinterlegt sind."
+          },
+          "tls_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tls Fingerprint"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "master_mac",
+          "has_credentials",
+          "tls_fingerprint",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "MeshNetworkRead"
+      },
+      "MeshRole": {
+        "type": "string",
+        "enum": [
+          "master",
+          "repeater",
+          "none",
+          "unknown"
+        ],
+        "title": "MeshRole",
+        "description": "Rolle eines Geräts im FRITZ!-Mesh."
+      },
+      "NetworkDetailRead": {
+        "properties": {
+          "network": {
+            "$ref": "#/components/schemas/MeshNetworkRead"
+          },
+          "devices": {
+            "items": {
+              "$ref": "#/components/schemas/DeviceRead"
+            },
+            "type": "array",
+            "title": "Devices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "network",
+          "devices"
+        ],
+        "title": "NetworkDetailRead"
+      },
+      "NetworkInterfaceRead": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "network": {
+            "type": "string",
+            "title": "Network"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "address",
+          "network"
+        ],
+        "title": "NetworkInterfaceRead"
+      },
+      "NodeKind": {
+        "type": "string",
+        "enum": [
+          "mesh_master",
+          "mesh_repeater",
+          "avm_router",
+          "repeater",
+          "powerline",
+          "client"
+        ],
+        "title": "NodeKind",
+        "description": "Rolle eines Knotens in der Topologie (Phase-4-Klassifikation)."
+      },
+      "PlacementAdviceRead": {
+        "properties": {
+          "node_uid": {
+            "type": "string",
+            "title": "Node Uid"
+          },
+          "node_label": {
+            "type": "string",
+            "title": "Node Label"
+          },
+          "parent_uid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Uid"
+          },
+          "parent_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Label"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/PlacementVerdict"
+          },
+          "distance_factor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Factor",
+            "description": "Geschätzter Entfernungsfaktor zum übergeordneten Gerät (0,4 = auf 40 %)"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "bands": {
+            "items": {
+              "$ref": "#/components/schemas/BandAssessmentRead"
+            },
+            "type": "array",
+            "title": "Bands"
+          }
+        },
+        "type": "object",
+        "required": [
+          "node_uid",
+          "node_label",
+          "parent_uid",
+          "parent_label",
+          "verdict",
+          "distance_factor",
+          "explanation",
+          "bands"
+        ],
+        "title": "PlacementAdviceRead"
+      },
+      "PlacementHint": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "too_far",
+          "too_close"
+        ],
+        "title": "PlacementHint",
+        "description": "Standortbewertung, die AVM selbst je Repeater-Uplink meldet (``client_position``)."
+      },
+      "PlacementVerdict": {
+        "type": "string",
+        "enum": [
+          "keep",
+          "move_closer",
+          "move_away",
+          "use_wired",
+          "wired"
+        ],
+        "title": "PlacementVerdict"
+      },
+      "PortProbeMode": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "title": "PortProbeMode"
+      },
+      "Priority": {
+        "type": "string",
+        "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low",
+          "info"
+        ],
+        "title": "Priority"
+      },
+      "RecommendationRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RecommendationStatus"
+          },
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/Priority"
+          },
+          "category": {
+            "$ref": "#/components/schemas/HealthCategory"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Actions"
+          },
+          "subject_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Key"
+          },
+          "subject_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Label"
+          },
+          "expected_gain_points": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Gain Points",
+            "description": "Geschätzte Verbesserung des Health-Scores in Punkten (Simulation)"
+          },
+          "evidence": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Evidence"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "rule_id",
+          "priority",
+          "category",
+          "title",
+          "description",
+          "actions",
+          "subject_key",
+          "subject_label",
+          "expected_gain_points",
+          "evidence",
+          "created_at",
+          "updated_at",
+          "resolved_at"
+        ],
+        "title": "RecommendationRead"
+      },
+      "RecommendationRunRead": {
+        "properties": {
+          "health": {
+            "$ref": "#/components/schemas/HealthScoreSummaryRead"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/RecommendationRead"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "health",
+          "recommendations"
+        ],
+        "title": "RecommendationRunRead"
+      },
+      "RecommendationStatus": {
+        "type": "string",
+        "enum": [
+          "open",
+          "done",
+          "dismissed",
+          "resolved"
+        ],
+        "title": "RecommendationStatus"
+      },
+      "RecommendationStatusUpdate": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/RecommendationStatus",
+            "description": "open, done oder dismissed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "RecommendationStatusUpdate"
+      },
+      "RegisterNetworkRequest": {
+        "properties": {
+          "ip_address": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Ip Address",
+            "examples": [
+              "192.168.178.1"
+            ]
+          },
+          "username": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username",
+            "description": "FRITZ!Box-Benutzer; leer = zuletzt angemeldeter Benutzer (FRITZ!OS ≥ 7.24)."
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "format": "password",
+            "title": "Password",
+            "writeOnly": true
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ip_address",
+          "password"
+        ],
+        "title": "RegisterNetworkRequest"
+      },
+      "ScoreComponentRead": {
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/HealthCategory"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score",
+            "description": "0–100; null = keine Daten für diese Kategorie"
+          },
+          "weight": {
+            "type": "number",
+            "title": "Weight"
+          },
+          "coverage": {
+            "type": "number",
+            "title": "Coverage",
+            "description": "Datenabdeckung 0–1"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/FindingRead"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "metrics": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Metrics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "score",
+          "weight",
+          "coverage",
+          "explanation",
+          "findings",
+          "metrics"
+        ],
+        "title": "ScoreComponentRead"
+      },
+      "Severity": {
+        "type": "string",
+        "enum": [
+          "info",
+          "warning",
+          "critical"
+        ],
+        "title": "Severity"
+      },
+      "SnapshotPageRead": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SnapshotSummaryRead"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "SnapshotPageRead"
+      },
+      "SnapshotSummaryRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Captured At"
+          },
+          "structure_hash": {
+            "type": "string",
+            "title": "Structure Hash"
+          },
+          "mesh_available": {
+            "type": "boolean",
+            "title": "Mesh Available"
+          },
+          "node_count": {
+            "type": "integer",
+            "title": "Node Count"
+          },
+          "infrastructure_count": {
+            "type": "integer",
+            "title": "Infrastructure Count"
+          },
+          "link_count": {
+            "type": "integer",
+            "title": "Link Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "captured_at",
+          "structure_hash",
+          "mesh_available",
+          "node_count",
+          "infrastructure_count",
+          "link_count"
+        ],
+        "title": "SnapshotSummaryRead"
+      },
+      "SystemInfoResponse": {
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "title": "App Name"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          },
+          "python_version": {
+            "type": "string",
+            "title": "Python Version"
+          },
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "data_dir": {
+            "type": "string",
+            "title": "Data Dir"
+          },
+          "database_backend": {
+            "type": "string",
+            "title": "Database Backend"
+          },
+          "schema_revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Revision"
+          },
+          "schema_head": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Head"
+          }
+        },
+        "type": "object",
+        "required": [
+          "app_name",
+          "version",
+          "environment",
+          "python_version",
+          "platform",
+          "data_dir",
+          "database_backend",
+          "schema_revision",
+          "schema_head"
+        ],
+        "title": "SystemInfoResponse"
+      },
+      "TopologyLinkRead": {
+        "properties": {
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "source_uid": {
+            "type": "string",
+            "title": "Source Uid",
+            "description": "Master-näherer Knoten"
+          },
+          "target_uid": {
+            "type": "string",
+            "title": "Target Uid"
+          },
+          "medium": {
+            "$ref": "#/components/schemas/Medium"
+          },
+          "band": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WifiBand"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rate_rx_mbps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Rx Mbps"
+          },
+          "rate_tx_mbps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Tx Mbps"
+          },
+          "max_rate_rx_mbps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Rate Rx Mbps"
+          },
+          "max_rate_tx_mbps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Rate Tx Mbps"
+          },
+          "rate_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Ratio",
+            "description": "Aktuelle/maximale Rate (0…1)"
+          },
+          "signal_dbm": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signal Dbm"
+          },
+          "is_backhaul": {
+            "type": "boolean",
+            "title": "Is Backhaul"
+          },
+          "is_uplink": {
+            "type": "boolean",
+            "title": "Is Uplink"
+          },
+          "placement_hint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlacementHint"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "AVM-Standortbewertung des Repeater-Uplinks: ok, too_far, too_close"
+          },
+          "availability_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Availability Pct",
+            "description": "Verfügbarkeit der Verbindung in Prozent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uid",
+          "source_uid",
+          "target_uid",
+          "medium",
+          "band",
+          "rate_rx_mbps",
+          "rate_tx_mbps",
+          "max_rate_rx_mbps",
+          "max_rate_tx_mbps",
+          "rate_ratio",
+          "signal_dbm",
+          "is_backhaul",
+          "is_uplink",
+          "placement_hint",
+          "availability_pct"
+        ],
+        "title": "TopologyLinkRead"
+      },
+      "TopologyNodeRead": {
+        "properties": {
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "mac": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mac"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "firmware_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Firmware Version"
+          },
+          "ip_address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ip Address"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/NodeKind"
+          },
+          "device_type": {
+            "$ref": "#/components/schemas/DeviceType"
+          },
+          "mesh_role": {
+            "$ref": "#/components/schemas/MeshRole"
+          },
+          "is_meshed": {
+            "type": "boolean",
+            "title": "Is Meshed"
+          },
+          "parent_uid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Uid",
+            "description": "Elternknoten Richtung Mesh Master"
+          },
+          "hops": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hops",
+            "description": "Verbindungen bis zum Master; null = nicht erreichbar"
+          },
+          "uplink_uid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uplink Uid"
+          },
+          "supports_5ghz": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supports 5Ghz",
+            "description": "Für Geräte: 5-GHz-fähig (null = unbekannt)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uid",
+          "mac",
+          "name",
+          "model",
+          "firmware_version",
+          "ip_address",
+          "kind",
+          "device_type",
+          "mesh_role",
+          "is_meshed",
+          "parent_uid",
+          "hops",
+          "uplink_uid",
+          "supports_5ghz"
+        ],
+        "title": "TopologyNodeRead"
+      },
+      "TopologyRead": {
+        "properties": {
+          "snapshot_id": {
+            "type": "integer",
+            "title": "Snapshot Id"
+          },
+          "network_id": {
+            "type": "integer",
+            "title": "Network Id"
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Captured At"
+          },
+          "structure_hash": {
+            "type": "string",
+            "title": "Structure Hash"
+          },
+          "mesh_available": {
+            "type": "boolean",
+            "title": "Mesh Available",
+            "description": "false = Gerät lieferte keine Mesh-Liste"
+          },
+          "root_uid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Root Uid"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/TopologyStatsRead"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/TopologyNodeRead"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/TopologyLinkRead"
+            },
+            "type": "array",
+            "title": "Links"
+          }
+        },
+        "type": "object",
+        "required": [
+          "snapshot_id",
+          "network_id",
+          "captured_at",
+          "structure_hash",
+          "mesh_available",
+          "root_uid",
+          "stats",
+          "nodes",
+          "links"
+        ],
+        "title": "TopologyRead"
+      },
+      "TopologyStatsRead": {
+        "properties": {
+          "nodes_by_kind": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/NodeKind"
+            },
+            "type": "object",
+            "title": "Nodes By Kind"
+          },
+          "infrastructure_count": {
+            "type": "integer",
+            "title": "Infrastructure Count"
+          },
+          "client_count": {
+            "type": "integer",
+            "title": "Client Count"
+          },
+          "max_hops": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Hops"
+          },
+          "unreachable_count": {
+            "type": "integer",
+            "title": "Unreachable Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nodes_by_kind",
+          "infrastructure_count",
+          "client_count",
+          "max_hops",
+          "unreachable_count"
+        ],
+        "title": "TopologyStatsRead"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WifiBand": {
+        "type": "string",
+        "enum": [
+          "2.4GHz",
+          "5GHz",
+          "6GHz"
+        ],
+        "title": "WifiBand"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "description": "Sitzungstoken der Desktop-Shell",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
