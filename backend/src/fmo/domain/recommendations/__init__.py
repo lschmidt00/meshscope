@@ -1,0 +1,1 @@
+"""Regelbasierte Optimierungsempfehlungen (reine Fachlogik)."""

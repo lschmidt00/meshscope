@@ -8,7 +8,7 @@ Phase 2: ``MeshNetwork``, ``Device``, ``Measurement``.
 Phase 4: ``TopologySnapshot``, ``SnapshotNode``, ``MeshLinkRow`` (Tabelle ``mesh_link``,
 inkl. AVM-Standortbewertung ``placement_hint``).
 Phase 5: ``SnapshotRadio``, ``HealthScoreRow``, ``HealthScoreComponentRow``.
-Weitere Tabellen (Empfehlungen, Berichte, …) folgen in späteren Phasen.
+Phase 8: ``RecommendationRow``.
 """
 
 from __future__ import annotations
@@ -47,6 +47,8 @@ from fmo.domain.models import (
     MeshRole,
     NodeKind,
     PlacementHint,
+    Priority,
+    RecommendationStatus,
     WifiBand,
 )
 from fmo.infrastructure.persistence.types import UTCDateTime, utcnow
@@ -429,3 +431,39 @@ class HealthScoreComponentRow(Base):
     metrics_json: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
 
     health_score: Mapped[HealthScoreRow] = relationship(back_populates="components")
+
+
+class RecommendationRow(Base):
+    """Optimierungsempfehlung mit Statusverlauf (Tabelle ``recommendation``)."""
+
+    __tablename__ = "recommendation"
+    __table_args__ = (UniqueConstraint("network_id", "fingerprint"),)
+
+    id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
+    network_id: Mapped[int] = mapped_column(
+        ForeignKey("mesh_network.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    health_score_id: Mapped[int | None] = mapped_column(
+        ForeignKey("health_score.id", ondelete="SET NULL")
+    )
+    fingerprint: Mapped[str] = mapped_column(String(160), nullable=False)
+    rule_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    priority: Mapped[Priority] = mapped_column(
+        _str_enum(Priority, "recommendation_priority"), nullable=False
+    )
+    category: Mapped[HealthCategory] = mapped_column(
+        _str_enum(HealthCategory, "recommendation_category"), nullable=False
+    )
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    actions_json: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    subject_key: Mapped[str | None] = mapped_column(String(64))
+    subject_label: Mapped[str | None] = mapped_column(String(255))
+    expected_gain_points: Mapped[float | None] = mapped_column(Float)
+    evidence_json: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    status: Mapped[RecommendationStatus] = mapped_column(
+        _str_enum(RecommendationStatus, "recommendation_status"), nullable=False
+    )
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False, default=utcnow)
+    resolved_at: Mapped[datetime | None] = mapped_column(UTCDateTime())

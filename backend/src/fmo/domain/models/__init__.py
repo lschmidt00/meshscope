@@ -22,6 +22,14 @@ from fmo.domain.models.health import (
 )
 from fmo.domain.models.mac import MacAddress
 from fmo.domain.models.measurement import MeasurementResolution, MeasurementSubject
+from fmo.domain.models.recommendation import (
+    BandAssessment,
+    PlacementAdvice,
+    PlacementVerdict,
+    Priority,
+    Recommendation,
+    RecommendationStatus,
+)
 from fmo.domain.models.topology import (
     Medium,
     MeshObservation,
@@ -39,6 +47,7 @@ from fmo.domain.models.topology import (
 
 __all__ = [
     "ALGORITHM_VERSION",
+    "BandAssessment",
     "Credentials",
     "DeviceDescription",
     "DeviceType",
@@ -60,7 +69,12 @@ __all__ = [
     "ObservedInterface",
     "ObservedLink",
     "ObservedNode",
+    "PlacementAdvice",
     "PlacementHint",
+    "PlacementVerdict",
+    "Priority",
+    "Recommendation",
+    "RecommendationStatus",
     "ScoreComponent",
     "ScoringWeights",
     "Severity",

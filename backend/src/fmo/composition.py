@@ -31,8 +31,14 @@ from fmo.application.use_cases.networks import (
     RefreshNetworkDevices,
     RegisterNetwork,
 )
+from fmo.application.use_cases.recommendations import (
+    GenerateRecommendations,
+    PlacementQueries,
+    RecommendationQueries,
+)
 from fmo.application.use_cases.topology import RefreshTopology, TopologyQueries
 from fmo.core.config import Settings
+from fmo.domain.recommendations.engine import RecommendationEngine
 from fmo.domain.scoring.scorer import HealthScorer
 from fmo.infrastructure.clock import SystemClock
 from fmo.infrastructure.discovery.arp_cache import SystemMacLookup
@@ -101,6 +107,9 @@ class Services:
     topology: TopologyQueries
     compute_health: ComputeHealthScore
     health: HealthQueries
+    generate_recommendations: GenerateRecommendations
+    recommendations: RecommendationQueries
+    placement: PlacementQueries
 
     @classmethod
     def build(cls, settings: Settings, database: Database, adapters: Adapters) -> Services:
@@ -113,6 +122,13 @@ class Services:
             uow_factory=uow_factory,
             credentials=adapters.credentials,
             clock=adapters.clock,
+        )
+        scorer = HealthScorer()
+        compute_health = ComputeHealthScore(
+            uow_factory=uow_factory,
+            clock=adapters.clock,
+            scorer=scorer,
+            refresh=refresh_topology,
         )
         return cls(
             clock=adapters.clock,
@@ -142,13 +158,16 @@ class Services:
             networks=NetworkQueries(uow_factory=uow_factory, credentials=adapters.credentials),
             refresh_topology=refresh_topology,
             topology=TopologyQueries(uow_factory=uow_factory),
-            compute_health=ComputeHealthScore(
+            compute_health=compute_health,
+            health=HealthQueries(uow_factory=uow_factory),
+            generate_recommendations=GenerateRecommendations(
+                compute_health=compute_health,
                 uow_factory=uow_factory,
                 clock=adapters.clock,
-                scorer=HealthScorer(),
-                refresh=refresh_topology,
+                engine=RecommendationEngine(scorer=scorer),
             ),
-            health=HealthQueries(uow_factory=uow_factory),
+            recommendations=RecommendationQueries(uow_factory=uow_factory, clock=adapters.clock),
+            placement=PlacementQueries(uow_factory=uow_factory),
         )
 
 

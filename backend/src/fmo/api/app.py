@@ -21,6 +21,7 @@ from fmo.api.routers import (
     health_scores,
     jobs,
     networks,
+    recommendations,
     system,
     topology,
 )
@@ -109,6 +110,7 @@ def create_app(
     protected.include_router(networks.router)
     protected.include_router(topology.router)
     protected.include_router(health_scores.router)
+    protected.include_router(recommendations.router)
 
     app.include_router(public)
     app.include_router(protected)

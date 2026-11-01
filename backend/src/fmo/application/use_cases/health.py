@@ -13,7 +13,7 @@ from fmo.application.ports.repositories import SnapshotSummary, StoredHealthScor
 from fmo.application.use_cases.networks import UnitOfWorkFactory, require_network
 from fmo.application.use_cases.topology import RefreshTopology
 from fmo.core.errors import NotFoundError
-from fmo.domain.models import HealthHistory
+from fmo.domain.models import HealthHistory, Topology
 from fmo.domain.scoring.scorer import HealthScorer
 
 logger = logging.getLogger(__name__)
@@ -37,6 +37,13 @@ def history_from_summaries(
     )
 
 
+@dataclass(frozen=True, slots=True)
+class HealthEvaluation:
+    stored: StoredHealthScore
+    topology: Topology
+    history: HealthHistory
+
+
 class ComputeHealthScore:
     def __init__(
         self,
@@ -58,6 +65,12 @@ class ComputeHealthScore:
 
         Mit ``refresh=True`` wird die Topologie vorher neu gelesen.
         """
+        return self.evaluate(network_id, snapshot_id=snapshot_id, refresh=refresh).stored
+
+    def evaluate(
+        self, network_id: int, *, snapshot_id: int | None = None, refresh: bool = False
+    ) -> HealthEvaluation:
+        """Wie ``execute``, liefert zusätzlich die bewertete Topologie und den Verlauf."""
         if refresh:
             snapshot_id = self._refresh.execute(network_id).summary.id
         with self._uow_factory() as uow:
@@ -76,14 +89,15 @@ class ComputeHealthScore:
             summaries = uow.topology.summaries_between(
                 network_id, captured - timedelta(hours=HISTORY_WINDOW_HOURS), captured
             )
-        score = self._scorer.score(snapshot.topology, history_from_summaries(summaries))
+        history = history_from_summaries(summaries)
+        score = self._scorer.score(snapshot.topology, history)
         with self._uow_factory() as uow:
             stored = uow.health.save(network_id, snapshot.summary.id, score, self._clock.now())
         logger.info(
             "Health-Score berechnet",
             extra={"network_id": network_id, "total": score.total, "grade": score.grade.value},
         )
-        return stored
+        return HealthEvaluation(stored=stored, topology=snapshot.topology, history=history)
 
 
 @dataclass(frozen=True, slots=True)

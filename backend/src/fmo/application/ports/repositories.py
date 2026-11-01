@@ -14,6 +14,8 @@ from fmo.domain.models import (
     HealthScore,
     MacAddress,
     MeshRole,
+    Recommendation,
+    RecommendationStatus,
     Topology,
 )
 
@@ -145,6 +147,45 @@ class HealthRepositoryPort(Protocol):
     def count(self, network_id: int) -> int: ...
 
 
+@dataclass(frozen=True, slots=True)
+class StoredRecommendation:
+    id: int
+    network_id: int
+    status: RecommendationStatus
+    recommendation: Recommendation
+    created_at: datetime
+    updated_at: datetime
+    resolved_at: datetime | None
+
+
+class RecommendationRepositoryPort(Protocol):
+    def sync(
+        self,
+        network_id: int,
+        health_score_id: int | None,
+        recommendations: Sequence[Recommendation],
+        now: datetime,
+    ) -> list[StoredRecommendation]:
+        """Gleicht neue Empfehlungen mit den gespeicherten ab.
+
+        * neu → ``open``
+        * erneut aufgetreten: Inhalt aktualisieren; ``done``/``resolved`` → ``open``,
+          ``dismissed`` bleibt ``dismissed``
+        * offene, die nicht mehr auftreten → ``resolved``
+        """
+        ...
+
+    def list(
+        self, network_id: int, statuses: Sequence[RecommendationStatus] | None = None
+    ) -> list[StoredRecommendation]: ...
+
+    def get(self, network_id: int, recommendation_id: int) -> StoredRecommendation | None: ...
+
+    def set_status(
+        self, network_id: int, recommendation_id: int, status: RecommendationStatus, now: datetime
+    ) -> StoredRecommendation | None: ...
+
+
 class UnitOfWorkPort(Protocol):
     """Transaktionsklammer: alle Änderungen innerhalb von ``with`` werden gemeinsam
     übernommen oder verworfen."""
@@ -157,6 +198,9 @@ class UnitOfWorkPort(Protocol):
 
     @property
     def health(self) -> HealthRepositoryPort: ...
+
+    @property
+    def recommendations(self) -> RecommendationRepositoryPort: ...
 
     def __enter__(self) -> Self: ...
 

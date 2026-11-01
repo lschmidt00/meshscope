@@ -11,6 +11,7 @@ Beispiele::
     fmo-discover --ip 192.168.178.1 --user fmo --topology            # Mesh-Baum
     fmo-discover --ip 192.168.178.1 --user fmo --export-mesh m.json  # anonymisierter Export
     fmo-discover --ip 192.168.178.1 --user fmo --health              # Health-Score
+    fmo-discover --ip 192.168.178.1 --user fmo --recommendations     # Empfehlungen
 """
 
 from __future__ import annotations
@@ -45,13 +46,19 @@ from fmo.domain.models import (
     HealthScore,
     Medium,
     NodeKind,
+    PlacementAdvice,
     PlacementHint,
+    PlacementVerdict,
+    Priority,
+    Recommendation,
     Severity,
     Topology,
     TopologyLink,
     TopologyNode,
     parse_lan_address,
 )
+from fmo.domain.placement.advisor import advise
+from fmo.domain.recommendations.engine import RecommendationEngine
 from fmo.domain.scoring.scorer import HealthScorer
 from fmo.infrastructure.fritz.anonymize import anonymize_mesh_list
 
@@ -96,6 +103,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--health", action="store_true", help="Health-Score des Mesh berechnen (mit --ip)"
+    )
+    parser.add_argument(
+        "--recommendations",
+        action="store_true",
+        help="Optimierungsempfehlungen und Standortberatung (mit --ip)",
     )
     parser.add_argument(
         "--export-mesh",
@@ -299,8 +311,11 @@ def main(
     effective_adapters = adapters or Adapters.production(effective_settings)
     prompt = password_prompt or getpass.getpass
 
-    if (args.topology or args.export_mesh or args.health) and not args.ip:
-        print("Fehler: --topology, --health und --export-mesh erfordern --ip.", file=sys.stderr)
+    if (args.topology or args.export_mesh or args.health or args.recommendations) and not args.ip:
+        print(
+            "Fehler: --topology, --health, --recommendations und --export-mesh erfordern --ip.",
+            file=sys.stderr,
+        )
         return EXIT_USAGE
 
     try:
@@ -332,6 +347,8 @@ IpAction = Callable[[Adapters, argparse.Namespace, Credentials, TextIO], int]
 def _ip_action(args: argparse.Namespace) -> IpAction | None:
     if args.export_mesh:
         return _export_mesh
+    if args.recommendations:
+        return _show_recommendations
     if args.health:
         return _show_health
     if args.topology:
@@ -454,6 +471,90 @@ def _show_health(
             "\nHinweis: Ohne Verlauf wird die Stabilität nur aus der aktuellen Momentaufnahme "
             "bewertet.\n"
         )
+    return EXIT_OK
+
+
+_PRIORITY_LABELS = {
+    Priority.CRITICAL: "KRITISCH",
+    Priority.HIGH: "HOCH",
+    Priority.MEDIUM: "MITTEL",
+    Priority.LOW: "NIEDRIG",
+    Priority.INFO: "HINWEIS",
+}
+_VERDICT_LABELS = {
+    PlacementVerdict.KEEP: "Standort beibehalten",
+    PlacementVerdict.MOVE_CLOSER: "näher heran",
+    PlacementVerdict.MOVE_AWAY: "weiter weg",
+    PlacementVerdict.USE_WIRED: "per Kabel/Powerline anbinden",
+    PlacementVerdict.WIRED: "kabelgebunden",
+}
+
+
+def format_recommendations(
+    score: HealthScore,
+    recommendations: Sequence[Recommendation],
+    placement: Sequence[PlacementAdvice],
+) -> str:
+    lines = [f"Health-Score: {score.total:.1f} / 100 (Note {score.grade.value})", ""]
+    if placement:
+        lines.append("Standortberatung:")
+        for advice in placement:
+            lines.append(f"  • {advice.node_label}: {_VERDICT_LABELS[advice.verdict]}")
+            lines.append(f"    {advice.explanation}")
+        lines.append("")
+    if not recommendations:
+        lines.append("Keine Empfehlungen – das Mesh ist gut eingerichtet.")
+        return "\n".join(lines)
+    lines.append(f"Empfehlungen ({len(recommendations)}), wichtigste zuerst:")
+    for index, rec in enumerate(recommendations, start=1):
+        gain = (
+            f"  (+{rec.expected_gain_points:.1f} Punkte geschätzt)"
+            if rec.expected_gain_points
+            else ""
+        )
+        lines.append("")
+        lines.append(f"{index}. [{_PRIORITY_LABELS[rec.priority]}] {rec.title}{gain}")
+        lines.append(f"   {rec.description}")
+        lines.extend(f"   → {action}" for action in rec.actions)
+    return "\n".join(lines)
+
+
+def _show_recommendations(
+    adapters: Adapters, args: argparse.Namespace, credentials: Credentials, out: TextIO
+) -> int:
+    reading = adapters.topology.read_topology(parse_lan_address(args.ip), credentials)
+    topology = topology_from_reading(reading, root_mac=None)
+    scorer = HealthScorer()
+    score = scorer.score(topology)
+    recommendations = RecommendationEngine(scorer=scorer).recommend(topology, score)
+    placement = advise(topology)
+    if args.json:
+        payload = {
+            "health": health_to_json(score),
+            "placement": [
+                {
+                    "device": a.node_label,
+                    "verdict": a.verdict.value,
+                    "distance_factor": a.distance_factor,
+                    "explanation": a.explanation,
+                }
+                for a in placement
+            ],
+            "recommendations": [
+                {
+                    "rule_id": r.rule_id,
+                    "priority": r.priority.value,
+                    "title": r.title,
+                    "description": r.description,
+                    "actions": list(r.actions),
+                    "expected_gain_points": r.expected_gain_points,
+                }
+                for r in recommendations
+            ],
+        }
+        out.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+    else:
+        out.write(format_recommendations(score, recommendations, placement) + "\n")
     return EXIT_OK
 
 

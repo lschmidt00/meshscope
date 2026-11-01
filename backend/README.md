@@ -22,6 +22,7 @@ uv pip install -e ".[dev]"
 | Geräte im Netz suchen (CLI) | `uv run fmo-discover` · `uv run fmo-discover --ip 192.168.178.1 --user fmo` |
 | Mesh-Baum / anonymer Export | `uv run fmo-discover --ip … --user … --topology` · `… --export-mesh mesh.json` |
 | Health-Score | `uv run fmo-discover --ip … --user … --health` |
+| Empfehlungen | `uv run fmo-discover --ip … --user … --recommendations` |
 | Neue Migration | `uv run alembic revision --autogenerate -m "beschreibung"` |
 
 Beim Start schreibt der Server **eine** JSON-Zeile nach stdout (Handshake für Tauri), z. B.
@@ -68,7 +69,9 @@ src/fmo/
 │   ├── models/              Value Objects/Entitäten (MacAddress, DiscoveredDevice, Credentials, …)
 │   ├── discovery/           Reine Fachlogik: Gerätetyp, Mesh-Rolle, MAC aus UDN, Firmware
 │   ├── topology/            Klassifikation (Master/Repeater/Powerline …) und Graphaufbau
-│   └── scoring/             Health-Score: sechs Teilbewertungen, Gewichtung, Befunde
+│   ├── scoring/             Health-Score: sechs Teilbewertungen, Gewichtung, Befunde
+│   ├── placement/           Standortberatung je Repeater (relativ, Log-Distanz-Modell)
+│   └── recommendations/     17 Regeln, Nutzen-Simulation, Engine
 ├── application/
 │   ├── ports/               Protocols: Discovery, TR-064, Credentials, Repositories, Clock
 │   ├── use_cases/           DiscoverDevices, InspectDevice, RegisterNetwork, Refresh…, Queries
@@ -102,9 +105,12 @@ src/fmo/
 | POST | `/api/v1/networks/{id}/health-scores` | ja | Health-Score berechnen (`?refresh=true` liest die Topologie vorher neu) |
 | GET | `/api/v1/networks/{id}/health-scores/latest` | ja | Letzter Score mit sechs Teilbewertungen und Befunden |
 | GET | `/api/v1/networks/{id}/health-scores[/{sid}]` | ja | Score-Verlauf bzw. einzelner Score |
+| POST | `/api/v1/networks/{id}/recommendations/refresh` | ja | Empfehlungen neu berechnen und mit gespeichertem Stand abgleichen |
+| GET / PATCH | `/api/v1/networks/{id}/recommendations[/{rid}]` | ja | Empfehlungen abrufen bzw. als erledigt/verworfen markieren |
+| GET | `/api/v1/networks/{id}/placement` | ja | Standortberatung für alle Repeater |
 | GET | `/api/v1/openapi.json`, `/api/v1/docs` | nein | API-Schema / Swagger UI |
 
-Details: [Geräteerkennung](../docs/03-geraeteerkennung.md) · [Mesh-Topologie](../docs/04-mesh-topologie.md) · [Health-Score](../docs/05-health-score.md)
+Details: [Geräteerkennung](../docs/03-geraeteerkennung.md) · [Mesh-Topologie](../docs/04-mesh-topologie.md) · [Health-Score](../docs/05-health-score.md) · [Empfehlungen](../docs/06-empfehlungen.md)
 
 Fehler werden als [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457)
 (`application/problem+json`) mit stabilem `code` und `request_id` geliefert.
