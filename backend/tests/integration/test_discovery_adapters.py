@@ -16,6 +16,7 @@ import pytest
 from fmo.domain.models import NetworkInterface
 from fmo.infrastructure.discovery import arp_cache as arp_module
 from fmo.infrastructure.discovery import description as description_module
+from fmo.infrastructure.discovery import ssdp as ssdp_module
 from fmo.infrastructure.discovery.arp_cache import SystemMacLookup
 from fmo.infrastructure.discovery.description import HttpDescriptionFetcher
 from fmo.infrastructure.discovery.dns import AsyncHostResolver
@@ -147,6 +148,46 @@ def test_ssdp_collector_parses_and_limits() -> None:
     protocol.datagram_received(b"Unsinn", ("192.168.178.1", 1900))
     protocol.error_received(OSError("x"))
     assert len(sink) == 1
+
+
+class _StuckTransport:
+    """Transport, dessen ``close()`` wegen hängender Pakete nie abschließt."""
+
+    def __init__(self, protocol: _CollectorProtocol) -> None:
+        self.protocol = protocol
+        self.closed = False
+        self.aborted = False
+
+    def close(self) -> None:
+        self.closed = True
+
+    def abort(self) -> None:
+        self.aborted = True
+        asyncio.get_running_loop().call_soon(self.protocol.connection_lost, None)
+
+
+async def test_ssdp_close_aborts_stuck_transports(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(ssdp_module, "_CLOSE_TIMEOUT_S", 0.05)
+    protocol = _CollectorProtocol([])
+    transport = _StuckTransport(protocol)
+    await ssdp_module._close_all([transport], [protocol])  # type: ignore[list-item]
+    assert transport.closed
+    assert transport.aborted
+    assert protocol.closed.is_set()
+
+
+async def test_ssdp_close_waits_for_connection_lost() -> None:
+    protocol = _CollectorProtocol([])
+
+    class Closing(_StuckTransport):
+        def close(self) -> None:
+            super().close()
+            asyncio.get_running_loop().call_soon(self.protocol.connection_lost, None)
+
+    transport = Closing(protocol)
+    await ssdp_module._close_all([transport], [protocol])  # type: ignore[list-item]
+    assert protocol.closed.is_set()
+    assert not transport.aborted
 
 
 def test_interface_enumerator_runs_on_this_machine() -> None:

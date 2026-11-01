@@ -27,6 +27,7 @@ SEARCH_TARGETS: Final = (
     "upnp:rootdevice",
 )
 _SEND_REPEATS: Final = 2
+_CLOSE_TIMEOUT_S: Final = 1.0
 _MAX_RESPONSES: Final = 512
 
 
@@ -71,6 +72,10 @@ def parse_ssdp_response(data: bytes, sender: str) -> SsdpResponse | None:
 class _CollectorProtocol(asyncio.DatagramProtocol):
     def __init__(self, sink: list[SsdpResponse]) -> None:
         self._sink = sink
+        self.closed = asyncio.Event()
+
+    def connection_lost(self, exc: Exception | None) -> None:
+        self.closed.set()
 
     def datagram_received(self, data: bytes, addr: tuple[str | int, ...]) -> None:
         if len(self._sink) >= _MAX_RESPONSES:
@@ -95,6 +100,7 @@ class AsyncSsdpSearcher:
         loop = asyncio.get_running_loop()
         responses: list[SsdpResponse] = []
         transports: list[asyncio.DatagramTransport] = []
+        protocols: list[_CollectorProtocol] = []
         mx = max(1, min(int(timeout_s), 5))
         try:
             for interface in interfaces:
@@ -103,10 +109,11 @@ class AsyncSsdpSearcher:
                 except OSError as exc:
                     logger.warning("SSDP-Socket für %s nicht verfügbar: %s", interface.name, exc)
                     continue
-                transport, _ = await loop.create_datagram_endpoint(
+                transport, protocol = await loop.create_datagram_endpoint(
                     lambda: _CollectorProtocol(responses), sock=sock
                 )
                 transports.append(transport)
+                protocols.append(protocol)
             if not transports:
                 msg = "Auf keiner Schnittstelle konnte ein SSDP-Socket geöffnet werden."
                 raise OSError(msg)
@@ -118,8 +125,7 @@ class AsyncSsdpSearcher:
                     await asyncio.sleep(0.25)
             await asyncio.sleep(timeout_s)
         finally:
-            for transport in transports:
-                transport.close()
+            await _close_all(transports, protocols)
         return _deduplicate(responses)
 
     def _open_socket(self, interface: NetworkInterface) -> socket.socket:
@@ -135,6 +141,27 @@ class AsyncSsdpSearcher:
             sock.close()
             raise
         return sock
+
+
+async def _close_all(
+    transports: Sequence[asyncio.DatagramTransport], protocols: Sequence[_CollectorProtocol]
+) -> None:
+    """Schließt alle Sockets zuverlässig.
+
+    ``close()`` wartet, bis gepufferte Pakete gesendet sind, und gibt den Socket erst danach
+    frei. Unter Windows (Proactor-Ereignisschleife) können Multicast-Pakete hängen bleiben;
+    dann bliebe der Socket offen. Daher kurz warten und notfalls hart abbrechen.
+    """
+    for transport in transports:
+        transport.close()
+    pending = [p.closed.wait() for p in protocols]
+    try:
+        await asyncio.wait_for(asyncio.gather(*pending), _CLOSE_TIMEOUT_S)
+    except TimeoutError:
+        logger.debug("SSDP-Sockets schließen nicht rechtzeitig – breche ab")
+        for transport in transports:
+            transport.abort()
+        await asyncio.sleep(0)  # connection_lost ausführen lassen (gibt den Socket frei)
 
 
 def _deduplicate(responses: list[SsdpResponse]) -> list[SsdpResponse]:
