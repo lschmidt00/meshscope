@@ -1,0 +1,19 @@
+{
+ "enabled": false,
+ "interval_minutes": 15,
+ "running": false,
+ "last_run_started_at": "2026-10-31T12:30:00Z",
+ "last_run_finished_at": "2026-10-31T12:30:00Z",
+ "next_run_at": null,
+ "last_retention_at": null,
+ "results": [
+  {
+   "network_id": 1,
+   "network_name": "Heimnetz",
+   "finished_at": "2026-10-31T12:30:00Z",
+   "ok": true,
+   "message": "Messung erfolgreich",
+   "health_total": 85.0
+  }
+ ]
+}

@@ -132,6 +132,18 @@ class Settings(BaseSettings):
     )
     credential_service_name: str = "FritzMeshOptimizer"
 
+    # --- Automatische Messung & Aufbewahrung --------------------------------
+    monitoring_enabled: bool = Field(
+        default=True, description="Netzwerke periodisch messen (Verlauf, Stabilität)."
+    )
+    monitoring_interval_minutes: int = Field(default=15, ge=1, le=1440)
+    monitoring_initial_delay_s: float = Field(
+        default=30.0, ge=0, description="Wartezeit nach dem Start bis zur ersten Messung."
+    )
+    retention_raw_days: int = Field(default=7, ge=1, le=90)
+    retention_hourly_days: int = Field(default=365, ge=2, le=3650)
+    retention_snapshot_full_days: int = Field(default=2, ge=1, le=90)
+
     # --- Datenbank --------------------------------------------------------
     db_echo: bool = False
     db_busy_timeout_ms: int = Field(default=5000, ge=0)

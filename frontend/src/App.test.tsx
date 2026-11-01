@@ -3,7 +3,19 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { App } from "./App";
-import { devices, health, healthHistory, networkId, networks, placement, recommendations, topology } from "./test/fixtures";
+import {
+  catalog,
+  devices,
+  health,
+  healthHistory,
+  monitoringStatus,
+  networkId,
+  networks,
+  placement,
+  recommendations,
+  seriesHealth,
+  topology,
+} from "./test/fixtures";
 import { createFakeApi, renderWithProviders } from "./test/utils";
 
 const base = `/networks/${networkId}`;
@@ -17,6 +29,9 @@ function dashboardRoutes(overrides: Record<string, unknown> = {}) {
     [`GET ${base}/recommendations`]: recommendations,
     [`GET ${base}/placement`]: placement,
     [`GET ${base}/devices`]: devices,
+    [`GET ${base}/measurements/catalog`]: catalog,
+    [`GET ${base}/measurements`]: seriesHealth,
+    "GET /monitoring/status": monitoringStatus,
     ...overrides,
   };
 }
@@ -44,6 +59,7 @@ describe("App", () => {
     expect(within(table).getAllByRole("row").length).toBeGreaterThan(1);
     expect(await screen.findByTestId("topology-canvas", {}, { timeout: 3000 })).toBeInTheDocument();
     expect(screen.getByLabelText("Legende")).toHaveTextContent("Mesh Repeater");
+    expect(await screen.findByRole("combobox", { name: "Messwert" })).toBeInTheDocument();
   });
 
   it("bietet ohne Analyse den Start der ersten Analyse an", async () => {

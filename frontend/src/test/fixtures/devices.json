@@ -14,7 +14,7 @@
   "mesh_role": "master",
   "tr064_available": true,
   "first_seen": "2026-10-31T12:00:00Z",
-  "last_seen": "2026-10-31T12:00:00Z"
+  "last_seen": "2026-10-31T12:30:00Z"
  },
  {
   "id": 2,
@@ -31,7 +31,7 @@
   "mesh_role": "repeater",
   "tr064_available": false,
   "first_seen": "2026-10-31T12:00:00Z",
-  "last_seen": "2026-10-31T12:00:00Z"
+  "last_seen": "2026-10-31T12:30:00Z"
  },
  {
   "id": 3,
@@ -48,7 +48,7 @@
   "mesh_role": "repeater",
   "tr064_available": false,
   "first_seen": "2026-10-31T12:00:00Z",
-  "last_seen": "2026-10-31T12:00:00Z"
+  "last_seen": "2026-10-31T12:30:00Z"
  },
  {
   "id": 4,
@@ -65,6 +65,6 @@
   "mesh_role": "repeater",
   "tr064_available": false,
   "first_seen": "2026-10-31T12:00:00Z",
-  "last_seen": "2026-10-31T12:00:00Z"
+  "last_seen": "2026-10-31T12:30:00Z"
  }
 ]

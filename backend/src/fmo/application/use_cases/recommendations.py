@@ -12,6 +12,7 @@ from fmo.application.use_cases.health import ComputeHealthScore
 from fmo.application.use_cases.networks import UnitOfWorkFactory, require_network
 from fmo.core.errors import NotFoundError, ValidationError
 from fmo.domain.models import PlacementAdvice, RecommendationStatus
+from fmo.domain.monitoring.metrics import extract_measurements
 from fmo.domain.placement.advisor import advise
 from fmo.domain.recommendations.engine import RecommendationEngine
 
@@ -30,7 +31,11 @@ class RecommendationRun:
 
 
 class GenerateRecommendations:
-    """Bewertet das Netz neu und gleicht die Empfehlungen mit dem gespeicherten Stand ab."""
+    """Bewertet das Netz neu und gleicht die Empfehlungen mit dem gespeicherten Stand ab.
+
+    Mit ``refresh_topology=True`` ist das ein vollständiger Messlauf: Topologie lesen,
+    Health-Score, Empfehlungen und Messwerte speichern (manuell und durch den Scheduler).
+    """
 
     def __init__(
         self,
@@ -54,6 +59,12 @@ class GenerateRecommendations:
             stored = uow.recommendations.sync(
                 network_id, evaluation.stored.id, recommendations, self._clock.now()
             )
+            if refresh_topology:
+                # Nur frisch gelesene Daten werden als Messwerte gespeichert (keine Duplikate).
+                points = extract_measurements(
+                    evaluation.topology, evaluation.stored.score, evaluation.stored.computed_at
+                )
+                uow.measurements.add_many(network_id, points)
         logger.info(
             "Empfehlungen aktualisiert",
             extra={"network_id": network_id, "count": len(recommendations)},

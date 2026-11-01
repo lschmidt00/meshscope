@@ -13,11 +13,14 @@ from fmo.domain.models import (
     DiscoveredDevice,
     HealthScore,
     MacAddress,
+    MeasurementSubject,
     MeshRole,
     Recommendation,
     RecommendationStatus,
     Topology,
 )
+from fmo.domain.monitoring.metrics import MeasurementPoint
+from fmo.domain.monitoring.retention import HourlyAggregate, RawSample, ScoreRef, SnapshotRef
 
 
 @dataclass(frozen=True, slots=True)
@@ -121,6 +124,10 @@ class TopologyRepositoryPort(Protocol):
         """Älteste zuerst."""
         ...
 
+    def snapshot_refs(self, network_id: int, before: datetime) -> list[SnapshotRef]: ...
+
+    def delete_snapshots(self, snapshot_ids: Sequence[int]) -> int: ...
+
 
 @dataclass(frozen=True, slots=True)
 class StoredHealthScore:
@@ -145,6 +152,10 @@ class HealthRepositoryPort(Protocol):
         ...
 
     def count(self, network_id: int) -> int: ...
+
+    def score_refs(self, network_id: int, before: datetime) -> list[ScoreRef]: ...
+
+    def delete_scores(self, score_ids: Sequence[int]) -> int: ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -186,6 +197,58 @@ class RecommendationRepositoryPort(Protocol):
     ) -> StoredRecommendation | None: ...
 
 
+@dataclass(frozen=True, slots=True)
+class SeriesPoint:
+    ts: datetime
+    value: float
+
+
+@dataclass(frozen=True, slots=True)
+class Series:
+    metric: str
+    subject_type: MeasurementSubject
+    subject_key: str
+    unit: str
+    points: list[SeriesPoint]
+
+
+@dataclass(frozen=True, slots=True)
+class CatalogEntry:
+    metric: str
+    subject_type: MeasurementSubject
+    subject_key: str
+    unit: str
+    count: int
+    last_ts: datetime
+
+
+class MeasurementRepositoryPort(Protocol):
+    def add_many(self, network_id: int, points: Sequence[MeasurementPoint]) -> int: ...
+
+    def series(
+        self,
+        network_id: int,
+        metric: str,
+        start: datetime,
+        end: datetime,
+        subject_key: str | None = None,
+    ) -> list[Series]:
+        """Roh- und Stundenwerte gemeinsam, zeitlich sortiert, je Subjekt eine Serie."""
+        ...
+
+    def catalog(self, network_id: int, since: datetime) -> list[CatalogEntry]: ...
+
+    def raw_before(self, cutoff: datetime, limit: int) -> list[tuple[int, int, RawSample]]:
+        """(Mess-ID, Netzwerk-ID, Wert) der ältesten Rohwerte vor ``cutoff``."""
+        ...
+
+    def add_hourly(self, network_id: int, aggregates: Sequence[HourlyAggregate]) -> int: ...
+
+    def delete_ids(self, ids: Sequence[int]) -> int: ...
+
+    def delete_hourly_before(self, cutoff: datetime) -> int: ...
+
+
 class UnitOfWorkPort(Protocol):
     """Transaktionsklammer: alle Änderungen innerhalb von ``with`` werden gemeinsam
     übernommen oder verworfen."""
@@ -201,6 +264,9 @@ class UnitOfWorkPort(Protocol):
 
     @property
     def recommendations(self) -> RecommendationRepositoryPort: ...
+
+    @property
+    def measurements(self) -> MeasurementRepositoryPort: ...
 
     def __enter__(self) -> Self: ...
 

@@ -7,12 +7,15 @@ import type {
   HealthScorePage,
   Job,
   MeshNetwork,
+  MetricCatalog,
+  MonitoringStatus,
   NetworkDetail,
   PlacementAdvice,
   Recommendation,
   RecommendationRun,
   RecommendationStatus,
   RegisterNetworkRequest,
+  Series,
   Topology,
 } from "./types";
 
@@ -57,6 +60,14 @@ export function createEndpoints(client: ApiClient) {
       }),
     getPlacement: (networkId: number) =>
       client.request<PlacementAdvice[]>(`/networks/${networkId}/placement`),
+
+    getMeasurementCatalog: (networkId: number) =>
+      client.request<MetricCatalog[]>(`/networks/${networkId}/measurements/catalog`),
+    getSeries: (networkId: number, metric: string, from: string, to: string, subjectKey?: string) =>
+      client.request<Series[]>(`/networks/${networkId}/measurements`, {
+        query: { metric, from, to, subject_key: subjectKey },
+      }),
+    getMonitoringStatus: () => client.request<MonitoringStatus>("/monitoring/status"),
   };
 }
 

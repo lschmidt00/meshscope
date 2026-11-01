@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from fmo.application.jobs import JobRegistry
+from fmo.application.monitoring import MonitoringService
 from fmo.application.ports.clock import ClockPort
 from fmo.application.ports.credentials import CredentialStorePort
 from fmo.application.ports.discovery import (
@@ -25,6 +26,7 @@ from fmo.application.ports.repositories import UnitOfWorkPort
 from fmo.application.ports.topology import MeshTopologyPort
 from fmo.application.use_cases.discover_devices import DiscoverDevices, DiscoveryOptions
 from fmo.application.use_cases.health import ComputeHealthScore, HealthQueries
+from fmo.application.use_cases.monitoring import ApplyRetention, MeasurementQueries
 from fmo.application.use_cases.networks import (
     InspectDevice,
     NetworkQueries,
@@ -38,6 +40,7 @@ from fmo.application.use_cases.recommendations import (
 )
 from fmo.application.use_cases.topology import RefreshTopology, TopologyQueries
 from fmo.core.config import Settings
+from fmo.domain.monitoring.retention import RetentionPolicy
 from fmo.domain.recommendations.engine import RecommendationEngine
 from fmo.domain.scoring.scorer import HealthScorer
 from fmo.infrastructure.clock import SystemClock
@@ -110,6 +113,9 @@ class Services:
     generate_recommendations: GenerateRecommendations
     recommendations: RecommendationQueries
     placement: PlacementQueries
+    measurements: MeasurementQueries
+    retention: ApplyRetention
+    monitoring: MonitoringService
 
     @classmethod
     def build(cls, settings: Settings, database: Database, adapters: Adapters) -> Services:
@@ -129,6 +135,36 @@ class Services:
             clock=adapters.clock,
             scorer=scorer,
             refresh=refresh_topology,
+        )
+        generate_recommendations = GenerateRecommendations(
+            compute_health=compute_health,
+            uow_factory=uow_factory,
+            clock=adapters.clock,
+            engine=RecommendationEngine(scorer=scorer),
+        )
+        networks = NetworkQueries(uow_factory=uow_factory, credentials=adapters.credentials)
+        retention = ApplyRetention(
+            uow_factory=uow_factory,
+            clock=adapters.clock,
+            policy=RetentionPolicy(
+                raw_days=settings.retention_raw_days,
+                hourly_days=settings.retention_hourly_days,
+                snapshot_full_days=settings.retention_snapshot_full_days,
+            ),
+        )
+
+        def analyze(network_id: int) -> float | None:
+            run = generate_recommendations.execute(network_id, refresh_topology=True)
+            return run.health.score.total
+
+        monitoring = MonitoringService(
+            list_networks=networks.list_networks,
+            analyze=analyze,
+            retention=retention,
+            clock=adapters.clock,
+            enabled=settings.monitoring_enabled,
+            interval_minutes=settings.monitoring_interval_minutes,
+            initial_delay_s=settings.monitoring_initial_delay_s,
         )
         return cls(
             clock=adapters.clock,
@@ -155,19 +191,17 @@ class Services:
                 credentials=adapters.credentials,
                 clock=adapters.clock,
             ),
-            networks=NetworkQueries(uow_factory=uow_factory, credentials=adapters.credentials),
+            networks=networks,
             refresh_topology=refresh_topology,
             topology=TopologyQueries(uow_factory=uow_factory),
             compute_health=compute_health,
             health=HealthQueries(uow_factory=uow_factory),
-            generate_recommendations=GenerateRecommendations(
-                compute_health=compute_health,
-                uow_factory=uow_factory,
-                clock=adapters.clock,
-                engine=RecommendationEngine(scorer=scorer),
-            ),
+            generate_recommendations=generate_recommendations,
             recommendations=RecommendationQueries(uow_factory=uow_factory, clock=adapters.clock),
             placement=PlacementQueries(uow_factory=uow_factory),
+            measurements=MeasurementQueries(uow_factory=uow_factory, clock=adapters.clock),
+            retention=retention,
+            monitoring=monitoring,
         )
 
 

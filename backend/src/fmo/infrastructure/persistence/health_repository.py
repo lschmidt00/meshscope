@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from collections.abc import Sequence
+from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import Select, func, select
+from sqlalchemy import Select, delete, func, select
 from sqlalchemy.orm import Session, selectinload
 
 from fmo.application.ports.repositories import StoredHealthScore
@@ -17,6 +18,7 @@ from fmo.domain.models import (
     ScoringWeights,
     Severity,
 )
+from fmo.domain.monitoring.retention import ScoreRef
 from fmo.infrastructure.persistence.orm import HealthScoreComponentRow, HealthScoreRow
 
 
@@ -93,6 +95,29 @@ class SqlHealthRepository:
             )
             or 0
         )
+
+    def score_refs(self, network_id: int, before: datetime) -> list[ScoreRef]:
+        rows = self._session.execute(
+            select(HealthScoreRow.id, HealthScoreRow.computed_at)
+            .where(HealthScoreRow.network_id == network_id, HealthScoreRow.computed_at < before)
+            .order_by(HealthScoreRow.computed_at, HealthScoreRow.id)
+        )
+        return [
+            ScoreRef(
+                id=row_id, computed_at=computed if computed.tzinfo else computed.replace(tzinfo=UTC)
+            )
+            for row_id, computed in rows
+        ]
+
+    def delete_scores(self, score_ids: Sequence[int]) -> int:
+        total = 0
+        ids = list(score_ids)
+        for start in range(0, len(ids), 500):
+            result = self._session.execute(
+                delete(HealthScoreRow).where(HealthScoreRow.id.in_(ids[start : start + 500]))
+            )
+            total += result.rowcount or 0  # type: ignore[attr-defined]
+        return total
 
     @staticmethod
     def _query() -> Select[tuple[HealthScoreRow]]:

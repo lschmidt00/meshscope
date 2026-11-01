@@ -30,3 +30,6 @@ export type RecommendationStatus = Schemas["RecommendationStatus"];
 export type HealthCategory = Schemas["HealthCategory"];
 export type PlacementVerdict = Schemas["PlacementVerdict"];
 export type Grade = Schemas["Grade"];
+export type Series = Schemas["SeriesRead"];
+export type MetricCatalog = Schemas["MetricCatalogRead"];
+export type MonitoringStatus = Schemas["MonitoringStatusRead"];

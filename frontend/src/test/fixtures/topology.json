@@ -1,7 +1,7 @@
 {
- "snapshot_id": 1,
+ "snapshot_id": 3,
  "network_id": 1,
- "captured_at": "2026-10-31T12:00:00Z",
+ "captured_at": "2026-10-31T12:30:00Z",
  "structure_hash": "8c956e98e431b35ca640b32932534beef5f01d97fbd5961960818bf6a47b3d01",
  "mesh_available": true,
  "root_uid": "n-1",

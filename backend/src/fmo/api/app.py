@@ -20,6 +20,7 @@ from fmo.api.routers import (
     health,
     health_scores,
     jobs,
+    monitoring,
     networks,
     recommendations,
     system,
@@ -69,9 +70,11 @@ def create_app(
         container.schema_head = head_revision()
         if settings.db_run_migrations_on_startup:
             upgrade_to_head(container.database)
+        await container.services.monitoring.start()
         try:
             yield
         finally:
+            await container.services.monitoring.stop()
             await container.services.jobs.shutdown()
             container.database.dispose()
             logger.info("Backend beendet")
@@ -111,6 +114,7 @@ def create_app(
     protected.include_router(topology.router)
     protected.include_router(health_scores.router)
     protected.include_router(recommendations.router)
+    protected.include_router(monitoring.router)
 
     app.include_router(public)
     app.include_router(protected)

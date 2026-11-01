@@ -56,6 +56,9 @@ Alle Einstellungen über Umgebungsvariablen mit Präfix `FMO_` (oder `.env`), CL
 | `FMO_TR064_TIMEOUT_S` | `10.0` | Timeout für TR-064-Aufrufe |
 | `FMO_TR064_USE_TLS` | `false` | TR-064 über HTTPS :49443 (Zertifikat wird von fritzconnection nicht geprüft) |
 | `FMO_CREDENTIAL_STORE` | `system` | `system` = Windows-Anmeldeinformationsverwaltung; `memory` nur für Tests |
+| `FMO_MONITORING_ENABLED` | `true` | Automatische Messung aller Netzwerke |
+| `FMO_MONITORING_INTERVAL_MINUTES` | `15` | Messintervall |
+| `FMO_RETENTION_RAW_DAYS` / `_HOURLY_DAYS` | `7` / `365` | Aufbewahrung von Roh- bzw. Stundenwerten |
 
 ## Aufbau
 
@@ -71,11 +74,13 @@ src/fmo/
 │   ├── topology/            Klassifikation (Master/Repeater/Powerline …) und Graphaufbau
 │   ├── scoring/             Health-Score: sechs Teilbewertungen, Gewichtung, Befunde
 │   ├── placement/           Standortberatung je Repeater (relativ, Log-Distanz-Modell)
+│   ├── monitoring/          Messwerte aus Topologie/Score, Aufbewahrungsregeln
 │   └── recommendations/     17 Regeln, Nutzen-Simulation, Engine
 ├── application/
 │   ├── ports/               Protocols: Discovery, TR-064, Credentials, Repositories, Clock
 │   ├── use_cases/           DiscoverDevices, InspectDevice, RegisterNetwork, Refresh…, Queries
-│   └── jobs.py              Hintergrund-Jobs (Scans) mit Fortschritt
+│   ├── jobs.py              Hintergrund-Jobs (Scans) mit Fortschritt
+│   └── monitoring.py        Automatische, periodische Messung (asyncio)
 ├── infrastructure/
 │   ├── discovery/           psutil-Interfaces, SSDP, DNS, TCP-Probe, tr64desc.xml, ARP-Cache
 │   ├── fritz/               fritzconnection-Inspector, Mesh-Liste, Anonymisierung
@@ -108,9 +113,11 @@ src/fmo/
 | POST | `/api/v1/networks/{id}/recommendations/refresh` | ja | Empfehlungen neu berechnen und mit gespeichertem Stand abgleichen |
 | GET / PATCH | `/api/v1/networks/{id}/recommendations[/{rid}]` | ja | Empfehlungen abrufen bzw. als erledigt/verworfen markieren |
 | GET | `/api/v1/networks/{id}/placement` | ja | Standortberatung für alle Repeater |
+| GET | `/api/v1/networks/{id}/measurements[/catalog]` | ja | Zeitreihen der Messwerte bzw. verfügbare Metriken |
+| GET / POST | `/api/v1/monitoring/status`, `/run`, `/retention` | ja | Automatische Messung: Status, sofort messen, Aufbewahrung |
 | GET | `/api/v1/openapi.json`, `/api/v1/docs` | nein | API-Schema / Swagger UI |
 
-Details: [Geräteerkennung](../docs/03-geraeteerkennung.md) · [Mesh-Topologie](../docs/04-mesh-topologie.md) · [Health-Score](../docs/05-health-score.md) · [Empfehlungen](../docs/06-empfehlungen.md)
+Details: [Geräteerkennung](../docs/03-geraeteerkennung.md) · [Mesh-Topologie](../docs/04-mesh-topologie.md) · [Health-Score](../docs/05-health-score.md) · [Empfehlungen](../docs/06-empfehlungen.md) · [Verlauf](../docs/08-verlauf-und-messung.md)
 
 Fehler werden als [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457)
 (`application/problem+json`) mit stabilem `code` und `request_id` geliefert.

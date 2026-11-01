@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import ipaddress
-from datetime import datetime
+from collections.abc import Sequence
+from datetime import UTC, datetime
 
-from sqlalchemy import Select, func, select
+from sqlalchemy import Select, delete, func, select
 from sqlalchemy.orm import Session, selectinload
 
 from fmo.application.ports.repositories import SnapshotSummary, StoredSnapshot
 from fmo.domain.models import MacAddress, Topology, TopologyLink, TopologyNode, TopologyRadio
+from fmo.domain.monitoring.retention import SnapshotRef
 from fmo.infrastructure.persistence.orm import (
     Device,
     MeshLinkRow,
@@ -150,6 +152,29 @@ class SqlTopologyRepository:
             selectinload(TopologySnapshot.radios),
         )
 
+    def snapshot_refs(self, network_id: int, before: datetime) -> list[SnapshotRef]:
+        rows = self._session.execute(
+            select(
+                TopologySnapshot.id, TopologySnapshot.captured_at, TopologySnapshot.structure_hash
+            )
+            .where(TopologySnapshot.network_id == network_id, TopologySnapshot.captured_at < before)
+            .order_by(TopologySnapshot.captured_at, TopologySnapshot.id)
+        )
+        return [
+            SnapshotRef(id=row_id, captured_at=_utc(captured), structure_hash=structure)
+            for row_id, captured, structure in rows
+        ]
+
+    def delete_snapshots(self, snapshot_ids: Sequence[int]) -> int:
+        total = 0
+        ids = list(snapshot_ids)
+        for start in range(0, len(ids), 500):
+            result = self._session.execute(
+                delete(TopologySnapshot).where(TopologySnapshot.id.in_(ids[start : start + 500]))
+            )
+            total += result.rowcount or 0  # type: ignore[attr-defined]
+        return total
+
     def summaries_between(
         self, network_id: int, start: datetime, end: datetime
     ) -> list[SnapshotSummary]:
@@ -234,3 +259,7 @@ def _to_stored(row: TopologySnapshot) -> StoredSnapshot:
         summary=_summary(row),
         topology=Topology(root_uid=row.root_uid, nodes=nodes, links=links, radios=radios),
     )
+
+
+def _utc(value: datetime) -> datetime:
+    return value if value.tzinfo is not None else value.replace(tzinfo=UTC)

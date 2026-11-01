@@ -12,7 +12,7 @@ describe("ScoreSummary", () => {
     expect(screen.getByTestId("health-total")).toHaveTextContent("85");
     expect(screen.getByText("Note B")).toBeInTheDocument();
     expect(screen.getByText("gut")).toBeInTheDocument();
-    expect(screen.getByText(/Datenabdeckung 96 %/)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`Datenabdeckung ${Math.round(health.coverage * 100)} %`))).toBeInTheDocument();
   });
 });
 
@@ -36,7 +36,7 @@ describe("CategoryBars", () => {
 
 describe("HealthTrend", () => {
   it("braucht mindestens zwei Analysen", () => {
-    render(<HealthTrend items={healthHistory.items} />);
+    render(<HealthTrend items={healthHistory.items.slice(0, 1)} />);
     expect(screen.getByText(/ab der zweiten Analyse/)).toBeInTheDocument();
   });
 

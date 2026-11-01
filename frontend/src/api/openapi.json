@@ -1276,6 +1276,267 @@
           }
         }
       }
+    },
+    "/api/v1/networks/{network_id}/measurements": {
+      "get": {
+        "tags": [
+          "monitoring"
+        ],
+        "summary": "Zeitreihen einer Metrik (je Subjekt eine Serie)",
+        "description": "Rohwerte der letzten Tage und ältere Stundenmittel gemeinsam. Standardzeitraum: letzte 24 Stunden. Verfügbare Metriken liefert `/measurements/catalog`.",
+        "operationId": "get_measurements_api_v1_networks__network_id__measurements_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          },
+          {
+            "name": "metric",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 64,
+              "examples": [
+                "link.signal_dbm"
+              ],
+              "title": "Metric"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          },
+          {
+            "name": "subject_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Subject Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SeriesRead"
+                  },
+                  "title": "Response Get Measurements Api V1 Networks  Network Id  Measurements Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/networks/{network_id}/measurements/catalog": {
+      "get": {
+        "tags": [
+          "monitoring"
+        ],
+        "summary": "Verfügbare Metriken und Subjekte mit Anzeigenamen",
+        "operationId": "get_measurement_catalog_api_v1_networks__network_id__measurements_catalog_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "network_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Network Id"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 400,
+              "minimum": 1,
+              "default": 30,
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MetricCatalogRead"
+                  },
+                  "title": "Response Get Measurement Catalog Api V1 Networks  Network Id  Measurements Catalog Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/monitoring/status": {
+      "get": {
+        "tags": [
+          "monitoring"
+        ],
+        "summary": "Status der automatischen Messung",
+        "operationId": "get_monitoring_status_api_v1_monitoring_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MonitoringStatusRead"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/monitoring/run": {
+      "post": {
+        "tags": [
+          "monitoring"
+        ],
+        "summary": "Messlauf für alle Netzwerke sofort ausführen",
+        "operationId": "run_monitoring_api_v1_monitoring_run_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MonitoringStatusRead"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Es läuft bereits ein Messlauf"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/monitoring/retention": {
+      "post": {
+        "tags": [
+          "monitoring"
+        ],
+        "summary": "Aufbewahrungsregeln sofort anwenden (Verdichtung, Ausdünnung)",
+        "operationId": "apply_retention_api_v1_monitoring_retention_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetentionReportRead"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -1330,6 +1591,24 @@
           "verdict"
         ],
         "title": "BandAssessmentRead"
+      },
+      "CatalogSubjectRead": {
+        "properties": {
+          "subject_key": {
+            "type": "string",
+            "title": "Subject Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "subject_key",
+          "label"
+        ],
+        "title": "CatalogSubjectRead"
       },
       "ComponentHealth": {
         "properties": {
@@ -2158,6 +2437,18 @@
         ],
         "title": "JobState"
       },
+      "MeasurementSubject": {
+        "type": "string",
+        "enum": [
+          "network",
+          "device",
+          "radio",
+          "link",
+          "client"
+        ],
+        "title": "MeasurementSubject",
+        "description": "Worauf sich ein Messwert bezieht. Bestimmt die Bedeutung von ``subject_key``."
+      },
       "Medium": {
         "type": "string",
         "enum": [
@@ -2233,6 +2524,124 @@
         "title": "MeshRole",
         "description": "Rolle eines Geräts im FRITZ!-Mesh."
       },
+      "MetricCatalogRead": {
+        "properties": {
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "subject_type": {
+            "$ref": "#/components/schemas/MeasurementSubject"
+          },
+          "subjects": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogSubjectRead"
+            },
+            "type": "array",
+            "title": "Subjects"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metric",
+          "label",
+          "unit",
+          "subject_type",
+          "subjects"
+        ],
+        "title": "MetricCatalogRead"
+      },
+      "MonitoringStatusRead": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "interval_minutes": {
+            "type": "integer",
+            "title": "Interval Minutes"
+          },
+          "running": {
+            "type": "boolean",
+            "title": "Running"
+          },
+          "last_run_started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Run Started At"
+          },
+          "last_run_finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Run Finished At"
+          },
+          "next_run_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Run At"
+          },
+          "last_retention_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Retention At"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/NetworkRunResultRead"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "enabled",
+          "interval_minutes",
+          "running",
+          "last_run_started_at",
+          "last_run_finished_at",
+          "next_run_at",
+          "last_retention_at",
+          "results"
+        ],
+        "title": "MonitoringStatusRead"
+      },
       "NetworkDetailRead": {
         "properties": {
           "network": {
@@ -2275,6 +2684,52 @@
           "network"
         ],
         "title": "NetworkInterfaceRead"
+      },
+      "NetworkRunResultRead": {
+        "properties": {
+          "network_id": {
+            "type": "integer",
+            "title": "Network Id"
+          },
+          "network_name": {
+            "type": "string",
+            "title": "Network Name"
+          },
+          "finished_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Finished At"
+          },
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "health_total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Health Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "network_id",
+          "network_name",
+          "finished_at",
+          "ok",
+          "message",
+          "health_total"
+        ],
+        "title": "NetworkRunResultRead"
       },
       "NodeKind": {
         "type": "string",
@@ -2630,6 +3085,39 @@
         ],
         "title": "RegisterNetworkRequest"
       },
+      "RetentionReportRead": {
+        "properties": {
+          "aggregated_hours": {
+            "type": "integer",
+            "title": "Aggregated Hours"
+          },
+          "raw_deleted": {
+            "type": "integer",
+            "title": "Raw Deleted"
+          },
+          "hourly_deleted": {
+            "type": "integer",
+            "title": "Hourly Deleted"
+          },
+          "snapshots_deleted": {
+            "type": "integer",
+            "title": "Snapshots Deleted"
+          },
+          "scores_deleted": {
+            "type": "integer",
+            "title": "Scores Deleted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "aggregated_hours",
+          "raw_deleted",
+          "hourly_deleted",
+          "snapshots_deleted",
+          "scores_deleted"
+        ],
+        "title": "RetentionReportRead"
+      },
       "ScoreComponentRead": {
         "properties": {
           "category": {
@@ -2696,6 +3184,66 @@
           "metrics"
         ],
         "title": "ScoreComponentRead"
+      },
+      "SeriesPointRead": {
+        "properties": {
+          "ts": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ts"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ts",
+          "value"
+        ],
+        "title": "SeriesPointRead"
+      },
+      "SeriesRead": {
+        "properties": {
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "subject_type": {
+            "$ref": "#/components/schemas/MeasurementSubject"
+          },
+          "subject_key": {
+            "type": "string",
+            "title": "Subject Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "Anzeigename, z. B. „FRITZ!Repeater 2400 · 5 GHz“"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/SeriesPointRead"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metric",
+          "subject_type",
+          "subject_key",
+          "label",
+          "unit",
+          "points"
+        ],
+        "title": "SeriesRead"
       },
       "Severity": {
         "type": "string",

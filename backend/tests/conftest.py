@@ -43,6 +43,7 @@ def settings(tmp_path: Path) -> Settings:
         allowed_hosts=["testserver", "127.0.0.1", "localhost"],
         log_file_enabled=False,
         credential_store="memory",
+        monitoring_enabled=False,
     )
 
 

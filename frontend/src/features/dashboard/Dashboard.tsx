@@ -17,10 +17,14 @@ import { CategoryBars } from "../health/CategoryBars";
 import { ScoreSummary } from "../health/ScoreSummary";
 import { PlacementCards } from "../recommendations/PlacementCards";
 import { RecommendationList } from "../recommendations/RecommendationList";
+import { MonitoringBadge } from "./MonitoringBadge";
 
 // Diagramm- und Graphbibliotheken erst bei Bedarf laden (kleinerer Start-Bundle).
 const HealthTrend = lazy(() =>
   import("../health/HealthTrend").then((module) => ({ default: module.HealthTrend })),
+);
+const HistoryChart = lazy(() =>
+  import("../history/HistoryChart").then((module) => ({ default: module.HistoryChart })),
 );
 const TopologyGraph = lazy(() =>
   import("../topology/TopologyGraph").then((module) => ({ default: module.TopologyGraph })),
@@ -72,7 +76,10 @@ export function Dashboard({ network }: { network: MeshNetwork }) {
           <h1 className="text-2xl font-semibold">{network.name}</h1>
           <p className="text-sm text-[var(--text-secondary)]">Mesh Master {network.master_mac}</p>
         </div>
-        {analyzeButton}
+        <div className="flex flex-wrap items-center gap-4">
+          <MonitoringBadge networkId={id} />
+          {analyzeButton}
+        </div>
       </div>
       {analyze.isError && <ErrorBox error={analyze.error} title="Analyse fehlgeschlagen" />}
 
@@ -113,6 +120,12 @@ export function Dashboard({ network }: { network: MeshNetwork }) {
         {topology.data === null && (
           <p className="text-sm text-[var(--text-secondary)]">Noch keine Topologie erfasst.</p>
         )}
+      </Card>
+
+      <Card title="Messwerte im Verlauf">
+        <Suspense fallback={<Spinner />}>
+          <HistoryChart networkId={id} />
+        </Suspense>
       </Card>
 
       <Card title="Standortberatung">

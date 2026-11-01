@@ -1,0 +1,128 @@
+[
+ {
+  "metric": "link.signal_dbm",
+  "subject_type": "link",
+  "subject_key": "60:B5:8D:00:00:01>38:10:D5:00:00:14/2.4GHz",
+  "label": "FRITZ!Box 7490 · 2,4 GHz",
+  "unit": "dBm",
+  "points": [
+   {
+    "ts": "2026-10-31T12:00:00Z",
+    "value": -53.0
+   },
+   {
+    "ts": "2026-10-31T12:15:00Z",
+    "value": -53.0
+   },
+   {
+    "ts": "2026-10-31T12:30:00Z",
+    "value": -53.0
+   }
+  ]
+ },
+ {
+  "metric": "link.signal_dbm",
+  "subject_type": "link",
+  "subject_key": "60:B5:8D:00:00:01>38:10:D5:00:00:14/5GHz",
+  "label": "FRITZ!Box 7490 · 5 GHz",
+  "unit": "dBm",
+  "points": [
+   {
+    "ts": "2026-10-31T12:00:00Z",
+    "value": -64.0
+   },
+   {
+    "ts": "2026-10-31T12:15:00Z",
+    "value": -64.0
+   },
+   {
+    "ts": "2026-10-31T12:30:00Z",
+    "value": -64.0
+   }
+  ]
+ },
+ {
+  "metric": "link.signal_dbm",
+  "subject_type": "link",
+  "subject_key": "60:B5:8D:00:00:01>38:10:D5:00:00:2C/2.4GHz",
+  "label": "FRITZ!WLAN Repeater 1750E · 2,4 GHz",
+  "unit": "dBm",
+  "points": [
+   {
+    "ts": "2026-10-31T12:00:00Z",
+    "value": -67.0
+   },
+   {
+    "ts": "2026-10-31T12:15:00Z",
+    "value": -67.0
+   },
+   {
+    "ts": "2026-10-31T12:30:00Z",
+    "value": -67.0
+   }
+  ]
+ },
+ {
+  "metric": "link.signal_dbm",
+  "subject_type": "link",
+  "subject_key": "60:B5:8D:00:00:01>38:10:D5:00:00:2C/5GHz",
+  "label": "FRITZ!WLAN Repeater 1750E · 5 GHz",
+  "unit": "dBm",
+  "points": [
+   {
+    "ts": "2026-10-31T12:00:00Z",
+    "value": -83.0
+   },
+   {
+    "ts": "2026-10-31T12:15:00Z",
+    "value": -83.0
+   },
+   {
+    "ts": "2026-10-31T12:30:00Z",
+    "value": -83.0
+   }
+  ]
+ },
+ {
+  "metric": "link.signal_dbm",
+  "subject_type": "link",
+  "subject_key": "60:B5:8D:00:00:01>B4:FC:7D:00:00:06/2.4GHz",
+  "label": "FRITZ!Repeater 2400 · 2,4 GHz",
+  "unit": "dBm",
+  "points": [
+   {
+    "ts": "2026-10-31T12:00:00Z",
+    "value": -60.0
+   },
+   {
+    "ts": "2026-10-31T12:15:00Z",
+    "value": -60.0
+   },
+   {
+    "ts": "2026-10-31T12:30:00Z",
+    "value": -60.0
+   }
+  ]
+ },
+ {
+  "metric": "link.signal_dbm",
+  "subject_type": "link",
+  "subject_key": "60:B5:8D:00:00:01>B4:FC:7D:00:00:06/5GHz",
+  "label": "FRITZ!Repeater 2400 · 5 GHz",
+  "unit": "dBm",
+  "points": [
+   {
+    "ts": "2026-10-31T12:00:00Z",
+    "value": -79.0
+   },
+   {
+    "ts": "2026-10-31T12:15:00Z",
+    "value": -79.0
+   },
+   {
+    "ts": "2026-10-31T12:30:00Z",
+    "value": -79.0
+   }
+  ]
+ }
+]

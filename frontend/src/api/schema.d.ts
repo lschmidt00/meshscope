@@ -385,6 +385,94 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/networks/{network_id}/measurements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Zeitreihen einer Metrik (je Subjekt eine Serie)
+         * @description Rohwerte der letzten Tage und ältere Stundenmittel gemeinsam. Standardzeitraum: letzte 24 Stunden. Verfügbare Metriken liefert `/measurements/catalog`.
+         */
+        get: operations["get_measurements_api_v1_networks__network_id__measurements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/networks/{network_id}/measurements/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Verfügbare Metriken und Subjekte mit Anzeigenamen */
+        get: operations["get_measurement_catalog_api_v1_networks__network_id__measurements_catalog_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/monitoring/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Status der automatischen Messung */
+        get: operations["get_monitoring_status_api_v1_monitoring_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/monitoring/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Messlauf für alle Netzwerke sofort ausführen */
+        post: operations["run_monitoring_api_v1_monitoring_run_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/monitoring/retention": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Aufbewahrungsregeln sofort anwenden (Verdichtung, Ausdünnung) */
+        post: operations["apply_retention_api_v1_monitoring_retention_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -398,6 +486,13 @@ export interface components {
             rate_ratio: number | null;
             avm_hint: components["schemas"]["PlacementHint"] | null;
             verdict: components["schemas"]["PlacementVerdict"];
+        };
+        /** CatalogSubjectRead */
+        CatalogSubjectRead: {
+            /** Subject Key */
+            subject_key: string;
+            /** Label */
+            label: string;
         };
         /** ComponentHealth */
         ComponentHealth: {
@@ -677,6 +772,12 @@ export interface components {
          */
         JobState: "queued" | "running" | "succeeded" | "failed";
         /**
+         * MeasurementSubject
+         * @description Worauf sich ein Messwert bezieht. Bestimmt die Bedeutung von ``subject_key``.
+         * @enum {string}
+         */
+        MeasurementSubject: "network" | "device" | "radio" | "link" | "client";
+        /**
          * Medium
          * @enum {string}
          */
@@ -713,6 +814,37 @@ export interface components {
          * @enum {string}
          */
         MeshRole: "master" | "repeater" | "none" | "unknown";
+        /** MetricCatalogRead */
+        MetricCatalogRead: {
+            /** Metric */
+            metric: string;
+            /** Label */
+            label: string;
+            /** Unit */
+            unit: string;
+            subject_type: components["schemas"]["MeasurementSubject"];
+            /** Subjects */
+            subjects: components["schemas"]["CatalogSubjectRead"][];
+        };
+        /** MonitoringStatusRead */
+        MonitoringStatusRead: {
+            /** Enabled */
+            enabled: boolean;
+            /** Interval Minutes */
+            interval_minutes: number;
+            /** Running */
+            running: boolean;
+            /** Last Run Started At */
+            last_run_started_at: string | null;
+            /** Last Run Finished At */
+            last_run_finished_at: string | null;
+            /** Next Run At */
+            next_run_at: string | null;
+            /** Last Retention At */
+            last_retention_at: string | null;
+            /** Results */
+            results: components["schemas"]["NetworkRunResultRead"][];
+        };
         /** NetworkDetailRead */
         NetworkDetailRead: {
             network: components["schemas"]["MeshNetworkRead"];
@@ -727,6 +859,24 @@ export interface components {
             address: string;
             /** Network */
             network: string;
+        };
+        /** NetworkRunResultRead */
+        NetworkRunResultRead: {
+            /** Network Id */
+            network_id: number;
+            /** Network Name */
+            network_name: string;
+            /**
+             * Finished At
+             * Format: date-time
+             */
+            finished_at: string;
+            /** Ok */
+            ok: boolean;
+            /** Message */
+            message: string;
+            /** Health Total */
+            health_total: number | null;
         };
         /**
          * NodeKind
@@ -853,6 +1003,19 @@ export interface components {
             /** Name */
             name?: string | null;
         };
+        /** RetentionReportRead */
+        RetentionReportRead: {
+            /** Aggregated Hours */
+            aggregated_hours: number;
+            /** Raw Deleted */
+            raw_deleted: number;
+            /** Hourly Deleted */
+            hourly_deleted: number;
+            /** Snapshots Deleted */
+            snapshots_deleted: number;
+            /** Scores Deleted */
+            scores_deleted: number;
+        };
         /** ScoreComponentRead */
         ScoreComponentRead: {
             category: components["schemas"]["HealthCategory"];
@@ -876,6 +1039,33 @@ export interface components {
             metrics: {
                 [key: string]: number | null;
             };
+        };
+        /** SeriesPointRead */
+        SeriesPointRead: {
+            /**
+             * Ts
+             * Format: date-time
+             */
+            ts: string;
+            /** Value */
+            value: number;
+        };
+        /** SeriesRead */
+        SeriesRead: {
+            /** Metric */
+            metric: string;
+            subject_type: components["schemas"]["MeasurementSubject"];
+            /** Subject Key */
+            subject_key: string;
+            /**
+             * Label
+             * @description Anzeigename, z. B. „FRITZ!Repeater 2400 · 5 GHz“
+             */
+            label: string;
+            /** Unit */
+            unit: string;
+            /** Points */
+            points: components["schemas"]["SeriesPointRead"][];
         };
         /**
          * Severity
@@ -1830,6 +2020,142 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_measurements_api_v1_networks__network_id__measurements_get: {
+        parameters: {
+            query: {
+                metric: string;
+                from?: string | null;
+                to?: string | null;
+                subject_key?: string | null;
+            };
+            header?: never;
+            path: {
+                network_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeriesRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_measurement_catalog_api_v1_networks__network_id__measurements_catalog_get: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path: {
+                network_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricCatalogRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_monitoring_status_api_v1_monitoring_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MonitoringStatusRead"];
+                };
+            };
+        };
+    };
+    run_monitoring_api_v1_monitoring_run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MonitoringStatusRead"];
+                };
+            };
+            /** @description Es läuft bereits ein Messlauf */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    apply_retention_api_v1_monitoring_retention_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionReportRead"];
                 };
             };
         };

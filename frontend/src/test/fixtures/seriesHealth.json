@@ -1,0 +1,23 @@
+[
+ {
+  "metric": "network.health_score",
+  "subject_type": "network",
+  "subject_key": "network",
+  "label": "Netzwerk",
+  "unit": "Punkte",
+  "points": [
+   {
+    "ts": "2026-10-31T12:00:00Z",
+    "value": 85.0
+   },
+   {
+    "ts": "2026-10-31T12:15:00Z",
+    "value": 85.0
+   },
+   {
+    "ts": "2026-10-31T12:30:00Z",
+    "value": 85.0
+   }
+  ]
+ }
+]

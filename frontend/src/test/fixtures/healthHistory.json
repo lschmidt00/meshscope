@@ -1,6 +1,36 @@
 {
  "items": [
   {
+   "id": 3,
+   "snapshot_id": 3,
+   "computed_at": "2026-10-31T12:30:00Z",
+   "total": 85.0,
+   "grade": "B",
+   "category_scores": {
+    "signal": 83.03,
+    "stability": 81.33,
+    "channel": 100.0,
+    "interference": 94.17,
+    "load": 92.9,
+    "roaming": 49.03
+   }
+  },
+  {
+   "id": 2,
+   "snapshot_id": 2,
+   "computed_at": "2026-10-31T12:15:00Z",
+   "total": 85.0,
+   "grade": "B",
+   "category_scores": {
+    "signal": 83.03,
+    "stability": 81.33,
+    "channel": 100.0,
+    "interference": 94.17,
+    "load": 92.9,
+    "roaming": 49.03
+   }
+  },
+  {
    "id": 1,
    "snapshot_id": 1,
    "computed_at": "2026-10-31T12:00:00Z",
@@ -16,7 +46,7 @@
    }
   }
  ],
- "total": 1,
+ "total": 3,
  "limit": 50,
  "offset": 0
 }

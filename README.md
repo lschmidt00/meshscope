@@ -3,7 +3,7 @@
 Lokale Desktop-Anwendung zur Analyse, Bewertung und Optimierung von FRITZ!Box-Mesh-Netzwerken –
 ohne Cloud, ohne Telemetrie.
 
-> **Status:** Phasen 1–6 und 8 abgeschlossen (Erkennung, Topologie, Health-Score, Empfehlungen, Oberfläche).
+> **Status:** Phasen 1–8 abgeschlossen (Erkennung, Topologie, Health-Score, Oberfläche, Verlauf, Empfehlungen). Offen: PDF-Berichte (9), Desktop-App (10), Härtung (11).
 
 ![Dashboard](docs/images/dashboard-hell.png) Siehe [Roadmap](docs/01-systemplanung.md#9-entwicklungs-roadmap).
 

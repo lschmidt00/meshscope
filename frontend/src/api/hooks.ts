@@ -14,6 +14,10 @@ export const queryKeys = {
   healthHistory: (id: number) => ["network", id, "health-history"] as const,
   recommendations: (id: number) => ["network", id, "recommendations"] as const,
   placement: (id: number) => ["network", id, "placement"] as const,
+  catalog: (id: number) => ["network", id, "measurement-catalog"] as const,
+  series: (id: number, metric: string, range: string, subject: string | undefined) =>
+    ["network", id, "series", metric, range, subject ?? "*"] as const,
+  monitoring: ["monitoring-status"] as const,
   job: (id: string) => ["job", id] as const,
 };
 
@@ -132,4 +136,45 @@ export function useDiscoveryScan() {
     },
   });
   return { start, job };
+}
+
+export function useMeasurementCatalog(networkId: number, enabled = true) {
+  const api = useApi();
+  return useQuery({
+    queryKey: queryKeys.catalog(networkId),
+    queryFn: () => api.getMeasurementCatalog(networkId),
+    enabled,
+  });
+}
+
+export const RANGE_HOURS = { "24h": 24, "7d": 24 * 7, "30d": 24 * 30 } as const;
+export type RangeKey = keyof typeof RANGE_HOURS;
+
+export function useSeries(
+  networkId: number,
+  metric: string | null,
+  range: RangeKey,
+  subjectKey?: string,
+) {
+  const api = useApi();
+  return useQuery({
+    queryKey: queryKeys.series(networkId, metric ?? "", range, subjectKey),
+    queryFn: () => {
+      const to = new Date();
+      const from = new Date(to.getTime() - RANGE_HOURS[range] * 3_600_000);
+      return api.getSeries(networkId, metric as string, from.toISOString(), to.toISOString(), subjectKey);
+    },
+    enabled: Boolean(metric),
+  });
+}
+
+const MONITORING_POLL_MS = 30_000;
+
+export function useMonitoringStatus() {
+  const api = useApi();
+  return useQuery({
+    queryKey: queryKeys.monitoring,
+    queryFn: api.getMonitoringStatus,
+    refetchInterval: MONITORING_POLL_MS,
+  });
 }
