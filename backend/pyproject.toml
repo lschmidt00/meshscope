@@ -43,6 +43,9 @@ packages = ["src/fmo"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers --strict-config"
+# Alle Logzeilen (auch DEBUG/INFO) werden in Tests tatsächlich erzeugt – so fallen Fehler in
+# Logaufrufen auf, z. B. Extra-Felder, die mit LogRecord-Attributen kollidieren.
+log_level = "DEBUG"
 filterwarnings = [
     "error",
     # Starlette >= 1.x empfiehlt "httpx2" für den TestClient; httpx bleibt bis zur Prüfung

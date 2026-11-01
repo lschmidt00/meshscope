@@ -113,7 +113,7 @@ class RegisterNetwork:
             extra={
                 "network_id": network.id,
                 "device_count": len(stored_devices),
-                "created": existing is None,
+                "network_created": existing is None,
             },
         )
         return NetworkWithDevices(network=network, devices=stored_devices, created=existing is None)
