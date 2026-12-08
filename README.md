@@ -48,3 +48,20 @@ Alternativ in GitHub unter *Actions → Desktop-Installer → Run workflow*; die
 danach als Artefakt bereit. Details: [docs/10-desktop-app.md](docs/10-desktop-app.md).
 
 Details: [backend/README.md](backend/README.md) · [frontend/README.md](frontend/README.md) · Architektur: [docs/01-systemplanung.md](docs/01-systemplanung.md)
+
+## Sicherheit und Datenschutz
+
+- Die App liest nur (TR-064) und ändert keine Einstellungen der FRITZ!Box.
+- Alle Daten bleiben lokal, es gibt keine Cloud und keine Telemetrie. Das Passwort liegt in der
+  Anmeldeinformationsverwaltung des Betriebssystems.
+- Bei aktiviertem TLS wird das selbstsignierte Zertifikat der FRITZ!Box nicht geprüft; die
+  Anmeldung ist durch HTTP-Digest dennoch geschützt. Zertifikats-Pinning ist geplant.
+
+Sicherheitslücken bitte vertraulich melden: [SECURITY.md](SECURITY.md) · Mitmachen:
+[CONTRIBUTING.md](CONTRIBUTING.md) · English: [README.en.md](README.en.md)
+
+## Lizenz und Marken
+
+[MIT](LICENSE). FRITZ! und FRITZ!Box sind Marken der AVM GmbH. Dieses Projekt ist ein
+unabhängiges Community-Projekt und steht in keiner Verbindung zu AVM; es wird von AVM weder
+unterstützt noch geprüft.
