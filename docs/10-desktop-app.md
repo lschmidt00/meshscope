@@ -93,7 +93,17 @@ Ergebnis: `desktop\src-tauri\target\release\bundle\nsis\…_x64-setup.exe` (NSIS
 Workflow **Desktop-Installer** (`.github/workflows/desktop.yml`): manuell starten
 („Run workflow“) oder ein Tag `v*` pushen. Er baut den Sidecar, führt den Rauchtest
 (`scripts/smoke_sidecar.py`) mit der echten `.exe` aus, baut App und Installer und lädt beide
-als Artefakt hoch.
+als Artefakt hoch, zusammen mit `SHA256SUMS.txt`.
+
+### Release veröffentlichen
+
+1. Version in `desktop/src-tauri/tauri.conf.json` (und passend in `Cargo.toml`,
+   `desktop/package.json`, `frontend/package.json`, `backend/pyproject.toml`) setzen und mergen.
+2. Tag auf `main` setzen und pushen, z. B. `git tag v0.1.0 && git push origin v0.1.0`.
+   Weicht der Tag von der Version in `tauri.conf.json` ab, bricht der Workflow ab.
+3. Der Workflow erzeugt einen Herkunftsnachweis (GitHub Build Provenance) für die Installer
+   und legt einen **Release-Entwurf** mit Installern und Prüfsummen an.
+4. Entwurf unter *Releases* prüfen, Text ergänzen und von Hand veröffentlichen.
 
 Die CI prüft bei jedem Push zusätzlich die Rust-Seite (Formatierung, Clippy, Unit-Tests).
 
