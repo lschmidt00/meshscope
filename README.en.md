@@ -70,6 +70,11 @@ Or on GitHub under *Actions → Desktop-Installer → Run workflow*. Details (Ge
 Report vulnerabilities privately: [SECURITY.md](SECURITY.md) · Contributing:
 [CONTRIBUTING.md](CONTRIBUTING.md)
 
+## Code signing policy
+
+Windows installers are to be signed via SignPath Foundation once the project has been
+accepted. Details, team roles and privacy policy: [Code signing policy](CODE_SIGNING_POLICY.md).
+
 ## License and trademarks
 
 [MIT](LICENSE). FRITZ! and FRITZ!Box are trademarks of AVM GmbH. This is an independent
