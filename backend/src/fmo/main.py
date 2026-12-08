@@ -45,7 +45,7 @@ EXIT_CONFIG_ERROR = 2
 
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="fmo-backend", description="FRITZ! Mesh Optimizer Backend"
+        prog="fmo-backend", description="MeshScope Backend"
     )
     parser.add_argument("--host", help="Bind-Adresse (Standard: 127.0.0.1)")
     parser.add_argument("--port", type=int, help="TCP-Port, 0 = automatisch (Standard)")

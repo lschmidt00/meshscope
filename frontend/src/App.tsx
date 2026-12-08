@@ -49,7 +49,7 @@ export function App() {
     <div className="min-h-full">
       <nav className="border-b border-[var(--border)] bg-[var(--surface-1)]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-3">
-          <span className="font-semibold">FRITZ! Mesh Optimizer</span>
+          <span className="font-semibold">MeshScope</span>
           <div className="flex items-center gap-2">
             {list.length > 1 && (
               <select

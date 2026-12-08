@@ -495,7 +495,7 @@ class ReportLabPdfRenderer:
         buffer = io.BytesIO()
         meta = report.meta
         footer = pdf_text(
-            f"FRITZ! Mesh Optimizer {meta.app_version} · {meta.network_name} · "
+            f"MeshScope {meta.app_version} · {meta.network_name} · "
             f"erstellt {self._dt(meta.generated_at)}"
         )
         doc = BaseDocTemplate(
@@ -506,9 +506,9 @@ class ReportLabPdfRenderer:
             topMargin=MARGIN,
             bottomMargin=18 * mm,
             title=pdf_text(f"Netzwerkbericht {meta.network_name}"),
-            author="FRITZ! Mesh Optimizer",
+            author="MeshScope",
             subject="Analyse des FRITZ!-Mesh-Netzwerks",
-            creator=f"FRITZ! Mesh Optimizer {meta.app_version}",
+            creator=f"MeshScope {meta.app_version}",
             pageCompression=1 if self._compress else 0,
         )
         frame = Frame(

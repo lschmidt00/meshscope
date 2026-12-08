@@ -281,7 +281,7 @@ wheels = [
 ]
 
 [[package]]
-name = "fritz-mesh-optimizer-backend"
+name = "meshscope-backend"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

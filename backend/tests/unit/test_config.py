@@ -83,9 +83,9 @@ def test_settings_are_immutable(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("platform", "env", "expected_suffix"),
     [
-        ("win32", {"LOCALAPPDATA": "C:/Users/x/AppData/Local"}, "FritzMeshOptimizer"),
-        ("linux", {"XDG_DATA_HOME": "/xdg"}, "fritz-mesh-optimizer"),
-        ("darwin", {}, "fritz-mesh-optimizer"),
+        ("win32", {"LOCALAPPDATA": "C:/Users/x/AppData/Local"}, "MeshScope"),
+        ("linux", {"XDG_DATA_HOME": "/xdg"}, "meshscope"),
+        ("darwin", {}, "meshscope"),
     ],
 )
 def test_default_data_dir_per_platform(

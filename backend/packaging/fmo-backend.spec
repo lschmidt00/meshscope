@@ -30,7 +30,7 @@ datas = [
     ),
     *collect_data_files("reportlab"),
     # importlib.metadata: Versionsnummer der App und Entry-Points der Keyring-Backends.
-    *copy_metadata("fritz-mesh-optimizer-backend"),
+    *copy_metadata("meshscope-backend"),
     *copy_metadata("keyring"),
     *copy_metadata("fritzconnection"),
 ]

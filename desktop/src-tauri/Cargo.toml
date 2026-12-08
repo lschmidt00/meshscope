@@ -1,8 +1,8 @@
 [package]
-name = "fritz-mesh-optimizer"
+name = "meshscope"
 version = "0.1.0"
-description = "FRITZ! Mesh Optimizer – Desktop-Shell (startet das lokale Backend als Sidecar)"
-authors = ["FRITZ! Mesh Optimizer"]
+description = "MeshScope – Desktop-Shell (startet das lokale Backend als Sidecar)"
+authors = ["lschmidt00"]
 license = "MIT"
 edition = "2021"
 rust-version = "1.80"

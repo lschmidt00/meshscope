@@ -1,5 +1,5 @@
 [project]
-name = "fritz-mesh-optimizer-backend"
+name = "meshscope-backend"
 version = "0.1.0"
 description = "Lokales Analyse-Backend für FRITZ!-Mesh-Netzwerke"
 readme = "README.md"

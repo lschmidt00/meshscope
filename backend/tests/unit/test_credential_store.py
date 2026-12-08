@@ -75,9 +75,9 @@ def test_keyring_errors_become_configuration_errors(backend: DictKeyring) -> Non
 
 
 def test_corrupted_entry_is_ignored(backend: DictKeyring) -> None:
-    backend.data[("FritzMeshOptimizer", "x")] = "kein json"
+    backend.data[("MeshScope", "x")] = "kein json"
     assert KeyringCredentialStore().load("x") is None
-    backend.data[("FritzMeshOptimizer", "y")] = '{"username": "a", "password": ""}'
+    backend.data[("MeshScope", "y")] = '{"username": "a", "password": ""}'
     assert KeyringCredentialStore().load("y") is None
 
 

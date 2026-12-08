@@ -3,10 +3,10 @@
 Die Desktop-App besteht aus drei Teilen, die zu einem Installer gebündelt werden:
 
 ```text
-FRITZ! Mesh Optimizer.exe  (Tauri 2, Rust)
+MeshScope.exe  (Tauri 2, Rust)
  ├── WebView2 zeigt frontend/dist (React)
  └── startet fmo-backend.exe (PyInstaller, Python 3.12) als Sidecar
-         └── lauscht nur auf 127.0.0.1:<freier Port>, Daten in %LOCALAPPDATA%\FritzMeshOptimizer
+         └── lauscht nur auf 127.0.0.1:<freier Port>, Daten in %LOCALAPPDATA%\MeshScope
 ```
 
 ## Start-Ablauf
@@ -32,7 +32,7 @@ sequenceDiagram
   sonst eine verständliche Fehlermeldung.
 * stderr des Backends (JSON-Logs) wird laufend gelesen, damit die Pipe nie voll läuft; die
   letzte Zeile erscheint in der Fehlermeldung, falls der Start scheitert. Die vollständigen Logs
-  schreibt das Backend ohnehin nach `%LOCALAPPDATA%\FritzMeshOptimizer\logs\fmo.log`.
+  schreibt das Backend ohnehin nach `%LOCALAPPDATA%\MeshScope\logs\fmo.log`.
 
 ## Beenden und Absturz
 

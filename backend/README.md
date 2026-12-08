@@ -1,4 +1,4 @@
-# FRITZ! Mesh Optimizer – Backend
+# MeshScope – Backend
 
 Lokaler HTTP-Dienst (FastAPI), der von der Tauri-Desktop-Shell als Sidecar gestartet wird.
 Architektur und Hintergründe: [`../docs/01-systemplanung.md`](../docs/01-systemplanung.md).
@@ -50,7 +50,7 @@ Alle Einstellungen über Umgebungsvariablen mit Präfix `FMO_` (oder `.env`), CL
 | `FMO_HOST` | `127.0.0.1` | Bind-Adresse (nur Loopback empfohlen) |
 | `FMO_PORT` | `0` | Port; `0` = automatisch |
 | `FMO_API_TOKEN` | – | Fester Token (≥ 32 Zeichen); sonst zufällig erzeugt |
-| `FMO_DATA_DIR` | `%LOCALAPPDATA%\FritzMeshOptimizer` | Datenbank, Logs, Berichte |
+| `FMO_DATA_DIR` | `%LOCALAPPDATA%\MeshScope` | Datenbank, Logs, Berichte |
 | `FMO_DATABASE_URL` | SQLite im Datenverzeichnis | SQLAlchemy-URL |
 | `FMO_LOG_LEVEL` | `INFO` | Log-Level |
 | `FMO_ENVIRONMENT` | `production` | `development` / `production` / `test` |

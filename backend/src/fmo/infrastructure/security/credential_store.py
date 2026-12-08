@@ -19,7 +19,7 @@ from fmo.domain.models import Credentials
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_SERVICE_NAME: Final = "FritzMeshOptimizer"
+DEFAULT_SERVICE_NAME: Final = "MeshScope"
 
 
 def _serialize(credentials: Credentials) -> str:

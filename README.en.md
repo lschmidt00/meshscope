@@ -1,4 +1,4 @@
-# FRITZ! Mesh Optimizer
+# MeshScope for FRITZ!Box
 
 A local desktop app for analyzing, scoring and optimizing FRITZ!Box mesh networks:
 no cloud, no telemetry. *Deutsch: [README.md](README.md)*

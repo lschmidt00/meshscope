@@ -1,4 +1,4 @@
-//! FRITZ! Mesh Optimizer – Desktop-Shell.
+//! MeshScope – Desktop-Shell.
 //!
 //! Die Shell zeigt die React-Oberfläche in einem WebView und startet das Python-Backend als
 //! Sidecar (siehe `sidecar`). Das Frontend erhält Adresse und Token über den Befehl

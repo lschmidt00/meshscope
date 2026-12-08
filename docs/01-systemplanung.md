@@ -1,4 +1,4 @@
-# FRITZ! Mesh Optimizer – Systemplanung (Phase 1)
+# MeshScope – Systemplanung (Phase 1)
 
 | Feld | Wert |
 |---|---|
@@ -158,7 +158,7 @@ domain ──► (nichts)
 
 | Komponente | Schicht | Verantwortung |
 |---|---|---|
-| `core.config` | Querschnitt | Typisierte Konfiguration (pydantic-settings), Pfade unter `%LOCALAPPDATA%\FritzMeshOptimizer` |
+| `core.config` | Querschnitt | Typisierte Konfiguration (pydantic-settings), Pfade unter `%LOCALAPPDATA%\MeshScope` |
 | `core.logging` | Querschnitt | Strukturiertes Logging (JSON-Datei + lesbare Konsole), Rotation, Secret-Redaction-Filter |
 | `core.errors` | Querschnitt | Fehlerhierarchie (`DomainError`, `DeviceUnreachableError`, `AuthenticationError`, …) |
 | `domain.models` | Domain | Entitäten/Value Objects: `Device`, `MeshNode`, `MeshLink`, `Client`, `WifiBand`, `Channel`, `Measurement`, `HealthScore` |
@@ -515,7 +515,7 @@ UI ─POST /reports─► GenerateReport ─► Repos (Score, Snapshots, Zeitrei
 ## 8. Ordnerstruktur
 
 ```
-fritz-mesh-optimizer/
+meshscope/
 ├── README.md                        Projektüberblick, Schnellstart, Lizenz
 ├── .editorconfig                    Einheitliche Einrückung/Zeilenenden (CRLF-sicher)
 ├── .gitignore
@@ -642,7 +642,7 @@ fritz-mesh-optimizer/
         └── release.yml              Windows-Installer bauen und signieren
 ```
 
-**Bewusste Abweichung vom Beispiel:** Es gibt keinen Top-Level-Ordner `database/`. Schema und Migrationen gehören zum Backend (`backend/migrations`), weil sie mit dem ORM-Code zusammen versioniert werden müssen. Die Laufzeit-Datenbank liegt nicht im Repository, sondern unter `%LOCALAPPDATA%\FritzMeshOptimizer\data\fmo.sqlite3`. Unit- und Integrationstests liegen bei der jeweiligen Komponente; der Top-Level-Ordner `tests/` enthält nur komponentenübergreifende E2E-Tests.
+**Bewusste Abweichung vom Beispiel:** Es gibt keinen Top-Level-Ordner `database/`. Schema und Migrationen gehören zum Backend (`backend/migrations`), weil sie mit dem ORM-Code zusammen versioniert werden müssen. Die Laufzeit-Datenbank liegt nicht im Repository, sondern unter `%LOCALAPPDATA%\MeshScope\data\fmo.sqlite3`. Unit- und Integrationstests liegen bei der jeweiligen Komponente; der Top-Level-Ordner `tests/` enthält nur komponentenübergreifende E2E-Tests.
 
 ---
 

@@ -1,8 +1,8 @@
 {
-  "name": "fritz-mesh-optimizer-desktop",
+  "name": "meshscope-desktop",
   "private": true,
   "version": "0.1.0",
-  "description": "Tauri-Shell des FRITZ! Mesh Optimizer",
+  "description": "Tauri-Shell des MeshScope",
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",

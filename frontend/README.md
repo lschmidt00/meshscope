@@ -1,4 +1,4 @@
-# FRITZ! Mesh Optimizer – Frontend
+# MeshScope – Frontend
 
 React · TypeScript (strict) · Tailwind CSS 4 · TanStack Query · React Flow · Recharts · Vite
 

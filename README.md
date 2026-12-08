@@ -1,4 +1,4 @@
-# FRITZ! Mesh Optimizer
+# MeshScope für FRITZ!Box
 
 Lokale Desktop-Anwendung zur Analyse, Bewertung und Optimierung von FRITZ!Box-Mesh-Netzwerken –
 ohne Cloud, ohne Telemetrie.

@@ -8,7 +8,7 @@ Quellen in absteigender Priorität:
 4. Die hier definierten Standardwerte
 
 Alle Laufzeitdaten (Datenbank, Logs, Berichte) liegen in einem benutzereigenen
-Datenverzeichnis, unter Windows ``%LOCALAPPDATA%\\FritzMeshOptimizer``.
+Datenverzeichnis, unter Windows ``%LOCALAPPDATA%\\MeshScope``.
 """
 
 from __future__ import annotations
@@ -23,8 +23,8 @@ from typing import Annotated, Literal
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
-APP_DIR_NAME_WINDOWS = "FritzMeshOptimizer"
-APP_DIR_NAME_POSIX = "fritz-mesh-optimizer"
+APP_DIR_NAME_WINDOWS = "MeshScope"
+APP_DIR_NAME_POSIX = "meshscope"
 
 LogLevel = Literal["CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG"]
 
@@ -40,9 +40,9 @@ class Environment(StrEnum):
 def default_data_dir() -> Path:
     """Liefert das plattformübliche, benutzereigene Datenverzeichnis.
 
-    * Windows: ``%LOCALAPPDATA%\\FritzMeshOptimizer``
-    * macOS:   ``~/Library/Application Support/fritz-mesh-optimizer``
-    * Linux:   ``$XDG_DATA_HOME/fritz-mesh-optimizer`` bzw. ``~/.local/share/...``
+    * Windows: ``%LOCALAPPDATA%\\MeshScope``
+    * macOS:   ``~/Library/Application Support/meshscope``
+    * Linux:   ``$XDG_DATA_HOME/meshscope`` bzw. ``~/.local/share/...``
     """
     if sys.platform == "win32":
         base = os.environ.get("LOCALAPPDATA")
@@ -66,7 +66,7 @@ class Settings(BaseSettings):
         frozen=True,
     )
 
-    app_name: str = "FRITZ! Mesh Optimizer"
+    app_name: str = "MeshScope"
     environment: Environment = Environment.PRODUCTION
 
     # --- Server -----------------------------------------------------------
@@ -130,7 +130,7 @@ class Settings(BaseSettings):
         default="system",
         description="'system' = Credential Store des Betriebssystems; 'memory' nur für Tests.",
     )
-    credential_service_name: str = "FritzMeshOptimizer"
+    credential_service_name: str = "MeshScope"
 
     # --- Automatische Messung & Aufbewahrung --------------------------------
     monitoring_enabled: bool = Field(
