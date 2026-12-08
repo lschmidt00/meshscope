@@ -1,0 +1,79 @@
+name: Abhängigkeiten prüfen
+
+# Prüft alle drei Abhängigkeitsbäume (Python, npm, Rust) gegen bekannte Sicherheitslücken.
+# Läuft bei jeder Änderung und zusätzlich wöchentlich, damit neu veröffentlichte Lücken in
+# unveränderten Abhängigkeiten auffallen.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1" # montags 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Backend (pip-audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      # Exakt die Versionen aus uv.lock, inklusive Entwicklungswerkzeugen (laufen im Build).
+      - name: Abhängigkeiten aus uv.lock exportieren
+        run: uv export --frozen --all-extras --no-hashes --no-emit-project -o "$RUNNER_TEMP/requirements.txt"
+
+      - name: pip-audit
+        run: uvx pip-audit@2.10.1 -r "$RUNNER_TEMP/requirements.txt" --no-deps --disable-pip --progress-spinner off
+
+  npm:
+    name: npm audit (${{ matrix.dir }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: [frontend, desktop]
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Prüft package-lock.json direkt, ohne Pakete zu installieren oder Skripte auszuführen.
+      - name: npm audit
+        run: npm audit
+
+  rust:
+    name: Desktop-Shell (cargo audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: desktop/src-tauri
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit@0.23.0
+
+      # Schlägt bei Sicherheitslücken fehl; Hinweise wie "unmaintained" werden nur angezeigt
+      # (betrifft derzeit nur Abhängigkeiten von Tauri selbst).
+      - name: cargo audit
+        run: cargo audit
