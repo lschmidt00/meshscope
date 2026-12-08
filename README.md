@@ -60,6 +60,11 @@ Details: [backend/README.md](backend/README.md) · [frontend/README.md](frontend
 Sicherheitslücken bitte vertraulich melden: [SECURITY.md](SECURITY.md) · Mitmachen:
 [CONTRIBUTING.md](CONTRIBUTING.md) · English: [README.en.md](README.en.md)
 
+## Code signing policy
+
+Die Windows-Installer werden über die SignPath Foundation signiert, sobald sie das Projekt
+aufgenommen hat. Details, Rollen und Datenschutzhinweis: [Code signing policy](CODE_SIGNING_POLICY.md).
+
 ## Lizenz und Marken
 
 [MIT](LICENSE). FRITZ! und FRITZ!Box sind Marken der AVM GmbH. Dieses Projekt ist ein
